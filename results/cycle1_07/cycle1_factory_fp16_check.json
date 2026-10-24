@@ -1,0 +1,95 @@
+{
+  "variants": [
+    {
+      "variant": "factory_fp16",
+      "ok": true,
+      "transformers": "4.40.1",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15",
+      "factory_dir": "/kaggle/tmp/factory_fp16",
+      "load_s": 78.6,
+      "cpu_peak_rss_gb": 1.53,
+      "param_dtypes_M_after_load": {
+        "torch.float16": 3217.4
+      },
+      "devices_after_load": [
+        "cpu"
+      ],
+      "to_cuda_s": 2.0,
+      "vram_after_load_gb": 6.46,
+      "param_dtypes_M": {
+        "torch.float16": 3217.4
+      },
+      "devices": [
+        "cuda:0"
+      ],
+      "gen_s": 4.83,
+      "peak_vram_gb": 7.15,
+      "output": "Two cats are sleeping on a pink blanket on a couch.",
+      "total_s": 96.5
+    },
+    {
+      "variant": "hf_reference",
+      "ok": true,
+      "transformers": "4.40.1",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15",
+      "load_s": 10.6,
+      "cpu_peak_rss_gb": 11.17,
+      "vram_after_load_gb": 6.46,
+      "param_dtypes_M": {
+        "torch.float16": 3217.4
+      },
+      "devices": [
+        "cuda:0"
+      ],
+      "gen_s": 2.02,
+      "peak_vram_gb": 7.15,
+      "output": "Two cats are sleeping on a pink blanket on a couch.",
+      "total_s": 17.2
+    },
+    {
+      "variant": "factory_original",
+      "ok": true,
+      "transformers": "4.40.1",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15",
+      "factory_dir": "/kaggle/tmp/factory_original",
+      "load_s": 12.2,
+      "cpu_peak_rss_gb": 16.12,
+      "param_dtypes_M_after_load": {
+        "torch.float32": 3217.4
+      },
+      "devices_after_load": [
+        "cpu"
+      ],
+      "to_cuda_s": 3.6,
+      "vram_after_load_gb": 13.02,
+      "param_dtypes_M": {
+        "torch.float32": 3217.4
+      },
+      "devices": [
+        "cuda:0"
+      ],
+      "gen_s": 3.22,
+      "peak_vram_gb": 14.21,
+      "output": "Two cats are sleeping on a pink blanket on a couch.",
+      "total_s": 24.0
+    }
+  ],
+  "summary": {
+    "criterion": "patched Factory: all params fp16 after load; peak VRAM within 0.5 GB of HF path; coherent output",
+    "all_fp16_after_load": true,
+    "peak_vram_factory_fp16_gb": 7.15,
+    "peak_vram_hf_reference_gb": 7.15,
+    "peak_vram_diff_gb": 0.0,
+    "vram_within_tolerance": true,
+    "same_output_as_hf": true,
+    "passed": true,
+    "peak_vram_factory_original_gb": 14.21,
+    "load_s_original_vs_fp16": [
+      12.2,
+      78.6
+    ]
+  }
+}

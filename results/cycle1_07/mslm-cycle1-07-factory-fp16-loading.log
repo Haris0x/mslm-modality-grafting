@@ -1,0 +1,89 @@
+[{"stream_name":"stderr","time":6.283806014,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.283852068,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.283858236,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.283862452,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.827629897,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.827665738,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.827669244,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.827672191,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.107136831,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":23.068514309,"data":"  Getting requirements to build wheel ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":23.524075779,"data":"  Preparing metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":25.192525755,"data":"  Building wheel for deepspeed (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":33.038924116,"data":"Python 3.13.15 | torch 2.11.0+cu128\n"}
+,{"stream_name":"stdout","time":33.038954028,"data":"GPU0: Tesla T4, 15.6 GB, sm_75\n"}
+,{"stream_name":"stdout","time":34.536253719,"data":"37c37\r\n"}
+,{"stream_name":"stdout","time":34.53628428,"data":"\u003c         model = TinyLlavaForConditionalGeneration.from_pretrained(model_name_or_path,low_cpu_mem_usage=True)\r\n"}
+,{"stream_name":"stdout","time":34.536289,"data":"---\r\n"}
+,{"stream_name":"stdout","time":34.536291551,"data":"\u003e         model = TinyLlavaForConditionalGeneration.from_pretrained(model_name_or_path, low_cpu_mem_usage=True, torch_dtype=kwargs.get('torch_dtype'))\r\n"}
+,{"stream_name":"stdout","time":34.654623708,"data":"Factory commit 6c57c26 (Sun Oct 18 16:29:58 2026 +0800)\r\n"}
+,{"stream_name":"stdout","time":34.826857485,"data":"-rw-r--r-- 1 root root 173131 Jul 11  2018 /kaggle/tmp/test_image.jpg\r\n"}
+,{"stream_name":"stdout","time":35.005474095,"data":"HF_TOKEN not available (not required for this public model). ConnectionError('Connection error trying to communicate with service.')\n"}
+,{"stream_name":"stdout","time":35.022389869,"data":"Writing /kaggle/working/factory_fp16_check.py\n"}
+,{"stream_name":"stdout","time":35.039171502,"data":"=== factory_fp16 ===\n"}
+,{"stream_name":"stdout","time":131.503179258,"data":"  ok\n"}
+,{"stream_name":"stdout","time":131.50407584,"data":"=== hf_reference ===\n"}
+,{"stream_name":"stdout","time":148.747643897,"data":"  ok\n"}
+,{"stream_name":"stdout","time":148.748650393,"data":"=== factory_original ===\n"}
+,{"stream_name":"stdout","time":172.782351403,"data":"  ok\n"}
+,{"stream_name":"stdout","time":172.800887916,"data":"\n"}
+,{"stream_name":"stdout","time":172.800910234,"data":"[factory_fp16] ok=True  transformers=4.40.1  torch=2.11.0+cu128\n"}
+,{"stream_name":"stdout","time":172.800916345,"data":"  load_s: 78.6\n"}
+,{"stream_name":"stdout","time":172.800920395,"data":"  to_cuda_s: 2.0\n"}
+,{"stream_name":"stdout","time":172.80092485,"data":"  cpu_peak_rss_gb: 1.53\n"}
+,{"stream_name":"stdout","time":172.800929563,"data":"  param_dtypes_M_after_load: {'torch.float16': 3217.4}\n"}
+,{"stream_name":"stdout","time":172.800943466,"data":"  devices_after_load: ['cpu']\n"}
+,{"stream_name":"stdout","time":172.800947061,"data":"  param_dtypes_M: {'torch.float16': 3217.4}\n"}
+,{"stream_name":"stdout","time":172.800950615,"data":"  devices: ['cuda:0']\n"}
+,{"stream_name":"stdout","time":172.800953942,"data":"  vram_after_load_gb: 6.46\n"}
+,{"stream_name":"stdout","time":172.800957691,"data":"  peak_vram_gb: 7.15\n"}
+,{"stream_name":"stdout","time":172.800961005,"data":"  gen_s: 4.83\n"}
+,{"stream_name":"stdout","time":172.800964334,"data":"  output: Two cats are sleeping on a pink blanket on a couch.\n"}
+,{"stream_name":"stdout","time":172.800967584,"data":"\n"}
+,{"stream_name":"stdout","time":172.800970532,"data":"[hf_reference] ok=True  transformers=4.40.1  torch=2.11.0+cu128\n"}
+,{"stream_name":"stdout","time":172.800973852,"data":"  load_s: 10.6\n"}
+,{"stream_name":"stdout","time":172.80097713,"data":"  cpu_peak_rss_gb: 11.17\n"}
+,{"stream_name":"stdout","time":172.800980958,"data":"  param_dtypes_M: {'torch.float16': 3217.4}\n"}
+,{"stream_name":"stdout","time":172.800984644,"data":"  devices: ['cuda:0']\n"}
+,{"stream_name":"stdout","time":172.800987745,"data":"  vram_after_load_gb: 6.46\n"}
+,{"stream_name":"stdout","time":172.800991048,"data":"  peak_vram_gb: 7.15\n"}
+,{"stream_name":"stdout","time":172.800994746,"data":"  gen_s: 2.02\n"}
+,{"stream_name":"stdout","time":172.800998539,"data":"  output: Two cats are sleeping on a pink blanket on a couch.\n"}
+,{"stream_name":"stdout","time":172.801002087,"data":"\n"}
+,{"stream_name":"stdout","time":172.801005263,"data":"[factory_original] ok=True  transformers=4.40.1  torch=2.11.0+cu128\n"}
+,{"stream_name":"stdout","time":172.801009235,"data":"  load_s: 12.2\n"}
+,{"stream_name":"stdout","time":172.801012448,"data":"  to_cuda_s: 3.6\n"}
+,{"stream_name":"stdout","time":172.801016192,"data":"  cpu_peak_rss_gb: 16.12\n"}
+,{"stream_name":"stdout","time":172.801019523,"data":"  param_dtypes_M_after_load: {'torch.float32': 3217.4}\n"}
+,{"stream_name":"stdout","time":172.801023173,"data":"  devices_after_load: ['cpu']\n"}
+,{"stream_name":"stdout","time":172.80103115,"data":"  param_dtypes_M: {'torch.float32': 3217.4}\n"}
+,{"stream_name":"stdout","time":172.801035244,"data":"  devices: ['cuda:0']\n"}
+,{"stream_name":"stdout","time":172.801038466,"data":"  vram_after_load_gb: 13.02\n"}
+,{"stream_name":"stdout","time":172.801041765,"data":"  peak_vram_gb: 14.21\n"}
+,{"stream_name":"stdout","time":172.801044968,"data":"  gen_s: 3.22\n"}
+,{"stream_name":"stdout","time":172.801048359,"data":"  output: Two cats are sleeping on a pink blanket on a couch.\n"}
+,{"stream_name":"stdout","time":172.801052421,"data":"\n"}
+,{"stream_name":"stdout","time":172.80105583,"data":"{\n"}
+,{"stream_name":"stdout","time":172.801059605,"data":"  \"criterion\": \"patched Factory: all params fp16 after load; peak VRAM within 0.5 GB of HF path; coherent output\",\n"}
+,{"stream_name":"stdout","time":172.801063366,"data":"  \"all_fp16_after_load\": true,\n"}
+,{"stream_name":"stdout","time":172.80107971,"data":"  \"peak_vram_factory_fp16_gb\": 7.15,\n"}
+,{"stream_name":"stdout","time":172.801082012,"data":"  \"peak_vram_hf_reference_gb\": 7.15,\n"}
+,{"stream_name":"stdout","time":172.801084458,"data":"  \"peak_vram_diff_gb\": 0.0,\n"}
+,{"stream_name":"stdout","time":172.801086715,"data":"  \"vram_within_tolerance\": true,\n"}
+,{"stream_name":"stdout","time":172.801088923,"data":"  \"same_output_as_hf\": true,\n"}
+,{"stream_name":"stdout","time":172.801091191,"data":"  \"passed\": true,\n"}
+,{"stream_name":"stdout","time":172.801115559,"data":"  \"peak_vram_factory_original_gb\": 14.21,\n"}
+,{"stream_name":"stdout","time":172.80111991,"data":"  \"load_s_original_vs_fp16\": [\n"}
+,{"stream_name":"stdout","time":172.801123507,"data":"    12.2,\n"}
+,{"stream_name":"stdout","time":172.801126573,"data":"    78.6\n"}
+,{"stream_name":"stdout","time":172.801129682,"data":"  ]\n"}
+,{"stream_name":"stdout","time":172.80113281,"data":"}\n"}
+,{"stream_name":"stderr","time":175.615734901,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":175.615760805,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":175.769477306,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":175.769500141,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":176.491598733,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":176.570115995,"data":"[NbConvertApp] Writing 24885 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":178.967455781,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":179.484880942,"data":"[NbConvertApp] Writing 332857 bytes to __results__.html\n"}
+]

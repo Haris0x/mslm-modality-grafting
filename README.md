@@ -11,7 +11,8 @@ A vision encoder is harvested from a small VLM (donor) and grafted onto a separa
 | Path | Contents |
 |---|---|
 | `configs/candidates/` | One YAML per selected model: repo, role, precision, loader, module structure, measured profile |
-| `harness/` | `profile_one.py` (efficiency profiling, from NB04), `pope_eval.py` (POPE run/score, from NB06), `run_mmlu.py` (lm-eval MMLU wrapper, setup from NB05), `toolchain_check.py` (LoRA/QLoRA checks, from NB03) |
+| `harness/` | `profile_one.py` (efficiency profiling, from NB04), `pope_eval.py` (POPE run/score, from NB06), `run_mmlu.py` (lm-eval MMLU wrapper, setup from NB05), `toolchain_check.py` (LoRA/QLoRA checks, from NB03), `factory_fp16_check.py` (Factory loading check, from NB07) |
+| `harness/patches/` | Patches applied to TinyLLaVA Factory (pinned commit `6c57c26`); `tinyllava_factory_fp16_load.patch` makes the non-LoRA loader honour `torch_dtype=float16` |
 | `notebooks/<cycleN_NN_slug>/` | Notebook + `kernel-metadata.json` pulled from Kaggle (push-ready) |
 | `results/<cycleN_NN>/` | Output files downloaded from each notebook's saved Kaggle version |
 | `reports/` | Word reports sent to supervisors (`superseded/` for older versions) |
@@ -24,7 +25,8 @@ A vision encoder is harvested from a small VLM (donor) and grafted onto a separa
 - **Cycle 1** harness validation — complete:
   - MMLU 5-shot, Qwen2.5-3B fp16: **65.65** vs published 65.6 (±2.0 tolerance)
   - POPE, TinyLLaVA-Phi-2-SigLIP-3.1B fp16: average F1 **86.25** vs published 87.2 (re-scored locally from `results/cycle1_06/pope_answers.jsonl`)
-- **Next:** TinyLLaVA Factory fp16 loading fix; Factory templates for Gemma 4 / Ministral 3; Stage 1 screening (2–22 Nov); pilot alignment (mid-Nov – 10 Dec); progress review 15 Dec.
+- **TinyLLaVA Factory fp16 loading** — fixed (Notebook 07): peak VRAM 14.21 → 7.15 GB, equal to the HF path, identical greedy output.
+- **Next:** Factory templates for Gemma 4 / Ministral 3; Stage 1 screening (2–22 Nov); pilot alignment (mid-Nov – 10 Dec); progress review 15 Dec.
 
 ## Selected candidates
 

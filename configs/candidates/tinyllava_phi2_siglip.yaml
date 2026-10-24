@@ -23,4 +23,7 @@ profile:               # Notebook 02, chat() API
 pope:                  # Notebook 06
   avg_f1: 86.25
   reference: 87.2
-notes: Factory loader loads fp32 on CPU (14.24 GB GPU peak); fp16 fix open before pilot
+factory_fp16_fix:      # Notebook 07, harness/patches/tinyllava_factory_fp16_load.patch
+  peak_vram_gb_original: 14.21
+  peak_vram_gb_patched: 7.15   # identical to the HF path; same greedy output
+notes: unpatched Factory loader ignores torch_dtype and loads fp32 on CPU; apply the patch before any Factory run
