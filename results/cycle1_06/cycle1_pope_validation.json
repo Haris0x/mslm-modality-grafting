@@ -1,0 +1,38 @@
+{
+  "model": "tinyllava/TinyLLaVA-Phi-2-SigLIP-3.1B",
+  "benchmark": "POPE (COCO, random/popular/adversarial)",
+  "dtype": "float16",
+  "splits": {
+    "random": {
+      "n": 2910,
+      "accuracy": 88.52,
+      "precision": 98.34,
+      "recall": 79.07,
+      "f1": 87.66,
+      "yes_ratio": 41.44
+    },
+    "popular": {
+      "n": 3000,
+      "accuracy": 87.2,
+      "precision": 94.43,
+      "recall": 79.07,
+      "f1": 86.07,
+      "yes_ratio": 41.87
+    },
+    "adversarial": {
+      "n": 3000,
+      "accuracy": 86.07,
+      "precision": 91.94,
+      "recall": 79.07,
+      "f1": 85.02,
+      "yes_ratio": 43.0
+    }
+  },
+  "avg_f1": 86.25,
+  "reference_f1": 87.2,
+  "difference": -0.95,
+  "tolerance": 2.0,
+  "within_tolerance": true,
+  "full_run_min": 70.6,
+  "torch": "2.11.0+cu128"
+}

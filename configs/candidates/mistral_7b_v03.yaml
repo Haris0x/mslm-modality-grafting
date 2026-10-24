@@ -1,0 +1,21 @@
+# Optional language backbone (upper end of the 0.6B-7B range), only if GPU budget allows
+name: Mistral 7B v0.3
+repo: mistralai/Mistral-7B-Instruct-v0.3
+roles: [language_backbone_optional]
+licence: Apache 2.0
+precision: 4bit         # NF4, fp16 compute, double quant
+loader: text
+chat_template: model default (tokenizer.apply_chat_template)
+factory_native: false
+profile:                # Notebook 04, T4
+  fp16:
+    peak_vram_gb: 14.52
+    ttft_ms: 73.2
+    decode_tok_s: 15.6
+  4bit:
+    peak_vram_gb: 4.17
+    load_s: 61.0
+    ttft_ms: 86.1
+    decode_tok_s: 14.5
+  params_M: 7248
+  input_tokens: 14

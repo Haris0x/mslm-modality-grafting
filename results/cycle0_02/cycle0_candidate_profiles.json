@@ -1,0 +1,387 @@
+[
+  {
+    "name": "SmolVLM2-2.2B",
+    "repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "kind": "vlm",
+    "role": "vision_candidate",
+    "ok": true,
+    "transformers": "5.17.0",
+    "download_s": 38.7,
+    "footprint_gb": 8.99,
+    "load_s": 14.0,
+    "vram_after_load_gb": 4.52,
+    "params_M": 2246.8,
+    "footprint_fp16_gb": 4.49,
+    "modules": [
+      {
+        "name": "model",
+        "type": "SmolVLMModel",
+        "params_M": 2145.9,
+        "children": [
+          {
+            "name": "vision_model",
+            "type": "SmolVLMVisionTransformer",
+            "params_M": 413.0
+          },
+          {
+            "name": "connector",
+            "type": "SmolVLMConnector",
+            "params_M": 21.2
+          },
+          {
+            "name": "text_model",
+            "type": "LlamaModel",
+            "params_M": 1711.6
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 100.9,
+        "children": []
+      }
+    ],
+    "ttft_ms": 767.9,
+    "decode_tok_s": 35.5,
+    "gen64_s_median": 2.54,
+    "gen64_s_all": [
+      2.57,
+      2.51,
+      2.54
+    ],
+    "sample_output": " Two tabby cats are sleeping on a pink blanket with remote controls on their backs. One cat is on the left and the other is on the right. The cat on the left is lying on its side with its head resting on its paws. The cat on the right is lying on its stomach with its head resting on",
+    "n_input_tokens": 1098,
+    "peak_vram_gen_gb": 4.83,
+    "total_s": 72.3
+  },
+  {
+    "name": "PaliGemma2-3B",
+    "repo": "google/paligemma2-3b-pt-224",
+    "kind": "vlm",
+    "role": "vision_candidate",
+    "ok": true,
+    "transformers": "5.17.0",
+    "download_s": 17.6,
+    "footprint_gb": 6.06,
+    "load_s": 24.3,
+    "vram_after_load_gb": 6.06,
+    "params_M": 3032.2,
+    "footprint_fp16_gb": 6.06,
+    "modules": [
+      {
+        "name": "model",
+        "type": "PaliGemmaModel",
+        "params_M": 3032.2,
+        "children": [
+          {
+            "name": "vision_tower",
+            "type": "SiglipVisionModel",
+            "params_M": 412.4
+          },
+          {
+            "name": "multi_modal_projector",
+            "type": "PaliGemmaMultiModalProjector",
+            "params_M": 2.7
+          },
+          {
+            "name": "language_model",
+            "type": "Gemma2Model",
+            "params_M": 2617.1
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 592.6,
+        "children": []
+      }
+    ],
+    "ttft_ms": 119.7,
+    "decode_tok_s": 21.1,
+    "gen64_s_median": 3.11,
+    "gen64_s_all": [
+      3.14,
+      3.09,
+      3.11
+    ],
+    "sample_output": "cats sleeping on the couch . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person . person .",
+    "n_input_tokens": 260,
+    "peak_vram_gen_gb": 6.12,
+    "total_s": 60.2
+  },
+  {
+    "name": "TinyLLaVA-3.1B",
+    "repo": "tinyllava/TinyLLaVA-Phi-2-SigLIP-3.1B",
+    "kind": "tinyllava",
+    "role": "vision_candidate",
+    "ok": true,
+    "transformers": "4.40.1",
+    "download_s": 87.2,
+    "footprint_gb": 6.43,
+    "load_s": 29.4,
+    "vram_after_load_gb": 6.46,
+    "params_M": 3217.4,
+    "footprint_fp16_gb": 6.43,
+    "modules": [
+      {
+        "name": "language_model",
+        "type": "PhiForCausalLM",
+        "params_M": 2779.7,
+        "children": [
+          {
+            "name": "model",
+            "type": "PhiModel",
+            "params_M": 2648.6
+          },
+          {
+            "name": "lm_head",
+            "type": "Linear",
+            "params_M": 131.1
+          }
+        ]
+      },
+      {
+        "name": "vision_tower",
+        "type": "VisionTower",
+        "params_M": 428.2,
+        "children": [
+          {
+            "name": "_vision_tower",
+            "type": "SiglipVisionModel",
+            "params_M": 428.2
+          }
+        ]
+      },
+      {
+        "name": "connector",
+        "type": "Connector",
+        "params_M": 9.5,
+        "children": [
+          {
+            "name": "_connector",
+            "type": "Sequential",
+            "params_M": 9.5
+          }
+        ]
+      }
+    ],
+    "ttft_ms": 382.1,
+    "decode_tok_s": 29.0,
+    "gen64_s_median": 0.76,
+    "gen64_s_all": [
+      0.77,
+      0.76,
+      0.76
+    ],
+    "n_generated_tokens": 12,
+    "sample_output": "Two cats are sleeping on a pink blanket on a couch.",
+    "peak_vram_gen_gb": 7.15,
+    "total_s": 130.3
+  },
+  {
+    "name": "Qwen2.5-3B",
+    "repo": "Qwen/Qwen2.5-3B-Instruct",
+    "kind": "text",
+    "role": "language_candidate",
+    "ok": true,
+    "transformers": "5.17.0",
+    "download_s": 32.3,
+    "footprint_gb": 6.17,
+    "load_s": 11.4,
+    "vram_after_load_gb": 6.17,
+    "params_M": 3085.9,
+    "footprint_fp16_gb": 6.17,
+    "modules": [
+      {
+        "name": "model",
+        "type": "Qwen2Model",
+        "params_M": 3085.9,
+        "children": [
+          {
+            "name": "embed_tokens",
+            "type": "Embedding",
+            "params_M": 311.2
+          },
+          {
+            "name": "layers",
+            "type": "ModuleList",
+            "params_M": 2774.8
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 311.2,
+        "children": []
+      }
+    ],
+    "ttft_ms": 57.5,
+    "decode_tok_s": 20.1,
+    "gen64_s_median": 3.19,
+    "gen64_s_all": [
+      3.2,
+      3.19,
+      3.18
+    ],
+    "sample_output": "The sky appears blue because of Rayleigh scattering, which is the phenomenon where shorter wavelength light (blue and violet) is more effectively scattered by air molecules as it travels through the atmosphere, making these colors more visible to our eyes from Earth. This scattering causes the blue ",
+    "n_input_tokens": 40,
+    "peak_vram_gen_gb": 6.19,
+    "total_s": 61.7
+  },
+  {
+    "name": "Llama3.2-3B",
+    "repo": "meta-llama/Llama-3.2-3B-Instruct",
+    "kind": "text",
+    "role": "language_candidate",
+    "ok": true,
+    "transformers": "5.17.0",
+    "download_s": 58.3,
+    "footprint_gb": 6.43,
+    "load_s": 21.9,
+    "vram_after_load_gb": 6.43,
+    "params_M": 3212.7,
+    "footprint_fp16_gb": 6.43,
+    "modules": [
+      {
+        "name": "model",
+        "type": "LlamaModel",
+        "params_M": 3212.7,
+        "children": [
+          {
+            "name": "embed_tokens",
+            "type": "Embedding",
+            "params_M": 394.0
+          },
+          {
+            "name": "layers",
+            "type": "ModuleList",
+            "params_M": 2818.7
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 394.0,
+        "children": []
+      }
+    ],
+    "ttft_ms": 48.4,
+    "decode_tok_s": 24.1,
+    "gen64_s_median": 2.66,
+    "gen64_s_all": [
+      2.66,
+      2.67,
+      2.65
+    ],
+    "sample_output": "The sky appears blue because of a phenomenon called Rayleigh scattering, in which shorter wavelengths of light (such as blue and violet) are scattered more than longer wavelengths (like red and orange) by the tiny molecules of gases in the Earth's atmosphere. As a result, the scattered blue light is",
+    "n_input_tokens": 46,
+    "peak_vram_gen_gb": 6.45,
+    "total_s": 97.3
+  },
+  {
+    "name": "SmolLM2-1.7B",
+    "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "kind": "text",
+    "role": "language_candidate",
+    "ok": true,
+    "transformers": "5.17.0",
+    "download_s": 94.4,
+    "footprint_gb": 3.42,
+    "load_s": 19.5,
+    "vram_after_load_gb": 3.42,
+    "params_M": 1711.4,
+    "footprint_fp16_gb": 3.42,
+    "modules": [
+      {
+        "name": "model",
+        "type": "LlamaModel",
+        "params_M": 1711.4,
+        "children": [
+          {
+            "name": "embed_tokens",
+            "type": "Embedding",
+            "params_M": 100.7
+          },
+          {
+            "name": "layers",
+            "type": "ModuleList",
+            "params_M": 1610.7
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 100.7,
+        "children": []
+      }
+    ],
+    "ttft_ms": 32.1,
+    "decode_tok_s": 41.0,
+    "gen64_s_median": 1.57,
+    "gen64_s_all": [
+      1.61,
+      1.55,
+      1.57
+    ],
+    "sample_output": "The sky appears blue because of a process called Rayleigh scattering, where shorter blue wavelengths of light are scattered in all directions by the tiny molecules of gases in the Earth's atmosphere. This scattered light is what we see as blue when we look up at the sky. Additionally, the Earth's at",
+    "n_input_tokens": 40,
+    "peak_vram_gen_gb": 3.45,
+    "total_s": 128.3
+  },
+  {
+    "name": "Qwen2.5-VL-3B",
+    "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "kind": "vlm",
+    "role": "baseline",
+    "ok": true,
+    "transformers": "5.17.0",
+    "download_s": 26.6,
+    "footprint_gb": 7.51,
+    "load_s": 23.7,
+    "vram_after_load_gb": 7.51,
+    "params_M": 3754.6,
+    "footprint_fp16_gb": 7.51,
+    "modules": [
+      {
+        "name": "model",
+        "type": "Qwen2_5_VLModel",
+        "params_M": 3754.6,
+        "children": [
+          {
+            "name": "visual",
+            "type": "Qwen2_5_VisionTransformerPretrainedModel",
+            "params_M": 668.7
+          },
+          {
+            "name": "language_model",
+            "type": "Qwen2_5_VLTextModel",
+            "params_M": 3085.9
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 311.2,
+        "children": []
+      }
+    ],
+    "ttft_ms": 398.1,
+    "decode_tok_s": 19.7,
+    "gen64_s_median": 3.6,
+    "gen64_s_all": [
+      3.6,
+      3.62,
+      3.55
+    ],
+    "sample_output": "Two cats are laying on a pink blanket with remote controls nearby. One cat is sleeping while the other is awake and looking at something. The cats have stripes on their fur. There is also a red couch behind them. The cats are on the left side of the image. The cat on the right has its eyes open",
+    "n_input_tokens": 419,
+    "peak_vram_gen_gb": 7.59,
+    "total_s": 72.0
+  }
+]

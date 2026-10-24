@@ -1,0 +1,297 @@
+[
+  {
+    "name": "Gemma4-E2B",
+    "repo": "google/gemma-4-E2B-it",
+    "kind": "vlm",
+    "role": "vision_and_language_candidate",
+    "ok": true,
+    "transformers": "5.20.1",
+    "quant": "fp16",
+    "download_s": 51.1,
+    "footprint_gb": 10.25,
+    "load_s": 19.0,
+    "vram_after_load_gb": 10.21,
+    "params_M": 5104.3,
+    "footprint_fp16_gb": 10.21,
+    "modules": [
+      {
+        "name": "model",
+        "type": "Gemma4Model",
+        "params_M": 5104.3,
+        "children": [
+          {
+            "name": "vision_tower",
+            "type": "Gemma4VisionModel",
+            "params_M": 167.4
+          },
+          {
+            "name": "language_model",
+            "type": "Gemma4TextModel",
+            "params_M": 4628.6
+          },
+          {
+            "name": "audio_tower",
+            "type": "Gemma4AudioModel",
+            "params_M": 304.8
+          },
+          {
+            "name": "embed_vision",
+            "type": "Gemma4MultimodalEmbedder",
+            "params_M": 1.2
+          },
+          {
+            "name": "embed_audio",
+            "type": "Gemma4MultimodalEmbedder",
+            "params_M": 2.4
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 402.7,
+        "children": []
+      }
+    ],
+    "ttft_ms": 237.0,
+    "decode_tok_s": 13.8,
+    "gen64_s_median": 4.8,
+    "gen64_s_all": [
+      4.84,
+      4.79,
+      4.8
+    ],
+    "sample_output": "Two tabby cats are relaxing on a bright pink surface, one lying on the left and the other on the right.\nthought\nHere's a thinking process to arrive at the description:\n\n1.  **Analyze the image content:**\n    *   **Subjects:** There are two cats.\n    *",
+    "n_input_tokens": 284,
+    "peak_vram_gen_gb": 10.29,
+    "total_s": 96.9
+  },
+  {
+    "name": "Gemma4-E4B-4bit",
+    "repo": "google/gemma-4-E4B-it",
+    "kind": "vlm",
+    "role": "vision_and_language_candidate",
+    "ok": true,
+    "transformers": "5.20.1",
+    "quant": "4bit",
+    "download_s": 80.7,
+    "footprint_gb": 15.99,
+    "load_s": 67.6,
+    "vram_after_load_gb": 9.31,
+    "params_M": 5723.7,
+    "footprint_fp16_gb": 11.45,
+    "modules": [
+      {
+        "name": "model",
+        "type": "Gemma4Model",
+        "params_M": 5723.7,
+        "children": [
+          {
+            "name": "vision_tower",
+            "type": "Gemma4VisionModel",
+            "params_M": 91.6
+          },
+          {
+            "name": "language_model",
+            "type": "Gemma4TextModel",
+            "params_M": 5476.6
+          },
+          {
+            "name": "audio_tower",
+            "type": "Gemma4AudioModel",
+            "params_M": 152.5
+          },
+          {
+            "name": "embed_vision",
+            "type": "Gemma4MultimodalEmbedder",
+            "params_M": 1.0
+          },
+          {
+            "name": "embed_audio",
+            "type": "Gemma4MultimodalEmbedder",
+            "params_M": 2.0
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 671.1,
+        "children": []
+      }
+    ],
+    "ttft_ms": 511.7,
+    "decode_tok_s": 7.2,
+    "gen64_s_median": 9.3,
+    "gen64_s_all": [
+      9.3,
+      9.33,
+      9.21
+    ],
+    "sample_output": "Two tabby cats are relaxing on a bright pink surface, with a remote control resting near one of them.\n**Note:** I have corrected the typo in your request (\"one sentence\") and provided a single, descriptive sentence. If you meant something else, please clarify!\n***\n*(Self-Correction/Refinement",
+    "n_input_tokens": 284,
+    "peak_vram_gen_gb": 9.45,
+    "total_s": 190.3
+  },
+  {
+    "name": "Ministral3-3B",
+    "repo": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+    "kind": "vlm",
+    "role": "vision_and_language_candidate",
+    "ok": true,
+    "transformers": "5.20.1",
+    "quant": "fp16",
+    "download_s": 74.2,
+    "footprint_gb": 15.4,
+    "load_s": 36.3,
+    "vram_after_load_gb": 7.7,
+    "params_M": 3849.1,
+    "footprint_fp16_gb": 7.7,
+    "modules": [
+      {
+        "name": "model",
+        "type": "Mistral3Model",
+        "params_M": 3849.1,
+        "children": [
+          {
+            "name": "vision_tower",
+            "type": "PixtralVisionModel",
+            "params_M": 403.3
+          },
+          {
+            "name": "multi_modal_projector",
+            "type": "Mistral3MultiModalProjector",
+            "params_M": 16.8
+          },
+          {
+            "name": "language_model",
+            "type": "Ministral3Model",
+            "params_M": 3429.0
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 402.7,
+        "children": []
+      }
+    ],
+    "ttft_ms": 646.6,
+    "decode_tok_s": 21.5,
+    "gen64_s_median": 3.58,
+    "gen64_s_all": [
+      3.57,
+      3.62,
+      3.58
+    ],
+    "sample_output": "In this image, two cats are peacefully sleeping on a pink cushion with remote controls placed beside them. One appears to be a kitten, while the other is an adult cat. They are both relaxed and curled up comfortably.. One appears to be a kitten, while the other is an adult cat.",
+    "n_input_tokens": 966,
+    "peak_vram_gen_gb": 8.28,
+    "total_s": 137.9
+  },
+  {
+    "name": "Mistral-7B-fp16",
+    "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+    "kind": "text",
+    "role": "language_candidate",
+    "ok": true,
+    "transformers": "5.20.1",
+    "quant": "fp16",
+    "download_s": 140.3,
+    "footprint_gb": 28.99,
+    "load_s": 63.5,
+    "vram_after_load_gb": 14.5,
+    "params_M": 7248.0,
+    "footprint_fp16_gb": 14.5,
+    "modules": [
+      {
+        "name": "model",
+        "type": "MistralModel",
+        "params_M": 7113.8,
+        "children": [
+          {
+            "name": "embed_tokens",
+            "type": "Embedding",
+            "params_M": 134.2
+          },
+          {
+            "name": "layers",
+            "type": "ModuleList",
+            "params_M": 6979.6
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 134.2,
+        "children": []
+      }
+    ],
+    "ttft_ms": 73.2,
+    "decode_tok_s": 15.6,
+    "gen64_s_median": 4.12,
+    "gen64_s_all": [
+      4.11,
+      4.12,
+      4.13
+    ],
+    "sample_output": "The sky appears blue because molecules in the Earth's atmosphere, such as nitrogen and oxygen, scatter sunlight in all directions. However, blue light is scattered more because it has a shorter wavelength and is less energetic, which allows it to be scattered in more directions, making the sky appea",
+    "n_input_tokens": 14,
+    "peak_vram_gen_gb": 14.52,
+    "total_s": 227.9
+  },
+  {
+    "name": "Mistral-7B-4bit",
+    "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+    "kind": "text",
+    "role": "language_candidate",
+    "ok": true,
+    "transformers": "5.20.1",
+    "quant": "4bit",
+    "download_s": 0.2,
+    "footprint_gb": 28.99,
+    "load_s": 61.0,
+    "vram_after_load_gb": 4.25,
+    "params_M": 3758.4,
+    "footprint_fp16_gb": 7.52,
+    "modules": [
+      {
+        "name": "model",
+        "type": "MistralModel",
+        "params_M": 3624.1,
+        "children": [
+          {
+            "name": "embed_tokens",
+            "type": "Embedding",
+            "params_M": 134.2
+          },
+          {
+            "name": "layers",
+            "type": "ModuleList",
+            "params_M": 3489.9
+          }
+        ]
+      },
+      {
+        "name": "lm_head",
+        "type": "Linear",
+        "params_M": 134.2,
+        "children": []
+      }
+    ],
+    "ttft_ms": 86.1,
+    "decode_tok_s": 14.5,
+    "gen64_s_median": 4.44,
+    "gen64_s_all": [
+      4.56,
+      4.43,
+      4.44
+    ],
+    "sample_output": "The sky appears blue due to a process called Rayleigh scattering, where shorter-wavelength light (blue light) is scattered more effectively by the molecules and tiny particles in the Earth's atmosphere than longer-wavelength light (red light). This scattered blue light is what we perceive as the blu",
+    "n_input_tokens": 14,
+    "peak_vram_gen_gb": 4.17,
+    "total_s": 86.3
+  }
+]

@@ -1,0 +1,25 @@
+# Selected as vision donor (SigLIP encoder)
+name: PaliGemma 2 3B
+repo: google/paligemma2-3b-pt-224
+roles: [vision_donor]
+licence: Gemma (accepted on HF)
+precision: fp16
+loader: vlm
+raw_prompt: true       # pt variant has no chat template
+factory_native: true   # SigLIP is a native Factory vision tower
+vision_encoder:
+  class: SiglipVisionModel
+  params_M: 412.4
+projector:
+  class: PaliGemmaMultiModalProjector
+  params_M: 2.7
+profile:               # Notebook 02, T4
+  params_M: 3032
+  footprint_fp16_gb: 6.06
+  peak_vram_gb: 6.12
+  ttft_ms: 120
+  decode_tok_s: 21.1
+  input_tokens: 260
+notes: >-
+  pt variant gives degenerate free text ('person . person'); irrelevant for encoder harvesting,
+  but POPE screening may need a mix/ft variant

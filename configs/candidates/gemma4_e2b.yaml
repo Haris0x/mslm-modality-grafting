@@ -1,0 +1,28 @@
+# Selected as vision donor and language backbone (enables self-graft vs cross-graft comparison)
+name: Gemma 4 E2B
+repo: google/gemma-4-E2B-it
+roles: [vision_donor, language_backbone]
+licence: Gemma (accepted on HF)
+precision: fp16
+loader: vlm            # profile_one.py kind; AutoModelForImageTextToText + AutoProcessor
+chat_template: model default (processor.apply_chat_template)
+factory_native: false  # needs custom TinyLLaVA Factory LLM wrapper + template
+vision_encoder:
+  class: Gemma4VisionModel
+  params_M: 167.4
+projector:
+  class: Gemma4MultimodalEmbedder (embed_vision)
+  params_M: 1.2
+language_model:
+  class: Gemma4TextModel
+  params_M: 4628.6     # about half is embeddings
+harvest_notes: drop audio_tower (Gemma4AudioModel, 304.8M) and embed_audio when harvesting
+profile:               # Notebook 04, transformers 5.20.1, T4
+  params_M: 5104
+  vram_after_load_gb: 10.21
+  peak_vram_gb: 10.29
+  load_s: 19.0
+  ttft_ms: 237
+  decode_tok_s: 13.8
+  input_tokens: 284
+notes: fp16 output coherent (no overflow)

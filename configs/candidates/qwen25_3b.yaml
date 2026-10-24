@@ -1,0 +1,23 @@
+# Selected as language backbone (anchor)
+name: Qwen2.5-3B
+repo: Qwen/Qwen2.5-3B             # base, used for MMLU
+repo_instruct: Qwen/Qwen2.5-3B-Instruct
+roles: [language_backbone]
+precision: fp16
+loader: text
+chat_template: model default (tokenizer.apply_chat_template)
+factory_native: true              # Qwen2 family; template name still to confirm in Factory
+profile:                          # Notebook 02 (Instruct), T4
+  params_M: 3086
+  footprint_fp16_gb: 6.17
+  peak_vram_gb: 6.19
+  ttft_ms: 58
+  decode_tok_s: 20.1
+  input_tokens: 40
+qlora_check:                      # Notebook 03
+  peak_vram_gb: 3.96
+  trainable: 7.4M (0.43%)
+mmlu:                             # Notebook 05, 5-shot fp16, lm_eval 0.4.13
+  acc: 65.65
+  reference: 65.6
+notes: possible swap for a Qwen 3.5 small model (repo IDs not yet verified)

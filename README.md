@@ -1,0 +1,62 @@
+# MSLM — Multimodal Small Language Models
+
+**Benchmark-Driven Modality Grafting for Resource-Constrained Vision-Language Deployment**
+MS-CSIT thesis, NED University of Engineering & Technology — Muhammad Haris Saeed (CT-056/2025).
+Supervisor: Prof. Dr. Raheela Asif · Co-supervisor: Rohail Qamar.
+
+A vision encoder is harvested from a small VLM (donor) and grafted onto a separate small language model (backbone) through a fresh MLP projector, trained LLaVA-style (projector alignment, then visual instruction tuning with LoRA/QLoRA) on free-tier Kaggle T4 GPUs.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `configs/candidates/` | One YAML per selected model: repo, role, precision, loader, module structure, measured profile |
+| `harness/` | `profile_one.py` (efficiency profiling, from NB04), `pope_eval.py` (POPE run/score, from NB06), `run_mmlu.py` (lm-eval MMLU wrapper, setup from NB05), `toolchain_check.py` (LoRA/QLoRA checks, from NB03) |
+| `notebooks/<cycleN_NN_slug>/` | Notebook + `kernel-metadata.json` pulled from Kaggle (push-ready) |
+| `results/<cycleN_NN>/` | Output files downloaded from each notebook's saved Kaggle version |
+| `reports/` | Word reports sent to supervisors (`superseded/` for older versions) |
+| `scripts/kaggle/kg.py` | push / status / output / pull helper around the Kaggle CLI |
+| `docs/mslm_session_handover.json` | Full Cycle 0 + early Cycle 1 context: environment recipes, results, known issues, next tasks |
+
+## Status (25 Oct 2026)
+
+- **Cycle 0** (feasibility and toolchain) — complete.
+- **Cycle 1** harness validation — complete:
+  - MMLU 5-shot, Qwen2.5-3B fp16: **65.65** vs published 65.6 (±2.0 tolerance)
+  - POPE, TinyLLaVA-Phi-2-SigLIP-3.1B fp16: average F1 **86.25** vs published 87.2 (re-scored locally from `results/cycle1_06/pope_answers.jsonl`)
+- **Next:** TinyLLaVA Factory fp16 loading fix; Factory templates for Gemma 4 / Ministral 3; Stage 1 screening (2–22 Nov); pilot alignment (mid-Nov – 10 Dec); progress review 15 Dec.
+
+## Selected candidates
+
+| Role | Models |
+|---|---|
+| Vision donors | Gemma 4 E2B (Gemma 4 vision, 167M) · Ministral 3 3B (Pixtral, 403M) · PaliGemma 2 3B (SigLIP, 412M) |
+| Language backbones | Qwen2.5-3B (anchor) · Gemma 4 E2B · Ministral 3 3B · Mistral 7B v0.3 4-bit (optional) |
+| Baselines | Qwen2.5-VL-3B · TinyLLaVA-Phi-2-SigLIP-3.1B |
+
+Dropped after Cycle 0: Llama 3.2 3B, SmolLM2-1.7B, SmolVLM2-2.2B, Gemma 4 E4B, Florence-2 (reasons in the handover JSON).
+
+## Running on Kaggle
+
+Requires the Kaggle CLI (`pip install kaggle`) and a token in `~/.kaggle/access_token`.
+
+```bash
+python scripts/kaggle/kg.py push notebooks/cycle1_06_harness_pope_validation
+python scripts/kaggle/kg.py status notebooks/cycle1_06_harness_pope_validation
+python scripts/kaggle/kg.py output notebooks/cycle1_06_harness_pope_validation "\.json$"
+```
+
+- `push` creates a new notebook version on Kaggle and runs it as a background commit (equivalent to Save & Run All). The notebook remains viewable and editable on kaggle.com.
+- `kernel-metadata.json` pins the Docker image of the last saved run (`docker_image`). Remove that field to run on Kaggle's current image instead.
+- `HF_TOKEN` is a Kaggle Secret; attach it once per notebook in the editor (Add-ons → Secrets). It is never stored in this repository.
+- Run a quick check (small `--limit`) before any long run; stop GPU sessions when done.
+
+## Notebook notes
+
+- `cycle0_01`: the main `.ipynb` is the cleaned version from the handover. `kaggle_v1_as_run.ipynb` is the version that actually ran on Kaggle (Version 1). Pushing the main file replaces it on Kaggle with a new version.
+- `cycle0_02`: the local copy adds two explanatory markdown paragraphs not present on Kaggle; code is identical.
+- `cycle0_03`, `cycle0_04`, `cycle1_06`: identical to Kaggle. `cycle1_05`: differs only by one blank comment line.
+
+## Environment
+
+Kaggle T4 x2 (sm_75: no native bf16, no FlashAttention-2; fp16 AMP + GradScaler for training). Every result JSON records Python / torch / transformers versions because the Kaggle image drifts between runs. TinyLLaVA needs an isolated transformers 4.40.1 (`/kaggle/tmp/tf440`) run in a subprocess. Full recipes in `docs/mslm_session_handover.json` → `environment_recipes`.

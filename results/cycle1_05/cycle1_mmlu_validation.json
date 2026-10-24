@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen2.5-3B",
+  "task": "mmlu",
+  "num_fewshot": 5,
+  "dtype": "float16",
+  "seed": 1234,
+  "reproduced_acc": 65.65,
+  "stderr": 0.38,
+  "reference_acc": 65.6,
+  "difference": 0.05,
+  "tolerance": 2.0,
+  "within_tolerance": true,
+  "categories": {
+    "humanities": 57.24,
+    "social_sciences": 76.73,
+    "stem": 62.1,
+    "other": 71.0
+  },
+  "full_run_min": 105.2,
+  "results_file": "/kaggle/working/mmlu_qwen25_3b/Qwen__Qwen2.5-3B/results_2026-10-17T20-30-41.088333.json",
+  "transformers": "5.16.1",
+  "torch": "2.11.0+cu128"
+}

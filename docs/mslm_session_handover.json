@@ -1,0 +1,886 @@
+{
+  "handover_meta": {
+    "purpose": "Complete handover of the MSLM thesis working session (claude.ai chat) to Claude Code. Covers project context, decisions, environment recipes, every notebook and result, known issues with fixes, reports produced, schedule and next tasks.",
+    "created": "2026-10-24",
+    "source_session": "claude.ai Project 'MultiModal LLMS Thesis' (Cycle 0 + early Cycle 1)",
+    "how_to_use": "Read sections in order: project -> conventions -> environment_recipes -> notebooks -> results -> candidate_selection -> known_issues -> next_tasks. All numbers are measured unless marked 'estimate'.",
+    "secrets_note": "No secrets are stored here. HF_TOKEN lives only as a Kaggle Secret named HF_TOKEN; recreate locally as an environment variable if needed."
+  },
+  "project": {
+    "thesis_title": "Multimodal Small Language Models: Benchmark-Driven Modality Grafting for Resource-Constrained Vision-Language Deployment",
+    "short_name": "MSLM",
+    "student": {
+      "name": "Muhammad Haris Saeed",
+      "roll_no": "CT-056/2025",
+      "programme": "MS-CSIT (weekend programme), Fall 2026",
+      "university": "NED University of Engineering & Technology, Karachi"
+    },
+    "supervisor": "Prof. Dr. Raheela Asif",
+    "co_supervisor": {
+      "name": "Rohail Qamar (addressed as 'Sir Rohail')",
+      "role_in_practice": "Reviews candidate selection; communicates via WhatsApp; delegated final candidate choice to the student"
+    },
+    "proposal_document": "MS_Thesis_Proposal_Multimodal_SLM_Formatted_1.docx (uploaded in the chat; not in this JSON)",
+    "core_idea": "Harvest the vision encoder from an existing small VLM (donor) and graft it onto a separate small language model (backbone) through a fresh MLP projector, trained in the LLaVA two-stage way (projector alignment, then visual instruction tuning with LoRA/QLoRA), all on free-tier T4 GPUs. Donors and backbones are chosen by benchmark-driven screening.",
+    "methodology_stages": {
+      "stage_1": "Screening: benchmark candidates (text: MMLU via lm-evaluation-harness; vision: POPE etc.) plus efficiency (VRAM, TTFT, throughput); select donors/backbones",
+      "stage_2": "Projector alignment: train only a fresh MLP projector on image-caption pairs (encoder and LM frozen)",
+      "stage_3": "Visual instruction tuning: LoRA/QLoRA on the LM (+ projector)",
+      "evaluation_and_quantization": "Cycle 3: evaluate grafts vs baselines; quantization for deployment"
+    },
+    "spiral_cycles": {
+      "cycle_0": {
+        "name": "Feasibility and toolchain check",
+        "planned": "24 Aug - 30 Sep 2026",
+        "status": "COMPLETE (closed ~24 Oct, ~3.5 weeks late because candidate list was widened on supervisor feedback)"
+      },
+      "cycle_1": {
+        "name": "Harness + pilot",
+        "planned": "harness 20 Sep - 31 Oct; pilot 15 Nov - 15 Dec",
+        "status": "Harness validation COMPLETE (MMLU + POPE passed). Repo/configs, Factory fixes and pilot NOT STARTED."
+      },
+      "cycle_2": {
+        "name": "Stage 1 screening + Stages 2-3 training",
+        "note": "Gantt runs Stage 1 screening 15 Oct - 30 Nov (before pilot) while spiral text puts it after the pilot: open question for supervisors; current working plan runs screening 2-22 Nov in parallel with pilot prep"
+      },
+      "cycle_3": {
+        "name": "Evaluation + quantization"
+      }
+    },
+    "key_dates": {
+      "literature_review_due": "2026-10-31 (extension to mid-November may be requested)",
+      "progress_review": "2026-12-15"
+    }
+  },
+  "conventions_and_user_preferences": {
+    "notebook_style": [
+      "Comments, headings and markdown in notebooks/code must be neutral: never address the user ('you/your') and never read as assistant-written (e.g. 'Save Results of <Work>', not 'Save results for your thesis log').",
+      "Notebook naming on Kaggle: 'MSLM Cycle<N> <NN> - <Title>' (e.g. 'MSLM Cycle1 05 - Harness Validation MMLU'). Local files: cycle<N>_<NN>_<slug>.ipynb.",
+      "Each notebook starts with a markdown cell: Objective, Reference/Candidates, Setup/Method, Acceptance criterion, Procedure, Runtime configuration, Persistence. Ends with an 'Observations' markdown cell with blank prompts."
+    ],
+    "kaggle_run_policy": [
+      "Always save results persistently (Save Version) after a successful run, with output files.",
+      "Always stop the GPU session when done.",
+      "Long runs (> ~15 min or noisy output): use background 'Save & Run All (Commit)'. Short checks: interactive session.",
+      "Run a quick check (small subset) before any long run."
+    ],
+    "autonomy": "Create new thesis notebooks whenever needed without waiting to be asked.",
+    "reports": "Word reports: Calibri 11pt, A4, 1-inch margins, dark-blue headings (#1F3864, H2 #2E5597), tables with light-blue header fill (#DCE6F1) and grey borders, page-number footer. Built with docx-js (node). User sends Word files to supervisors via WhatsApp.",
+    "communication": "User sometimes wants Roman Urdu + English mixed text (e.g. voice-note scripts for supervisor). Supervisor is addressed 'Sir' (Rohail Qamar) / 'Ma'am' (Prof. Raheela Asif)."
+  },
+  "compute_platform": {
+    "primary": "Kaggle free tier: GPU T4 x2 (each 15.6 GB usable, compute capability sm_75), 30 GPU hours/week, 12 h max per session, Internet On",
+    "no_paid_compute": "User has no Google Colab Pro; free Colab is only a backup. Paid compute question removed from discussion points.",
+    "t4_limits": [
+      "No native bf16 (bf16 'supported' flag = slow emulation)",
+      "No FlashAttention-2",
+      "fp16 mixed precision with GradScaler is the training mode and has been verified stable"
+    ],
+    "kaggle_account": "muhammadharissaeed",
+    "kaggle_secret": "HF_TOKEN (attach under Add-ons -> Secrets). Licences accepted on HF: Llama 3.2, PaliGemma 2 (Gemma), Mistral models.",
+    "environment_drift_observed": [
+      {
+        "when": "Cycle 0 early (Notebooks 01-03)",
+        "python": "3.12",
+        "torch": "2.10.0+cu128",
+        "transformers": "5.17 (main)"
+      },
+      {
+        "when": "Notebook 04 (2026-10-17)",
+        "python": "3.13.15",
+        "torch": "2.11.0+cu128",
+        "transformers": "5.20.1"
+      },
+      {
+        "when": "Notebook 05 (lm_eval install pins)",
+        "python": "3.13.15",
+        "torch": "2.11.0+cu128",
+        "transformers": "5.16.1",
+        "lm_eval": "0.4.13"
+      }
+    ],
+    "kaggle_operational_lessons": [
+      "Background commit queue can be instant or > 1 hour.",
+      "Interactive sessions: browser tab rendering thousands of tqdm/progress lines can freeze Chrome -> use background commits for long runs.",
+      "Interactive sessions reset after disconnects and lose pip installs -> re-run from top.",
+      "Quick Save only persists output files if Advanced Settings -> 'Always save output when creating a Quick Save' is chosen.",
+      "Opening the editor URL of a notebook with a running session re-attaches to it."
+    ]
+  },
+  "environment_recipes": {
+    "main_env_current_models": {
+      "use_for": "Gemma 4, Ministral 3, Mistral 7B, Qwen2.5, Llama 3.2, SmolLM2, SmolVLM2, PaliGemma 2, Qwen2.5-VL",
+      "install": "pip install -q -U transformers accelerate bitsandbytes num2words",
+      "notes": [
+        "num2words required by SmolVLM2 processor",
+        "Uninstall torchao before PEFT 0.21 (pip uninstall -y torchao) because PEFT 0.21 requires torchao>0.16 and Kaggle shipped 0.10",
+        "transformers 5.x uses dtype= instead of torch_dtype= (profile script handles both)"
+      ]
+    },
+    "tinyllava_isolated_env": {
+      "why": "TinyLLaVA HF remote code (tinyllava/TinyLLaVA-Phi-2-SigLIP-3.1B) breaks on transformers 5.x (errors: '_supports_sdpa' attribute, tie_weights() unexpected kwarg 'recompute_mapping').",
+      "install_python_3_13": [
+        "pip install -q --no-deps --target /kaggle/tmp/tf440 \"transformers==4.40.1\" \"tokenizers==0.20.3\" \"accelerate==0.27.2\" \"huggingface-hub==0.24.6\"",
+        "sed -i 's/\"tokenizers\": \"tokenizers>=0.19,<0.20\"/\"tokenizers\": \"tokenizers>=0.19\"/' /kaggle/tmp/tf440/transformers/dependency_versions_table.py"
+      ],
+      "why_tokenizers_0_20_3": "tokenizers 0.19.1 (pinned by transformers 4.40.1) has NO Python 3.13 wheel (source build fails). 0.20.3 has a 3.13 wheel; the version pin is relaxed via sed. TinyLLaVA uses the slow tokenizer (use_fast=False) so results are unaffected. Verified locally and on Kaggle.",
+      "python_3_12_variant": "On Python 3.12 the original tokenizers==0.19.1 works without the sed patch.",
+      "extra_deps_for_factory_or_remote_code": "einops==0.6.1 einops-exts==0.0.4 timm==0.6.13 shortuuid (needed in tf440 when using TinyLLaVA Factory code paths)",
+      "how_to_run": "Run TinyLLaVA in a subprocess: PYTHONPATH=/kaggle/tmp/tf440 python script.py (keeps main kernel on transformers 5.x).",
+      "load_code": "AutoModelForCausalLM.from_pretrained(MODEL, trust_remote_code=True, torch_dtype=torch.float16).to('cuda:0').eval(); tok = AutoTokenizer.from_pretrained(MODEL, use_fast=False, model_max_length=cfg.tokenizer_model_max_length, padding_side=cfg.tokenizer_padding_side); answer, _ = model.chat(prompt=..., image=<path>, tokenizer=tok, max_new_tokens=N)"
+    },
+    "tinyllava_factory_repo": {
+      "repo": "https://github.com/TinyLLaVA/TinyLLaVA_Factory",
+      "install": "Install WITHOUT deps (pip install --no-deps -e .) because it pins torch==2.0.1 which breaks Kaggle CUDA.",
+      "required_extras": "deepspeed (imported at load time even for inference), einops, timm, shortuuid",
+      "python_3_12_patch": "sed -i 's/^@dataclass$/@dataclass(eq=False)/' on the Factory template formatter file (Python 3.12 rejects mutable dataclass defaults in templates)",
+      "known_problem": "Factory loader loads all 3.2B params in fp32 on CPU (12.9 GB, ~8.5 min load in Notebook 03) -> 14.24 GB GPU peak when moved. FIX NEEDED before pilot: cast to fp16 before .cuda() / load with torch_dtype=float16.",
+      "native_llm_families": "Qwen (incl. Qwen2.5), Gemma (older), Phi, TinyLlama, StableLM, OpenELM. NOT native: Gemma 4, Ministral 3/Mistral, Llama 3.2, SmolLM2 -> need custom template + model class."
+    },
+    "lm_evaluation_harness": {
+      "version_used": "0.4.13",
+      "install": "pip install -q -U \"lm_eval[hf]\"",
+      "command": "lm_eval --model hf --model_args pretrained=<repo>,dtype=float16 --tasks mmlu --num_fewshot 5 --batch_size auto --seed 1234 --device cuda:0 --output_path <dir>",
+      "gotcha": "Do NOT put device=cuda:0 inside --model_args with 0.4.13 (TypeError: HFLM() got multiple values for keyword argument 'device'). Use --device.",
+      "results_json_keys": "results['mmlu']['acc,none'], ['acc_stderr,none']; categories mmlu_humanities, mmlu_social_sciences, mmlu_stem, mmlu_other",
+      "quick_check": "--limit 5 (5 questions per subject, ~2 min)"
+    },
+    "pope_eval_pipeline": {
+      "data": "https://github.com/AoiDragon/POPE/raw/e3e39262c85a6a83f26cf5094022a782cb0df58d/output/coco/coco_pope_{random,popular,adversarial}.json (JSONL lines: question_id, image, text, label). Counts: random 2910, popular 3000, adversarial 3000 = 8910 (same set as LLaVA/TinyLLaVA llava_pope_test). 500 unique images.",
+      "images": "http://images.cocodataset.org/val2014/<COCO_val2014_XXXXXXXXXXXX.jpg> downloaded individually (16 threads) to /kaggle/tmp/val2014",
+      "prompt": "question + '\\nAnswer the question using a single word or phrase.' (LLaVA convention), greedy, max_new_tokens=8",
+      "scoring_rule_official": "Take first sentence (split on '.'), remove commas, split on spaces; if 'No' or 'not' or 'no' in words -> 'no' else 'yes'. Positive class = yes. Per split: accuracy, precision, recall, F1, yes_ratio. Report average F1 over 3 splits.",
+      "script": "/kaggle/working/pope_eval.py with modes: run <limit> <out.jsonl> (resumable, appends) and score <out.jsonl> [summary.json]. Full source is in local notebook cycle1_06_harness_pope_validation.ipynb (cell '3. Evaluation Script').",
+      "speed": "~0.47 s/question on T4 (TinyLLaVA 3.1B fp16) -> 70.6 min for 8910"
+    },
+    "profiling_harness": {
+      "script": "profile_one.py (written by Notebooks 02/04): one model per subprocess for clean VRAM; fp16 (or 4-bit NF4 via BitsAndBytesConfig with fp16 compute, double quant); GPU 0 only; greedy; 1 warm-up + median of 3; measures footprint (disk), params per module (module_tree), load_s, vram_after_load_gb, peak_vram_gen_gb, ttft_ms, decode_tok_s (64 new tokens), n_input_tokens, sample_output; deletes HF cache after each model unless keep_cache (reused by a later config of the same repo).",
+      "test_image": "http://images.cocodataset.org/val2017/000000039769.jpg (two cats on a sofa)",
+      "caveat": "Param counts under 4-bit are understated (packed weights)."
+    }
+  },
+  "notebooks": [
+    {
+      "id": "01",
+      "kaggle_title": "MSLM Cycle0 01 - TinyLLaVA Toolchain Smoke Test",
+      "kaggle_url": "https://www.kaggle.com/code/muhammadharissaeed/mslm-cycle0-01-tinyllava-toolchain-smoke-test",
+      "local_file": "cycle0_01_tinyllava_smoke_test.ipynb",
+      "saved_version": "Version 1 (Quick Save with output)",
+      "purpose": "Install TinyLLaVA Factory; run pretrained TinyLLaVA via HF remote code (Path A) and via Factory pipeline (Path B)",
+      "results": {
+        "path_A_hf": {
+          "load_s": 80.8,
+          "gen_s": 10.8,
+          "peak_vram_gb": 7.15
+        },
+        "path_B_factory": {
+          "load_s_cached": 17.0,
+          "peak_vram_gb": 14.24
+        },
+        "component_split_M": {
+          "language_model": 2779.7,
+          "vision_tower": 428.2,
+          "connector": 9.5
+        }
+      },
+      "fixes": [
+        "deepspeed install",
+        "Python 3.12 dataclass patch",
+        "huggingface-hub==0.24.6 in tf440"
+      ]
+    },
+    {
+      "id": "02",
+      "kaggle_title": "MSLM Cycle0 02 - Candidate Model Profiling",
+      "kaggle_url": "https://www.kaggle.com/code/muhammadharissaeed/mslm-cycle0-02-candidate-model-profiling",
+      "local_file": "cycle0_02_candidate_profiling.ipynb",
+      "saved_version": "Version 5 (all 7 candidates)",
+      "outputs": [
+        "cycle0_candidate_profiles.csv",
+        "cycle0_candidate_profiles.json",
+        "profile_one.py"
+      ],
+      "purpose": "Profile the 7 original Appendix B candidates (fp16)"
+    },
+    {
+      "id": "03",
+      "kaggle_title": "MSLM Cycle0 03 - Training Toolchain Verification",
+      "kaggle_url": "https://www.kaggle.com/code/muhammadharissaeed/mslm-cycle0-03-training-toolchain-verification",
+      "local_file": "cycle0_03_training_toolchain.ipynb",
+      "saved_version": "Version 1",
+      "outputs": [
+        "cycle0_toolchain_checks.json"
+      ],
+      "purpose": "bitsandbytes 4-bit inference, LoRA fp16 training, QLoRA training, Factory loading precision"
+    },
+    {
+      "id": "04",
+      "kaggle_title": "MSLM Cycle0 04 - Additional Candidate Profiling",
+      "kaggle_slug": "mslm-cycle0-04-additional-candidate-profiling",
+      "local_file": "cycle0_04_additional_candidates.ipynb",
+      "saved_version": "Version 1 ('v1 - Gemma 4, Ministral 3, Mistral 7B profiled', Quick Save with output)",
+      "outputs": [
+        "cycle0_additional_candidates.csv",
+        "cycle0_additional_candidates.json"
+      ],
+      "purpose": "Supervisor-suggested models: Gemma 4 E2B (fp16), Gemma 4 E4B (4-bit), Ministral 3 3B (fp16), Mistral 7B v0.3 (fp16 + 4-bit)"
+    },
+    {
+      "id": "05",
+      "kaggle_title": "MSLM Cycle1 05 - Harness Validation MMLU",
+      "kaggle_url": "https://www.kaggle.com/code/muhammadharissaeed/mslm-cycle1-05-harness-validation-mmlu",
+      "local_file": "cycle1_05_harness_mmlu_validation.ipynb",
+      "saved_version": "Version 1 ('v1 - MMLU reproduction Qwen2.5-3B (full run)', background commit, ran 6721.8 s)",
+      "outputs": [
+        "cycle1_mmlu_validation.json",
+        "mmlu_qwen25_3b/ (per-subject lm_eval results)",
+        "mmlu_quick_check/"
+      ],
+      "structure": "md intro; 1 setup (lm_eval install, versions); 2 config (MODEL='Qwen/Qwen2.5-3B', REFERENCE_MMLU=65.6, TOLERANCE=2.0, NUM_FEWSHOT=5, SEED=1234, MODEL_ARGS='pretrained=...,dtype=float16'); 3 quick check (--limit 5); 4 full run (timed); 5 results (flat code, writes JSON); Observations",
+      "note": "Local .ipynb and Kaggle draft both use MODEL_ARGS='pretrained=...,dtype=float16' and pass --device cuda:0 to lm_eval (synced 2026-10-24)."
+    },
+    {
+      "id": "06",
+      "kaggle_title": "MSLM Cycle1 06 - Harness Validation POPE",
+      "kaggle_slug": "mslm-cycle1-06-harness-validation-pope",
+      "local_file": "cycle1_06_harness_pope_validation.ipynb",
+      "saved_version": "Version 2 ('v2 - POPE TinyLLaVA full run (tokenizers fix)', background commit). Version 1 failed (tokenizers on Py3.13).",
+      "outputs": [
+        "cycle1_pope_validation.json",
+        "pope_answers.jsonl",
+        "pope_quick.jsonl",
+        "pope_eval.py",
+        "pope/ (question files)"
+      ],
+      "structure": "md intro; 1 setup (tf440 install + sed patch); 2 POPE data download; 3 %%writefile pope_eval.py; 4 quick check (20/split); 5 full run (timed); 6 results; Observations"
+    }
+  ],
+  "results": {
+    "profiling_all": [
+      {
+        "model": "SmolVLM2-2.2B",
+        "repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+        "role": "vision",
+        "precision": "fp16",
+        "params_M": 2247,
+        "footprint_fp16_gb": 4.49,
+        "peak_vram_gb": 4.83,
+        "ttft_ms": 768,
+        "decode_tok_s": 35.5,
+        "input_tokens": 1098,
+        "notebook": "02"
+      },
+      {
+        "model": "PaliGemma 2 3B",
+        "repo": "google/paligemma2-3b-pt-224",
+        "role": "vision",
+        "precision": "fp16",
+        "params_M": 3032,
+        "footprint_fp16_gb": 6.06,
+        "peak_vram_gb": 6.12,
+        "ttft_ms": 120,
+        "decode_tok_s": 21.1,
+        "input_tokens": 260,
+        "notebook": "02",
+        "note": "pretrained (pt) variant: free-text output degenerate ('person . person'); irrelevant for encoder harvesting"
+      },
+      {
+        "model": "TinyLLaVA-Phi-2-SigLIP-3.1B",
+        "repo": "tinyllava/TinyLLaVA-Phi-2-SigLIP-3.1B",
+        "role": "vision/baseline",
+        "precision": "fp16",
+        "params_M": 3217,
+        "footprint_fp16_gb": 6.43,
+        "peak_vram_gb": 7.15,
+        "ttft_ms": 382,
+        "decode_tok_s": 29.0,
+        "decode_note": "via chat() API, 12 tokens, approximate",
+        "notebook": "02",
+        "transformers": "4.40.1"
+      },
+      {
+        "model": "Gemma 4 E2B",
+        "repo": "google/gemma-4-E2B-it",
+        "role": "vision+language",
+        "precision": "fp16",
+        "params_M": 5104,
+        "peak_vram_gb": 10.29,
+        "vram_after_load_gb": 10.21,
+        "load_s": 19.0,
+        "ttft_ms": 237,
+        "decode_tok_s": 13.8,
+        "input_tokens": 284,
+        "notebook": "04",
+        "note": "fp16 output coherent (no overflow); ~half of params are embeddings"
+      },
+      {
+        "model": "Gemma 4 E4B",
+        "repo": "google/gemma-4-E4B-it",
+        "role": "vision+language",
+        "precision": "4-bit NF4",
+        "params_M_reported": 5723.7,
+        "params_M_true_approx": 8000,
+        "peak_vram_gb": 9.45,
+        "load_s": 67.6,
+        "ttft_ms": 511.7,
+        "decode_tok_s": 7.2,
+        "input_tokens": 284,
+        "notebook": "04"
+      },
+      {
+        "model": "Ministral 3 3B",
+        "repo": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+        "role": "vision+language",
+        "precision": "fp16",
+        "params_M": 3849,
+        "peak_vram_gb": 8.28,
+        "vram_after_load_gb": 7.7,
+        "load_s": 36.3,
+        "ttft_ms": 646.6,
+        "decode_tok_s": 21.5,
+        "input_tokens": 966,
+        "disk_footprint_gb": 15.4,
+        "disk_note": "repo likely stores weights twice",
+        "notebook": "04",
+        "note": "default Instruct release is FP8 (unsupported on T4) -> use the -BF16 repo"
+      },
+      {
+        "model": "Qwen2.5-3B (Instruct)",
+        "repo": "Qwen/Qwen2.5-3B-Instruct",
+        "role": "language",
+        "precision": "fp16",
+        "params_M": 3086,
+        "footprint_fp16_gb": 6.17,
+        "peak_vram_gb": 6.19,
+        "ttft_ms": 58,
+        "decode_tok_s": 20.1,
+        "input_tokens": 40,
+        "notebook": "02"
+      },
+      {
+        "model": "Llama 3.2 3B",
+        "repo": "meta-llama/Llama-3.2-3B-Instruct",
+        "role": "language",
+        "precision": "fp16",
+        "params_M": 3213,
+        "footprint_fp16_gb": 6.43,
+        "peak_vram_gb": 6.45,
+        "ttft_ms": 48,
+        "decode_tok_s": 24.1,
+        "input_tokens": 46,
+        "notebook": "02"
+      },
+      {
+        "model": "SmolLM2-1.7B",
+        "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "role": "language",
+        "precision": "fp16",
+        "params_M": 1711,
+        "footprint_fp16_gb": 3.42,
+        "peak_vram_gb": 3.45,
+        "ttft_ms": 32,
+        "decode_tok_s": 41.0,
+        "input_tokens": 40,
+        "notebook": "02"
+      },
+      {
+        "model": "Mistral 7B v0.3",
+        "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+        "role": "language",
+        "precision": "fp16",
+        "params_M": 7248,
+        "peak_vram_gb": 14.52,
+        "vram_after_load_gb": 14.5,
+        "load_s": 63.5,
+        "ttft_ms": 73.2,
+        "decode_tok_s": 15.6,
+        "input_tokens": 14,
+        "disk_footprint_gb": 28.99,
+        "notebook": "04"
+      },
+      {
+        "model": "Mistral 7B v0.3",
+        "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+        "role": "language",
+        "precision": "4-bit NF4",
+        "params_M": 7248,
+        "peak_vram_gb": 4.17,
+        "vram_after_load_gb": 4.25,
+        "load_s": 61.0,
+        "ttft_ms": 86.1,
+        "decode_tok_s": 14.5,
+        "input_tokens": 14,
+        "notebook": "04"
+      },
+      {
+        "model": "Qwen2.5-VL-3B",
+        "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "role": "baseline",
+        "precision": "fp16",
+        "params_M": 3755,
+        "footprint_fp16_gb": 7.51,
+        "peak_vram_gb": 7.59,
+        "ttft_ms": 398,
+        "decode_tok_s": 19.7,
+        "input_tokens": 419,
+        "notebook": "02"
+      }
+    ],
+    "module_structure_vision": [
+      {
+        "model": "Gemma 4 E2B",
+        "encoder_class": "Gemma4VisionModel",
+        "encoder_M": 167.4,
+        "projector_class": "Gemma4MultimodalEmbedder (embed_vision)",
+        "projector_M": 1.2,
+        "language_model": "Gemma4TextModel 4628.6M",
+        "extra": "audio_tower Gemma4AudioModel 304.8M (drop when harvesting); embed_audio 2.4M; lm_head 402.7M"
+      },
+      {
+        "model": "Gemma 4 E4B (4-bit counts)",
+        "encoder_class": "Gemma4VisionModel",
+        "encoder_M": 91.6,
+        "projector_M": 1.0,
+        "language_model": "Gemma4TextModel 5476.6M",
+        "extra": "audio 152.5M"
+      },
+      {
+        "model": "Ministral 3 3B",
+        "encoder_class": "PixtralVisionModel",
+        "encoder_M": 403.3,
+        "projector_class": "Mistral3MultiModalProjector",
+        "projector_M": 16.8,
+        "language_model": "Ministral3Model 3429.0M",
+        "extra": "lm_head 402.7M"
+      },
+      {
+        "model": "SmolVLM2-2.2B",
+        "encoder_class": "SmolVLMVisionTransformer",
+        "encoder_M": 413.0,
+        "projector_class": "SmolVLMConnector",
+        "projector_M": 21.2
+      },
+      {
+        "model": "PaliGemma 2 3B",
+        "encoder_class": "SiglipVisionModel",
+        "encoder_M": 412.4,
+        "projector_class": "PaliGemmaMultiModalProjector",
+        "projector_M": 2.7
+      },
+      {
+        "model": "TinyLLaVA-3.1B",
+        "encoder_class": "SiglipVisionModel (siglip-so400m)",
+        "encoder_M": 428.2,
+        "projector_class": "MLP mlp2x_gelu",
+        "projector_M": 9.5
+      },
+      {
+        "model": "Qwen2.5-VL-3B",
+        "encoder_class": "Qwen2_5_VisionTransformerPretrainedModel",
+        "encoder_M": 668.7,
+        "projector": "integrated"
+      }
+    ],
+    "toolchain_checks_nb03": [
+      {
+        "check": "bitsandbytes 4-bit NF4 inference",
+        "model": "Qwen2.5-3B",
+        "peak_vram_gb": 2.11,
+        "footprint_gb": 2.01,
+        "result": "pass"
+      },
+      {
+        "check": "LoRA fp16 mixed precision",
+        "model": "SmolLM2-1.7B",
+        "trainable": "6.3M (0.37%)",
+        "loss_first_last": [
+          0.604,
+          0.0003
+        ],
+        "peak_vram_gb": 4.33,
+        "result": "pass, all losses finite"
+      },
+      {
+        "check": "QLoRA (4-bit + LoRA)",
+        "model": "Qwen2.5-3B",
+        "trainable": "7.4M (0.43%)",
+        "loss_first_last": [
+          0.528,
+          0.0007
+        ],
+        "peak_vram_gb": 3.96,
+        "result": "pass, all losses finite"
+      },
+      {
+        "check": "Factory loading precision",
+        "model": "TinyLLaVA-3.1B",
+        "load_s": 507.4,
+        "param_dtypes_M": {
+          "torch.float32": 3217.4
+        },
+        "devices": [
+          "cpu"
+        ],
+        "result": "all weights fp32 on CPU -> explains 14.24 GB GPU peak"
+      }
+    ],
+    "lora_config_used": {
+      "rank": 16,
+      "targets": "attention projections",
+      "steps": 30,
+      "lr": 0.0002,
+      "precision": "fp16 AMP + GradScaler",
+      "data": "short repeated passage (stability/memory test only)"
+    },
+    "harness_validation": {
+      "mmlu": {
+        "model": "Qwen/Qwen2.5-3B (base)",
+        "task": "mmlu 5-shot",
+        "dtype": "float16",
+        "seed": 1234,
+        "reproduced_acc": 65.65,
+        "stderr": 0.38,
+        "reference_acc": 65.6,
+        "reference_source": "Qwen2.5 Technical Report Table 5 (arXiv:2412.15115); Qwen3 report lists 65.62",
+        "difference": 0.05,
+        "tolerance": 2.0,
+        "within_tolerance": true,
+        "categories": {
+          "humanities": 57.24,
+          "social_sciences": 76.73,
+          "stem": 62.1,
+          "other": 71.0
+        },
+        "full_run_min": 105.2,
+        "total_commit_s": 6721.8,
+        "transformers": "5.16.1",
+        "torch": "2.11.0+cu128",
+        "lm_eval": "0.4.13"
+      },
+      "pope": {
+        "model": "tinyllava/TinyLLaVA-Phi-2-SigLIP-3.1B",
+        "dtype": "float16",
+        "splits": {
+          "random": {
+            "n": 2910,
+            "accuracy": 88.52,
+            "precision": 98.34,
+            "recall": 79.07,
+            "f1": 87.66,
+            "yes_ratio": 41.44
+          },
+          "popular": {
+            "n": 3000,
+            "accuracy": 87.2,
+            "precision": 94.43,
+            "recall": 79.07,
+            "f1": 86.07,
+            "yes_ratio": 41.87
+          },
+          "adversarial": {
+            "n": 3000,
+            "accuracy": 86.07,
+            "precision": 91.94,
+            "recall": 79.07,
+            "f1": 85.02,
+            "yes_ratio": 43.0
+          }
+        },
+        "avg_f1": 86.25,
+        "reference_f1": 87.2,
+        "reference_source": "TinyLLaVA-Phi-2-SigLIP-3.1B model card / TinyLLaVA Factory model zoo",
+        "difference": -0.95,
+        "tolerance": 2.0,
+        "within_tolerance": true,
+        "full_run_min": 70.6,
+        "quick_check_avg_f1_60q": 86.14,
+        "env": "transformers 4.40.1 + tokenizers 0.20.3 (isolated), torch 2.11.0+cu128, Python 3.13.15"
+      },
+      "status": "BOTH PASSED -> harness validated; Stage 1 screening can start"
+    },
+    "gpu_budget_estimates": {
+      "mmlu_full_per_3B_model_h": 1.75,
+      "pope_full_per_3B_vlm_h": 1.2,
+      "stage1_text_three_backbones_h": "5-6",
+      "weekly_quota_h": 30
+    }
+  },
+  "candidate_selection_final": {
+    "decision_basis": "Co-supervisor delegated the choice to the student. Guidance: prefer latest releases incl. Gemma and Mistral; SLM range 0.6B-7B (search HF with that size filter); 3 donors + 3 backbones (proposal); diversity over near-duplicates; Cycle 0 evidence (VRAM fit, speed, encoder separability, Factory support).",
+    "status_note": "Recommended by the assistant and written into the Cycle 0 Final Report as final; the user did not explicitly object. Confirm with user if in doubt.",
+    "vision_donors": [
+      {
+        "model": "Gemma 4 E2B",
+        "repo": "google/gemma-4-E2B-it",
+        "encoder": "Gemma 4 vision, 167M",
+        "why": "latest Gemma, smallest encoder (efficiency end), fp16 stable"
+      },
+      {
+        "model": "Ministral 3 3B",
+        "repo": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+        "encoder": "Pixtral, 403M",
+        "why": "latest small Mistral, Apache 2.0, distinct family from SigLIP"
+      },
+      {
+        "model": "PaliGemma 2 3B",
+        "repo": "google/paligemma2-3b-pt-224",
+        "encoder": "SigLIP, 412M",
+        "why": "standard encoder, fastest VLM TTFT (120 ms)"
+      }
+    ],
+    "language_backbones": [
+      {
+        "model": "Qwen2.5-3B",
+        "repo": "Qwen/Qwen2.5-3B (base) / Qwen/Qwen2.5-3B-Instruct",
+        "why": "anchor: only Factory-native backbone, QLoRA verified, MMLU validated"
+      },
+      {
+        "model": "Gemma 4 E2B",
+        "repo": "google/gemma-4-E2B-it",
+        "why": "latest Gemma; enables self-graft"
+      },
+      {
+        "model": "Ministral 3 3B",
+        "repo": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+        "why": "latest small Mistral; enables self-graft"
+      },
+      {
+        "model": "Mistral 7B v0.3 (optional)",
+        "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+        "precision": "4-bit",
+        "why": "upper end of 0.6B-7B; 4.17 GB; only if GPU budget allows"
+      }
+    ],
+    "baselines": [
+      {
+        "model": "Qwen2.5-VL-3B",
+        "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "role": "off-the-shelf VLM baseline (proposal)"
+      },
+      {
+        "model": "TinyLLaVA-Phi-2-SigLIP-3.1B",
+        "repo": "tinyllava/TinyLLaVA-Phi-2-SigLIP-3.1B",
+        "role": "reference Factory graft; POPE validation model; SigLIP duplicates PaliGemma so not a donor"
+      }
+    ],
+    "dropped": {
+      "Llama 3.2 3B": "not latest, not Factory-native, gated",
+      "SmolLM2-1.7B": "smallest capacity, not native",
+      "SmolVLM2-2.2B": "custom encoder class, most image tokens",
+      "Gemma 4 E4B": "too heavy/slow on T4 even in 4-bit",
+      "Florence-2": "not profiled, superseded"
+    },
+    "open_option": "Qwen 3.5 small model could replace Qwen2.5-3B for an all-'latest' set (exact repo IDs not yet verified; would need profiling).",
+    "research_angle": "Gemma 4 E2B and Ministral 3 appear in both roles -> compare self-grafts vs cross-grafts."
+  },
+  "known_issues_and_fixes": [
+    {
+      "issue": "TinyLLaVA remote code incompatible with transformers 5.x",
+      "fix": "isolated transformers 4.40.1 in /kaggle/tmp/tf440, subprocess with PYTHONPATH",
+      "status": "fixed"
+    },
+    {
+      "issue": "tokenizers 0.19.1 no Python 3.13 wheel",
+      "fix": "tokenizers 0.20.3 + sed relax pin",
+      "status": "fixed"
+    },
+    {
+      "issue": "Python 3.12 dataclass error in Factory templates",
+      "fix": "sed @dataclass -> @dataclass(eq=False)",
+      "status": "fixed"
+    },
+    {
+      "issue": "Factory imports deepspeed/einops/timm/shortuuid",
+      "fix": "install them",
+      "status": "fixed"
+    },
+    {
+      "issue": "PEFT 0.21 vs torchao 0.10",
+      "fix": "pip uninstall -y torchao",
+      "status": "fixed"
+    },
+    {
+      "issue": "SmolVLM2 processor needs num2words",
+      "fix": "pip install num2words",
+      "status": "fixed"
+    },
+    {
+      "issue": "huggingface-hub version for transformers 4.40.1",
+      "fix": "huggingface-hub==0.24.6 in tf440",
+      "status": "fixed"
+    },
+    {
+      "issue": "lm_eval 0.4.13 device kwarg clash",
+      "fix": "--device flag, not in model_args",
+      "status": "fixed"
+    },
+    {
+      "issue": "Ministral 3 Instruct default is FP8 (no T4 support)",
+      "fix": "use -BF16 repo, load fp16",
+      "status": "fixed"
+    },
+    {
+      "issue": "Factory loads fp32 on CPU (14.24 GB GPU peak)",
+      "fix": "cast/load fp16",
+      "status": "OPEN (before pilot)"
+    },
+    {
+      "issue": "Gemma 4 / Ministral 3 / Mistral not native in Factory",
+      "fix": "custom templates + model classes",
+      "status": "OPEN"
+    },
+    {
+      "issue": "Kaggle environment drift",
+      "fix": "pin versions per notebook, record versions in every result JSON, re-profile selected models together before final results",
+      "status": "ongoing"
+    }
+  ],
+  "reports_produced": [
+    {
+      "file": "Cycle0_Progress_Note.docx",
+      "date": "2026-09-26",
+      "status": "superseded"
+    },
+    {
+      "file": "Cycle0_Progress_Note_v2.docx",
+      "date": "2026-09-27",
+      "status": "superseded (was sent to Sir Rohail 27 Sep)"
+    },
+    {
+      "file": "Cycle0_Progress_Report_v3.docx",
+      "date": "2026-10-17",
+      "status": "superseded; added NB04 + proposed list + catch-up plan"
+    },
+    {
+      "file": "Cycle1_Harness_Validation_MMLU_Report.docx",
+      "date": "2026-10-19",
+      "status": "current (also exists as a Claude Doc 'Harness Validation Report - MMLU (Cycle 1)')"
+    },
+    {
+      "file": "Cycle0_Final_Report.docx",
+      "date": "2026-10-24",
+      "status": "current; 6 pages; includes final POPE result"
+    },
+    {
+      "file": "Cycle1_Progress_Report.docx",
+      "date": "2026-10-24",
+      "status": "current; 4 pages; harness validation complete"
+    },
+    {
+      "file": "cycle1_mmlu_validation.json",
+      "status": "current"
+    },
+    {
+      "file": "cycle1_pope_validation.json",
+      "status": "current"
+    },
+    {
+      "other": "Claude Doc of earlier Cycle 0 progress note: https://claude.ai/code/artifact/bc2325da-9a6c-4eac-acd6-0bbd8f6242c2"
+    }
+  ],
+  "supervisor_interactions": [
+    {
+      "date": "2026-09-27",
+      "event": "Sent Cycle0_Progress_Note_v2.docx to Sir Rohail on WhatsApp"
+    },
+    {
+      "date": "2026-09-28",
+      "event": "Sir Rohail: 'Good work'; suggested Mistral; asked for model URLs; suggested HF filter 0.6B-7B for SLMs"
+    },
+    {
+      "date": "2026-09-29+",
+      "event": "Sir Rohail: '7B will easily be fitted'; 'check the smaller version of Mistral'; 'use Gemma models, really good at inference'; 'use these latest models'"
+    },
+    {
+      "date": "~2026-10-22",
+      "event": "Sir Rohail: student may decide the candidate models"
+    },
+    {
+      "pending": "Send Cycle0_Final_Report.docx + Cycle1_Progress_Report.docx; confirm literature-review extension; resolve Gantt vs spiral ordering of Stage 1"
+    }
+  ],
+  "open_questions_for_supervisors": [
+    "Literature review deadline (31 Oct) -> extension to mid-November?",
+    "Order of Stage 1 screening vs pilot (Gantt vs spiral text)",
+    "Stage 1 GPU approach: full MMLU over two weeks vs two-pass (subset then full for finalists)",
+    "Include Mistral 7B (4-bit) as optional upper bound?",
+    "Swap Qwen2.5-3B for a Qwen 3.5 small model?"
+  ],
+  "next_tasks": [
+    {
+      "priority": 1,
+      "task": "Create project repository",
+      "detail": "Structure suggestion: configs/candidates/*.yaml (one per model: repo, role, precision, loader, chat template, notes), harness/ (profile_one.py, pope_eval.py, lm_eval wrappers), notebooks/ (01-06 copies), results/ (JSON outputs), reports/, scripts/kaggle/ (push/run helpers). Fixed seeds. Record env versions in every result.",
+      "due": "2026-10-31"
+    },
+    {
+      "priority": 2,
+      "task": "Kaggle automation from Claude Code",
+      "detail": "Use the Kaggle CLI/API (kaggle kernels push/status/output) with kernel-metadata.json (enable_gpu, enable_internet, accelerator 'nvidiaTeslaT4', dataset/secret notes) to push notebooks and fetch outputs instead of browser typing. HF_TOKEN must remain a Kaggle Secret (attach manually once per notebook in the UI if the API cannot)."
+    },
+    {
+      "priority": 3,
+      "task": "Fix TinyLLaVA Factory fp16 loading",
+      "detail": "Load/cast to torch.float16 before moving to GPU; verify peak VRAM ~7 GB like the HF path."
+    },
+    {
+      "priority": 4,
+      "task": "Factory templates/classes for Gemma 4 and Ministral 3 (and Qwen2.5 native check)",
+      "detail": "Add LLM wrappers + chat templates; harvest vision towers (Gemma4VisionModel, PixtralVisionModel, SiglipVisionModel from PaliGemma 2) as Factory vision towers; drop Gemma 4 audio tower."
+    },
+    {
+      "priority": 5,
+      "task": "Stage 1 screening notebooks",
+      "detail": "Text: MMLU (validated setup) over Qwen2.5-3B, Gemma 4 E2B, Ministral 3 3B (+ optional Mistral 7B 4-bit). Vision: POPE (validated pipeline) over donor VLMs and baselines (Gemma 4 E2B, Ministral 3 3B, PaliGemma 2 -- note PaliGemma 2 pt variant may need the mix/ft variant for QA-style evaluation). Re-profile all selected models together in one environment. Window 2-22 Nov."
+    },
+    {
+      "priority": 6,
+      "task": "Pilot alignment",
+      "detail": "One encoder + one backbone (fallback: SigLIP + Qwen2.5-3B, both Factory-native) + fresh MLP projector on a small caption set; fp16 AMP; confirm convergence on real data; size Stage 2 budget. Window mid-Nov - 10 Dec."
+    },
+    {
+      "priority": 7,
+      "task": "Update reports",
+      "detail": "Progress review materials for 15 Dec."
+    }
+  ],
+  "local_artifacts_in_chat_outputs": [
+    "cycle0_01_tinyllava_smoke_test.ipynb",
+    "cycle0_02_candidate_profiling.ipynb",
+    "cycle0_03_training_toolchain.ipynb",
+    "cycle0_04_additional_candidates.ipynb",
+    "cycle1_05_harness_mmlu_validation.ipynb",
+    "cycle1_06_harness_pope_validation.ipynb",
+    "cycle1_mmlu_validation.json",
+    "cycle1_pope_validation.json",
+    "Cycle0_Progress_Note.docx",
+    "Cycle0_Progress_Note_v2.docx",
+    "Cycle0_Progress_Report_v3.docx",
+    "Cycle1_Harness_Validation_MMLU_Report.docx",
+    "Cycle0_Final_Report.docx",
+    "Cycle1_Progress_Report.docx"
+  ],
+  "model_sources": {
+    "Gemma 4 E2B": "https://huggingface.co/google/gemma-4-E2B-it",
+    "Gemma 4 E4B": "https://huggingface.co/google/gemma-4-E4B-it",
+    "Ministral 3 3B": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16",
+    "Mistral 7B v0.3": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+    "PaliGemma 2 3B": "https://huggingface.co/google/paligemma2-3b-pt-224",
+    "TinyLLaVA-Phi-2-SigLIP-3.1B": "https://huggingface.co/tinyllava/TinyLLaVA-Phi-2-SigLIP-3.1B",
+    "SmolVLM2-2.2B": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "Qwen2.5-3B (base)": "https://huggingface.co/Qwen/Qwen2.5-3B",
+    "Qwen2.5-3B-Instruct": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+    "Llama 3.2 3B": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+    "SmolLM2-1.7B": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "Qwen2.5-VL-3B": "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct",
+    "TinyLLaVA Factory": "https://github.com/TinyLLaVA/TinyLLaVA_Factory",
+    "POPE": "https://github.com/AoiDragon/POPE (pinned e3e39262c85a6a83f26cf5094022a782cb0df58d)"
+  },
+  "references": {
+    "Qwen2.5 Technical Report": "https://arxiv.org/abs/2412.15115",
+    "Qwen3 Technical Report": "https://arxiv.org/abs/2505.09388",
+    "TinyLLaVA paper": "https://arxiv.org/abs/2402.14289",
+    "POPE paper": "Li et al., 'Evaluating Object Hallucination in Large Vision-Language Models' (EMNLP 2023)",
+    "LLaVA / LLaVA-1.5": "Liu et al. 2023 (Visual Instruction Tuning; Improved Baselines)"
+  }
+}

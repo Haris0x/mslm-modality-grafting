@@ -1,0 +1,28 @@
+# Selected as vision donor and language backbone (enables self-graft vs cross-graft comparison)
+name: Ministral 3 3B
+repo: mistralai/Ministral-3-3B-Instruct-2512-BF16
+roles: [vision_donor, language_backbone]
+licence: Apache 2.0
+precision: fp16
+loader: vlm
+chat_template: model default (processor.apply_chat_template)
+factory_native: false
+vision_encoder:
+  class: PixtralVisionModel
+  params_M: 403.3
+projector:
+  class: Mistral3MultiModalProjector
+  params_M: 16.8
+language_model:
+  class: Ministral3Model
+  params_M: 3429.0
+profile:               # Notebook 04, transformers 5.20.1, T4
+  params_M: 3849
+  vram_after_load_gb: 7.7
+  peak_vram_gb: 8.28
+  load_s: 36.3
+  ttft_ms: 646.6
+  decode_tok_s: 21.5
+  input_tokens: 966
+  disk_footprint_gb: 15.4   # repo appears to store weights twice
+notes: default Instruct release is FP8 (unsupported on T4); use the -BF16 repo and load in fp16

@@ -1,0 +1,18 @@
+# Baseline: off-the-shelf VLM (proposal)
+name: Qwen2.5-VL-3B
+repo: Qwen/Qwen2.5-VL-3B-Instruct
+roles: [baseline]
+precision: fp16
+loader: vlm
+chat_template: model default (processor.apply_chat_template)
+vision_encoder:
+  class: Qwen2_5_VisionTransformerPretrainedModel
+  params_M: 668.7
+projector: integrated
+profile:               # Notebook 02, T4
+  params_M: 3755
+  footprint_fp16_gb: 7.51
+  peak_vram_gb: 7.59
+  ttft_ms: 398
+  decode_tok_s: 19.7
+  input_tokens: 419

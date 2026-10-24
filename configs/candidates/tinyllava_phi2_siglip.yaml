@@ -1,0 +1,26 @@
+# Baseline: reference Factory graft and POPE validation model (SigLIP duplicates PaliGemma, so not a donor)
+name: TinyLLaVA-Phi-2-SigLIP-3.1B
+repo: tinyllava/TinyLLaVA-Phi-2-SigLIP-3.1B
+roles: [baseline]
+precision: fp16
+loader: tinyllava      # isolated transformers 4.40.1 in /kaggle/tmp/tf440, run in a subprocess
+chat_template: phi     # Factory conv_mode
+factory_native: true
+vision_encoder:
+  class: SiglipVisionModel (siglip-so400m)
+  params_M: 428.2
+projector:
+  class: MLP mlp2x_gelu
+  params_M: 9.5
+language_model:
+  params_M: 2779.7
+profile:               # Notebook 02, chat() API
+  params_M: 3217
+  footprint_fp16_gb: 6.43
+  peak_vram_gb: 7.15
+  ttft_ms: 382
+  decode_tok_s: 29.0
+pope:                  # Notebook 06
+  avg_f1: 86.25
+  reference: 87.2
+notes: Factory loader loads fp32 on CPU (14.24 GB GPU peak); fp16 fix open before pilot

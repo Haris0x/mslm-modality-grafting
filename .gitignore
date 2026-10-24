@@ -1,0 +1,15 @@
+# Credentials (never commit)
+kaggle.json
+access_token
+.env
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Kaggle scratch
+notebooks/*/kaggle_latest.ipynb
+
+# Office lock files
+~$*.docx
