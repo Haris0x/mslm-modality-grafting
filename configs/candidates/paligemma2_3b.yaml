@@ -6,7 +6,9 @@ licence: Gemma (accepted on HF)
 precision: fp16
 loader: vlm
 raw_prompt: true       # pt variant has no chat template
-factory_native: true   # SigLIP is a native Factory vision tower
+factory_native: true   # SigLIP is a native Factory vision tower class
+factory_ext:
+  vision_tower: PaliGemmaSiglipVisionTower (registry 'paligemma'; harvested; 224x224 -> 256 tokens x 1152, no CLS stripping)
 vision_encoder:
   class: SiglipVisionModel
   params_M: 412.4

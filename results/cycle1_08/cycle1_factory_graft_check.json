@@ -1,0 +1,330 @@
+{
+  "passed": 9,
+  "skipped": 0,
+  "total": 9,
+  "factory_commit": "6c57c26",
+  "transformers": "5.20.1",
+  "torch": "2.11.0+cu128",
+  "python": "3.13.15",
+  "all_passed": true,
+  "results": [
+    {
+      "backbone": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "donor": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "ok": true,
+      "load_s": 14.7,
+      "llm": "FactoryMinistral3ForCausalLM",
+      "vision_tower": "PixtralVisionModel",
+      "vision_hidden_size": 4096,
+      "params_M": {
+        "language_model": 3429.0,
+        "vision_tower": 403.3,
+        "connector": 22.0
+      },
+      "supervised_text": " Two cats are sleeping on a pink blanket.</s>",
+      "labels_ok": true,
+      "image_token_count": 1,
+      "pixel_values_shape": [
+        3,
+        448,
+        448
+      ],
+      "image_tokens": 256,
+      "loss": 10.3485,
+      "loss_finite": true,
+      "grad_modules": [
+        "connector"
+      ],
+      "generated_tokens": 8,
+      "text_answer": "The capital of France is Paris.",
+      "text_ok": true,
+      "peak_vram_gb": 10.73,
+      "total_s": 16.9,
+      "pair": "ministral-3:ministral-3",
+      "wall_s": 29.9
+    },
+    {
+      "backbone": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "donor": "google/gemma-4-E2B-it",
+      "ok": true,
+      "load_s": 101.1,
+      "llm": "FactoryMinistral3ForCausalLM",
+      "vision_tower": "Gemma4VisionModel",
+      "vision_hidden_size": 768,
+      "params_M": {
+        "language_model": 3429.0,
+        "vision_tower": 167.4,
+        "connector": 11.8
+      },
+      "supervised_text": " Two cats are sleeping on a pink blanket.</s>",
+      "labels_ok": true,
+      "image_token_count": 1,
+      "pixel_values_shape": [
+        2520,
+        770
+      ],
+      "image_tokens": 256,
+      "loss": 7.0882,
+      "loss_finite": true,
+      "grad_modules": [
+        "connector"
+      ],
+      "generated_tokens": 8,
+      "text_answer": "The capital of France is Paris.",
+      "text_ok": true,
+      "peak_vram_gb": 10.26,
+      "total_s": 103.6,
+      "pair": "ministral-3:gemma-4",
+      "wall_s": 115.3
+    },
+    {
+      "backbone": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "donor": "google/paligemma2-3b-pt-224",
+      "ok": true,
+      "load_s": 93.8,
+      "llm": "FactoryMinistral3ForCausalLM",
+      "vision_tower": "SiglipVisionModel",
+      "vision_hidden_size": 1152,
+      "params_M": {
+        "language_model": 3429.0,
+        "vision_tower": 412.4,
+        "connector": 13.0
+      },
+      "supervised_text": " Two cats are sleeping on a pink blanket.</s>",
+      "labels_ok": true,
+      "image_token_count": 1,
+      "pixel_values_shape": [
+        3,
+        224,
+        224
+      ],
+      "image_tokens": 256,
+      "loss": 9.2253,
+      "loss_finite": true,
+      "grad_modules": [
+        "connector"
+      ],
+      "generated_tokens": 8,
+      "text_answer": "The capital of France is Paris.",
+      "text_ok": true,
+      "peak_vram_gb": 10.73,
+      "total_s": 97.1,
+      "pair": "ministral-3:paligemma",
+      "wall_s": 118.2
+    },
+    {
+      "backbone": "Qwen/Qwen2.5-3B",
+      "donor": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "ok": true,
+      "load_s": 132.8,
+      "llm": "Qwen2ForCausalLM",
+      "vision_tower": "PixtralVisionModel",
+      "vision_hidden_size": 4096,
+      "params_M": {
+        "language_model": 3085.9,
+        "vision_tower": 403.3,
+        "connector": 12.6
+      },
+      "supervised_text": " Two cats are sleeping on a pink blanket.<|endoftext|>",
+      "labels_ok": true,
+      "image_token_count": 1,
+      "pixel_values_shape": [
+        3,
+        448,
+        448
+      ],
+      "image_tokens": 256,
+      "loss": 9.6592,
+      "loss_finite": true,
+      "grad_modules": [
+        "connector"
+      ],
+      "generated_tokens": 8,
+      "text_answer": "paris",
+      "text_ok": true,
+      "peak_vram_gb": 10.68,
+      "total_s": 136.1,
+      "pair": "qwen2:ministral-3",
+      "wall_s": 156.8
+    },
+    {
+      "backbone": "Qwen/Qwen2.5-3B",
+      "donor": "google/gemma-4-E2B-it",
+      "ok": true,
+      "load_s": 109.7,
+      "llm": "Qwen2ForCausalLM",
+      "vision_tower": "Gemma4VisionModel",
+      "vision_hidden_size": 768,
+      "params_M": {
+        "language_model": 3085.9,
+        "vision_tower": 167.4,
+        "connector": 5.8
+      },
+      "supervised_text": " Two cats are sleeping on a pink blanket.<|endoftext|>",
+      "labels_ok": true,
+      "image_token_count": 1,
+      "pixel_values_shape": [
+        2520,
+        770
+      ],
+      "image_tokens": 256,
+      "loss": 3.8044,
+      "loss_finite": true,
+      "grad_modules": [
+        "connector"
+      ],
+      "generated_tokens": 8,
+      "text_answer": "paris",
+      "text_ok": true,
+      "peak_vram_gb": 10.22,
+      "total_s": 112.5,
+      "pair": "qwen2:gemma-4",
+      "wall_s": 134.8
+    },
+    {
+      "backbone": "Qwen/Qwen2.5-3B",
+      "donor": "google/paligemma2-3b-pt-224",
+      "ok": true,
+      "load_s": 94.9,
+      "llm": "Qwen2ForCausalLM",
+      "vision_tower": "SiglipVisionModel",
+      "vision_hidden_size": 1152,
+      "params_M": {
+        "language_model": 3085.9,
+        "vision_tower": 412.4,
+        "connector": 6.6
+      },
+      "supervised_text": " Two cats are sleeping on a pink blanket.<|endoftext|>",
+      "labels_ok": true,
+      "image_token_count": 1,
+      "pixel_values_shape": [
+        3,
+        224,
+        224
+      ],
+      "image_tokens": 256,
+      "loss": 3.5931,
+      "loss_finite": true,
+      "grad_modules": [
+        "connector"
+      ],
+      "generated_tokens": 8,
+      "text_answer": "paris",
+      "text_ok": true,
+      "peak_vram_gb": 10.68,
+      "total_s": 98.0,
+      "pair": "qwen2:paligemma",
+      "wall_s": 117.7
+    },
+    {
+      "backbone": "google/gemma-4-E2B-it",
+      "donor": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "ok": true,
+      "load_s": 72.1,
+      "llm": "FactoryGemma4ForCausalLM",
+      "vision_tower": "PixtralVisionModel",
+      "vision_hidden_size": 4096,
+      "params_M": {
+        "language_model": 4628.6,
+        "vision_tower": 403.3,
+        "connector": 8.7
+      },
+      "supervised_text": " Two cats are sleeping on a pink blanket.<eos>",
+      "labels_ok": true,
+      "image_token_count": 1,
+      "pixel_values_shape": [
+        3,
+        448,
+        448
+      ],
+      "image_tokens": 256,
+      "loss": 6.6262,
+      "loss_finite": true,
+      "grad_modules": [
+        "connector"
+      ],
+      "generated_tokens": 8,
+      "ple_max_abs_diff": 0.0,
+      "ple_ok": true,
+      "text_answer": "Paris",
+      "text_ok": true,
+      "peak_vram_gb": 15.19,
+      "total_s": 76.0,
+      "pair": "gemma-4:ministral-3",
+      "wall_s": 95.6
+    },
+    {
+      "backbone": "google/gemma-4-E2B-it",
+      "donor": "google/gemma-4-E2B-it",
+      "ok": true,
+      "load_s": 44.5,
+      "llm": "FactoryGemma4ForCausalLM",
+      "vision_tower": "Gemma4VisionModel",
+      "vision_hidden_size": 768,
+      "params_M": {
+        "language_model": 4628.6,
+        "vision_tower": 167.4,
+        "connector": 3.5
+      },
+      "supervised_text": " Two cats are sleeping on a pink blanket.<eos>",
+      "labels_ok": true,
+      "image_token_count": 1,
+      "pixel_values_shape": [
+        2520,
+        770
+      ],
+      "image_tokens": 256,
+      "loss": 7.0409,
+      "loss_finite": true,
+      "grad_modules": [
+        "connector"
+      ],
+      "generated_tokens": 8,
+      "ple_max_abs_diff": 0.0,
+      "ple_ok": true,
+      "text_answer": "Paris",
+      "text_ok": true,
+      "peak_vram_gb": 14.74,
+      "total_s": 47.9,
+      "pair": "gemma-4:gemma-4",
+      "wall_s": 67.5
+    },
+    {
+      "backbone": "google/gemma-4-E2B-it",
+      "donor": "google/paligemma2-3b-pt-224",
+      "ok": true,
+      "load_s": 58.7,
+      "llm": "FactoryGemma4ForCausalLM",
+      "vision_tower": "SiglipVisionModel",
+      "vision_hidden_size": 1152,
+      "params_M": {
+        "language_model": 4628.6,
+        "vision_tower": 412.4,
+        "connector": 4.1
+      },
+      "supervised_text": " Two cats are sleeping on a pink blanket.<eos>",
+      "labels_ok": true,
+      "image_token_count": 1,
+      "pixel_values_shape": [
+        3,
+        224,
+        224
+      ],
+      "image_tokens": 256,
+      "loss": 6.8708,
+      "loss_finite": true,
+      "grad_modules": [
+        "connector"
+      ],
+      "generated_tokens": 8,
+      "ple_max_abs_diff": 0.0,
+      "ple_ok": true,
+      "text_answer": "Paris",
+      "text_ok": true,
+      "peak_vram_gb": 15.21,
+      "total_s": 62.4,
+      "pair": "gemma-4:paligemma",
+      "wall_s": 81.8
+    }
+  ]
+}

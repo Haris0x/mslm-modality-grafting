@@ -1,0 +1,19 @@
+{
+  "id": "muhammadharissaeed/mslm-cycle1-08-factory-graft-check",
+  "title": "MSLM Cycle1 08 - Factory Graft Check",
+  "code_file": "cycle1_08_factory_graft_check.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

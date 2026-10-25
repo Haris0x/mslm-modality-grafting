@@ -6,7 +6,11 @@ licence: Gemma (accepted on HF)
 precision: fp16
 loader: vlm            # profile_one.py kind; AutoModelForImageTextToText + AutoProcessor
 chat_template: model default (processor.apply_chat_template)
-factory_native: false  # needs custom TinyLLaVA Factory LLM wrapper + template
+factory_native: false
+factory_ext:           # harness/factory_ext (mslm_factory_ext)
+  llm: FactoryGemma4ForCausalLM (registry 'gemma-4'; decoder harvested, per-layer embeddings handled)
+  template: gemma4
+  vision_tower: Gemma4VisionTower (registry 'gemma-4'; 768x768 input -> 256 tokens x 768)
 vision_encoder:
   class: Gemma4VisionModel
   params_M: 167.4
@@ -17,6 +21,8 @@ language_model:
   class: Gemma4TextModel
   params_M: 4628.6     # about half is embeddings
 harvest_notes: drop audio_tower (Gemma4AudioModel, 304.8M) and embed_audio when harvesting
+graft_check_nb08:      # fp16, frozen LM, untrained connector, batch of 2
+  peak_vram_gb_as_backbone: 15.2   # tight on a 15.6 GB T4: Stage 2/3 training needs QLoRA or offloading
 profile:               # Notebook 04, transformers 5.20.1, T4
   params_M: 5104
   vram_after_load_gb: 10.21

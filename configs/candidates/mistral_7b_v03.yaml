@@ -7,6 +7,9 @@ precision: 4bit         # NF4, fp16 compute, double quant
 loader: text
 chat_template: model default (tokenizer.apply_chat_template)
 factory_native: false
+factory_ext:
+  llm: MistralForCausalLM (registry 'mistral-7b')
+  template: mistral
 profile:                # Notebook 04, T4
   fp16:
     peak_vram_gb: 14.52

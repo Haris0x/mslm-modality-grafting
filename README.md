@@ -12,7 +12,8 @@ A vision encoder is harvested from a small VLM (donor) and grafted onto a separa
 |---|---|
 | `configs/candidates/` | One YAML per selected model: repo, role, precision, loader, module structure, measured profile |
 | `harness/` | `profile_one.py` (efficiency profiling, from NB04), `pope_eval.py` (POPE run/score, from NB06), `run_mmlu.py` (lm-eval MMLU wrapper, setup from NB05), `toolchain_check.py` (LoRA/QLoRA checks, from NB03), `factory_fp16_check.py` (Factory loading check, from NB07) |
-| `harness/patches/` | Patches applied to TinyLLaVA Factory (pinned commit `6c57c26`); `tinyllava_factory_fp16_load.patch` makes the non-LoRA loader honour `torch_dtype=float16` |
+| `harness/patches/` | Source patches applied to TinyLLaVA Factory (pinned commit `6c57c26`): `tinyllava_factory_fp16_load.patch` (non-LoRA loader honours `torch_dtype=float16`), `tinyllava_factory_transformers5.patch` (Q-Former import fix for transformers 5.x) |
+| `harness/factory_ext/` | `mslm_factory_ext` package (import after `tinyllava`): transformers 5.x runtime patches, Gemma 4 / Ministral 3 / Mistral 7B backbones, Gemma 4 / Pixtral / SigLIP vision towers harvested from the donor VLMs, templates `gemma4`, `ministral3`, `mistral`; `test_grafts.py` checks every backbone x donor graft (NB08) |
 | `notebooks/<cycleN_NN_slug>/` | Notebook + `kernel-metadata.json` pulled from Kaggle (push-ready) |
 | `results/<cycleN_NN>/` | Output files downloaded from each notebook's saved Kaggle version |
 | `reports/` | Word reports sent to supervisors (`superseded/` for older versions) |
@@ -26,7 +27,8 @@ A vision encoder is harvested from a small VLM (donor) and grafted onto a separa
   - MMLU 5-shot, Qwen2.5-3B fp16: **65.65** vs published 65.6 (±2.0 tolerance)
   - POPE, TinyLLaVA-Phi-2-SigLIP-3.1B fp16: average F1 **86.25** vs published 87.2 (re-scored locally from `results/cycle1_06/pope_answers.jsonl`)
 - **TinyLLaVA Factory fp16 loading** — fixed (Notebook 07): peak VRAM 14.21 → 7.15 GB, equal to the HF path, identical greedy output.
-- **Next:** Factory templates for Gemma 4 / Ministral 3; Stage 1 screening (2–22 Nov); pilot alignment (mid-Nov – 10 Dec); progress review 15 Dec.
+- **Factory support for the selected models** — done (Notebook 08, version 6): all 9 backbone x donor grafts (Gemma 4 E2B, Ministral 3 3B, Qwen2.5-3B x Gemma 4, Pixtral, SigLIP) assemble, mask labels correctly, train the connector only and generate in fp16 on a T4. Peak VRAM with a frozen LM: ~10.2–10.7 GB for Ministral 3 / Qwen2.5 backbones, ~14.7–15.2 GB for Gemma 4 E2B (QLoRA or other savings needed to train it).
+- **Next:** Stage 1 screening (2–22 Nov); pilot alignment (mid-Nov – 10 Dec); progress review 15 Dec.
 
 ## Selected candidates
 
@@ -50,7 +52,7 @@ python scripts/kaggle/kg.py output notebooks/cycle1_06_harness_pope_validation "
 
 - `push` creates a new notebook version on Kaggle and runs it as a background commit (equivalent to Save & Run All). The notebook remains viewable and editable on kaggle.com.
 - `kernel-metadata.json` pins the Docker image of the last saved run (`docker_image`). Remove that field to run on Kaggle's current image instead.
-- `HF_TOKEN` is a Kaggle Secret; attach it once per notebook in the editor (Add-ons → Secrets). It is never stored in this repository.
+- `HF_TOKEN` is a Kaggle Secret; attach it once per notebook in the editor (Add-ons → Secrets). It is never stored in this repository. Runs started with `kg.py push` do not receive secrets: notebooks that need gated models (PaliGemma 2) must be run from the editor (Save Version → Save & Run All).
 - Run a quick check (small `--limit`) before any long run; stop GPU sessions when done.
 
 ## Notebook notes
@@ -58,6 +60,7 @@ python scripts/kaggle/kg.py output notebooks/cycle1_06_harness_pope_validation "
 - `cycle0_01`: the main `.ipynb` is the cleaned version from the handover. `kaggle_v1_as_run.ipynb` is the version that actually ran on Kaggle (Version 1). Pushing the main file replaces it on Kaggle with a new version.
 - `cycle0_02`: the local copy adds two explanatory markdown paragraphs not present on Kaggle; code is identical.
 - `cycle0_03`, `cycle0_04`, `cycle1_06`: identical to Kaggle. `cycle1_05`: differs only by one blank comment line.
+- `cycle1_08`: generated from the repository by embedding `harness/patches/*` and `harness/factory_ext/*` as `%%writefile` cells. Runs pushed with the CLI do not receive Kaggle Secrets, so the full run (version 6, PaliGemma 2 gated) was started from the editor with `HF_TOKEN` attached.
 
 ## Environment
 

@@ -6,7 +6,8 @@ roles: [language_backbone]
 precision: fp16
 loader: text
 chat_template: model default (tokenizer.apply_chat_template)
-factory_native: true              # Qwen2 family; template name still to confirm in Factory
+factory_native: true              # registry 'qwen2'
+factory_template: qwen2_base
 profile:                          # Notebook 02 (Instruct), T4
   params_M: 3086
   footprint_fp16_gb: 6.17

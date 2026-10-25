@@ -7,6 +7,10 @@ precision: fp16
 loader: vlm
 chat_template: model default (processor.apply_chat_template)
 factory_native: false
+factory_ext:           # harness/factory_ext (mslm_factory_ext)
+  llm: FactoryMinistral3ForCausalLM (registry 'ministral-3')
+  template: ministral3
+  vision_tower: PixtralVisionTower (registry 'ministral-3'; 448x448 input, 2x2 concat -> 256 tokens x 4096)
 vision_encoder:
   class: PixtralVisionModel
   params_M: 403.3

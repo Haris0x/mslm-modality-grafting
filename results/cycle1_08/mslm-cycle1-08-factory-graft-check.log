@@ -1,0 +1,185 @@
+[{"stream_name":"stderr","time":8.47829445,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.478344595,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.478348749,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.47835119,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.132063969,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.132104132,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.132108819,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.132112402,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":26.694884508,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":26.69491757,"data":"gradio 6.26.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":34.309387851,"data":"\u001b[0m  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":35.477626302,"data":"  Getting requirements to build wheel ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":36.036685659,"data":"  Preparing metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":37.866516611,"data":"  Building wheel for deepspeed (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":62.241168132,"data":"Python 3.13.15 | torch 2.11.0+cu128 | transformers 5.20.1\n"}
+,{"stream_name":"stdout","time":62.241216153,"data":"GPU0: Tesla T4, 15.6 GB, sm_75\n"}
+,{"stream_name":"stdout","time":62.241223111,"data":"               total        used        free      shared  buff/cache   available\r\n"}
+,{"stream_name":"stdout","time":62.24122803,"data":"Mem:              31           1          24           0           5          29\r\n"}
+,{"stream_name":"stdout","time":62.36369088,"data":"overlay         8.0T  7.0T  1.1T  88% /\r\n"}
+,{"stream_name":"stdout","time":62.487700936,"data":"Writing /kaggle/tmp/tinyllava_factory_fp16_load.patch\n"}
+,{"stream_name":"stdout","time":62.501892424,"data":"Writing /kaggle/tmp/tinyllava_factory_transformers5.patch\n"}
+,{"stream_name":"stdout","time":64.294229405,"data":" tinyllava/data/template/formatter.py |  6 \u001b[32m+++\u001b[m\u001b[31m---\u001b[m\r\n"}
+,{"stream_name":"stdout","time":64.294260849,"data":" tinyllava/model/connector/qformer.py | 12 \u001b[32m++++++\u001b[m\u001b[31m------\u001b[m\r\n"}
+,{"stream_name":"stdout","time":64.294267189,"data":" tinyllava/model/load_model.py        |  2 \u001b[32m+\u001b[m\u001b[31m-\u001b[m\r\n"}
+,{"stream_name":"stdout","time":64.294274271,"data":" 3 files changed, 10 insertions(+), 10 deletions(-)\r\n"}
+,{"stream_name":"stdout","time":64.534309835,"data":"HF_TOKEN loaded from Kaggle Secrets.\n"}
+,{"stream_name":"stdout","time":64.692263772,"data":"Writing /kaggle/working/factory_ext/mslm_factory_ext/__init__.py\n"}
+,{"stream_name":"stdout","time":64.708442538,"data":"Writing /kaggle/working/factory_ext/mslm_factory_ext/patches.py\n"}
+,{"stream_name":"stdout","time":64.723176521,"data":"Writing /kaggle/working/factory_ext/mslm_factory_ext/harvest.py\n"}
+,{"stream_name":"stdout","time":64.739037621,"data":"Writing /kaggle/working/factory_ext/mslm_factory_ext/llm.py\n"}
+,{"stream_name":"stdout","time":64.756921925,"data":"Writing /kaggle/working/factory_ext/mslm_factory_ext/vision.py\n"}
+,{"stream_name":"stdout","time":64.77184887,"data":"Writing /kaggle/working/factory_ext/mslm_factory_ext/templates.py\n"}
+,{"stream_name":"stdout","time":64.788790056,"data":"Writing /kaggle/working/factory_ext/test_grafts.py\n"}
+,{"stream_name":"stdout","time":150.245959203,"data":"[ministral-3:ministral-3] ok=True\n"}
+,{"stream_name":"stdout","time":150.245991461,"data":"  llm: FactoryMinistral3ForCausalLM\n"}
+,{"stream_name":"stdout","time":150.245997405,"data":"  vision_tower: PixtralVisionModel\n"}
+,{"stream_name":"stdout","time":150.246002355,"data":"  vision_hidden_size: 4096\n"}
+,{"stream_name":"stdout","time":150.246006951,"data":"  image_tokens: 256\n"}
+,{"stream_name":"stdout","time":150.24601795,"data":"  params_M: {'language_model': 3429.0, 'vision_tower': 403.3, 'connector': 22.0}\n"}
+,{"stream_name":"stdout","time":150.246021538,"data":"  supervised_text:  Two cats are sleeping on a pink blanket.\u003c/s\u003e\n"}
+,{"stream_name":"stdout","time":150.24602572,"data":"  loss: 10.3371\n"}
+,{"stream_name":"stdout","time":150.246028721,"data":"  grad_modules: ['connector']\n"}
+,{"stream_name":"stdout","time":150.246031865,"data":"  text_answer: The capital of France is Paris.\n"}
+,{"stream_name":"stdout","time":150.246035684,"data":"  peak_vram_gb: 10.73\n"}
+,{"stream_name":"stdout","time":150.246053063,"data":"  wall_s: 85.4\n"}
+,{"stream_name":"stdout","time":180.37671803,"data":"[ministral-3:ministral-3] ok=True\n"}
+,{"stream_name":"stdout","time":180.376791606,"data":"  llm: FactoryMinistral3ForCausalLM\n"}
+,{"stream_name":"stdout","time":180.376797236,"data":"  vision_tower: PixtralVisionModel\n"}
+,{"stream_name":"stdout","time":180.376801884,"data":"  vision_hidden_size: 4096\n"}
+,{"stream_name":"stdout","time":180.376806238,"data":"  image_tokens: 256\n"}
+,{"stream_name":"stdout","time":180.376810798,"data":"  params_M: {'language_model': 3429.0, 'vision_tower': 403.3, 'connector': 22.0}\n"}
+,{"stream_name":"stdout","time":180.376815423,"data":"  supervised_text:  Two cats are sleeping on a pink blanket.\u003c/s\u003e\n"}
+,{"stream_name":"stdout","time":180.376820387,"data":"  loss: 10.3485\n"}
+,{"stream_name":"stdout","time":180.3768254,"data":"  grad_modules: ['connector']\n"}
+,{"stream_name":"stdout","time":180.376830558,"data":"  text_answer: The capital of France is Paris.\n"}
+,{"stream_name":"stdout","time":180.376835037,"data":"  peak_vram_gb: 10.73\n"}
+,{"stream_name":"stdout","time":180.376839486,"data":"  wall_s: 29.9\n"}
+,{"stream_name":"stdout","time":295.640116746,"data":"[ministral-3:gemma-4] ok=True\n"}
+,{"stream_name":"stdout","time":295.642747381,"data":"  llm: FactoryMinistral3ForCausalLM\n"}
+,{"stream_name":"stdout","time":295.642759833,"data":"  vision_tower: Gemma4VisionModel\n"}
+,{"stream_name":"stdout","time":295.642764585,"data":"  vision_hidden_size: 768\n"}
+,{"stream_name":"stdout","time":295.64276904,"data":"  image_tokens: 256\n"}
+,{"stream_name":"stdout","time":295.642773411,"data":"  params_M: {'language_model': 3429.0, 'vision_tower': 167.4, 'connector': 11.8}\n"}
+,{"stream_name":"stdout","time":295.642778003,"data":"  supervised_text:  Two cats are sleeping on a pink blanket.\u003c/s\u003e\n"}
+,{"stream_name":"stdout","time":295.642783049,"data":"  loss: 7.0882\n"}
+,{"stream_name":"stdout","time":295.642787329,"data":"  grad_modules: ['connector']\n"}
+,{"stream_name":"stdout","time":295.642799746,"data":"  text_answer: The capital of France is Paris.\n"}
+,{"stream_name":"stdout","time":295.642809269,"data":"  peak_vram_gb: 10.26\n"}
+,{"stream_name":"stdout","time":295.642811855,"data":"  wall_s: 115.3\n"}
+,{"stream_name":"stdout","time":413.869295387,"data":"[ministral-3:paligemma] ok=True\n"}
+,{"stream_name":"stdout","time":413.870438055,"data":"  llm: FactoryMinistral3ForCausalLM\n"}
+,{"stream_name":"stdout","time":413.870453421,"data":"  vision_tower: SiglipVisionModel\n"}
+,{"stream_name":"stdout","time":413.870458515,"data":"  vision_hidden_size: 1152\n"}
+,{"stream_name":"stdout","time":413.870463282,"data":"  image_tokens: 256\n"}
+,{"stream_name":"stdout","time":413.870468318,"data":"  params_M: {'language_model': 3429.0, 'vision_tower': 412.4, 'connector': 13.0}\n"}
+,{"stream_name":"stdout","time":413.870473266,"data":"  supervised_text:  Two cats are sleeping on a pink blanket.\u003c/s\u003e\n"}
+,{"stream_name":"stdout","time":413.870478316,"data":"  loss: 9.2253\n"}
+,{"stream_name":"stdout","time":413.870482338,"data":"  grad_modules: ['connector']\n"}
+,{"stream_name":"stdout","time":413.870486507,"data":"  text_answer: The capital of France is Paris.\n"}
+,{"stream_name":"stdout","time":413.870490619,"data":"  peak_vram_gb: 10.73\n"}
+,{"stream_name":"stdout","time":413.870494679,"data":"  wall_s: 118.2\n"}
+,{"stream_name":"stdout","time":570.62885051,"data":"[qwen2:ministral-3] ok=True\n"}
+,{"stream_name":"stdout","time":570.631080898,"data":"  llm: Qwen2ForCausalLM\n"}
+,{"stream_name":"stdout","time":570.631094545,"data":"  vision_tower: PixtralVisionModel\n"}
+,{"stream_name":"stdout","time":570.631098658,"data":"  vision_hidden_size: 4096\n"}
+,{"stream_name":"stdout","time":570.631102062,"data":"  image_tokens: 256\n"}
+,{"stream_name":"stdout","time":570.631105336,"data":"  params_M: {'language_model': 3085.9, 'vision_tower': 403.3, 'connector': 12.6}\n"}
+,{"stream_name":"stdout","time":570.631108904,"data":"  supervised_text:  Two cats are sleeping on a pink blanket.\u003c|endoftext|\u003e\n"}
+,{"stream_name":"stdout","time":570.63111273,"data":"  loss: 9.6592\n"}
+,{"stream_name":"stdout","time":570.631115931,"data":"  grad_modules: ['connector']\n"}
+,{"stream_name":"stdout","time":570.631119104,"data":"  text_answer: paris\n"}
+,{"stream_name":"stdout","time":570.631122294,"data":"  peak_vram_gb: 10.68\n"}
+,{"stream_name":"stdout","time":570.631125484,"data":"  wall_s: 156.8\n"}
+,{"stream_name":"stdout","time":705.44199583,"data":"[qwen2:gemma-4] ok=True\n"}
+,{"stream_name":"stdout","time":705.44213637,"data":"  llm: Qwen2ForCausalLM\n"}
+,{"stream_name":"stdout","time":705.442144929,"data":"  vision_tower: Gemma4VisionModel\n"}
+,{"stream_name":"stdout","time":705.442149633,"data":"  vision_hidden_size: 768\n"}
+,{"stream_name":"stdout","time":705.442154034,"data":"  image_tokens: 256\n"}
+,{"stream_name":"stdout","time":705.442160323,"data":"  params_M: {'language_model': 3085.9, 'vision_tower': 167.4, 'connector': 5.8}\n"}
+,{"stream_name":"stdout","time":705.442168503,"data":"  supervised_text:  Two cats are sleeping on a pink blanket.\u003c|endoftext|\u003e\n"}
+,{"stream_name":"stdout","time":705.442172287,"data":"  loss: 3.8044\n"}
+,{"stream_name":"stdout","time":705.442175161,"data":"  grad_modules: ['connector']\n"}
+,{"stream_name":"stdout","time":705.442178472,"data":"  text_answer: paris\n"}
+,{"stream_name":"stdout","time":705.442181391,"data":"  peak_vram_gb: 10.22\n"}
+,{"stream_name":"stdout","time":705.442184395,"data":"  wall_s: 134.8\n"}
+,{"stream_name":"stdout","time":823.134923019,"data":"[qwen2:paligemma] ok=True\n"}
+,{"stream_name":"stdout","time":823.134963561,"data":"  llm: Qwen2ForCausalLM\n"}
+,{"stream_name":"stdout","time":823.134968043,"data":"  vision_tower: SiglipVisionModel\n"}
+,{"stream_name":"stdout","time":823.134971295,"data":"  vision_hidden_size: 1152\n"}
+,{"stream_name":"stdout","time":823.134974509,"data":"  image_tokens: 256\n"}
+,{"stream_name":"stdout","time":823.134977547,"data":"  params_M: {'language_model': 3085.9, 'vision_tower': 412.4, 'connector': 6.6}\n"}
+,{"stream_name":"stdout","time":823.134980871,"data":"  supervised_text:  Two cats are sleeping on a pink blanket.\u003c|endoftext|\u003e\n"}
+,{"stream_name":"stdout","time":823.134984765,"data":"  loss: 3.5931\n"}
+,{"stream_name":"stdout","time":823.134987779,"data":"  grad_modules: ['connector']\n"}
+,{"stream_name":"stdout","time":823.135002303,"data":"  text_answer: paris\n"}
+,{"stream_name":"stdout","time":823.135005136,"data":"  peak_vram_gb: 10.68\n"}
+,{"stream_name":"stdout","time":823.135008084,"data":"  wall_s: 117.7\n"}
+,{"stream_name":"stdout","time":918.762217369,"data":"[gemma-4:ministral-3] ok=True\n"}
+,{"stream_name":"stdout","time":918.762261256,"data":"  llm: FactoryGemma4ForCausalLM\n"}
+,{"stream_name":"stdout","time":918.762270113,"data":"  vision_tower: PixtralVisionModel\n"}
+,{"stream_name":"stdout","time":918.762275895,"data":"  vision_hidden_size: 4096\n"}
+,{"stream_name":"stdout","time":918.762281135,"data":"  image_tokens: 256\n"}
+,{"stream_name":"stdout","time":918.762286413,"data":"  params_M: {'language_model': 4628.6, 'vision_tower': 403.3, 'connector': 8.7}\n"}
+,{"stream_name":"stdout","time":918.762291803,"data":"  supervised_text:  Two cats are sleeping on a pink blanket.\u003ceos\u003e\n"}
+,{"stream_name":"stdout","time":918.762305379,"data":"  loss: 6.6262\n"}
+,{"stream_name":"stdout","time":918.76231031,"data":"  grad_modules: ['connector']\n"}
+,{"stream_name":"stdout","time":918.762316929,"data":"  text_answer: Paris\n"}
+,{"stream_name":"stdout","time":918.762325195,"data":"  ple_max_abs_diff: 0.0\n"}
+,{"stream_name":"stdout","time":918.76232856,"data":"  peak_vram_gb: 15.19\n"}
+,{"stream_name":"stdout","time":918.762331637,"data":"  wall_s: 95.6\n"}
+,{"stream_name":"stdout","time":986.234768033,"data":"[gemma-4:gemma-4] ok=True\n"}
+,{"stream_name":"stdout","time":986.234836117,"data":"  llm: FactoryGemma4ForCausalLM\n"}
+,{"stream_name":"stdout","time":986.23484311,"data":"  vision_tower: Gemma4VisionModel\n"}
+,{"stream_name":"stdout","time":986.234847791,"data":"  vision_hidden_size: 768\n"}
+,{"stream_name":"stdout","time":986.23485225,"data":"  image_tokens: 256\n"}
+,{"stream_name":"stdout","time":986.234856595,"data":"  params_M: {'language_model': 4628.6, 'vision_tower': 167.4, 'connector': 3.5}\n"}
+,{"stream_name":"stdout","time":986.234861287,"data":"  supervised_text:  Two cats are sleeping on a pink blanket.\u003ceos\u003e\n"}
+,{"stream_name":"stdout","time":986.234866349,"data":"  loss: 7.0409\n"}
+,{"stream_name":"stdout","time":986.234870928,"data":"  grad_modules: ['connector']\n"}
+,{"stream_name":"stdout","time":986.234875773,"data":"  text_answer: Paris\n"}
+,{"stream_name":"stdout","time":986.234880289,"data":"  ple_max_abs_diff: 0.0\n"}
+,{"stream_name":"stdout","time":986.234884638,"data":"  peak_vram_gb: 14.74\n"}
+,{"stream_name":"stdout","time":986.234888927,"data":"  wall_s: 67.5\n"}
+,{"stream_name":"stdout","time":1067.794517046,"data":"[gemma-4:paligemma] ok=True\n"}
+,{"stream_name":"stdout","time":1067.79455863,"data":"  llm: FactoryGemma4ForCausalLM\n"}
+,{"stream_name":"stdout","time":1067.794588911,"data":"  vision_tower: SiglipVisionModel\n"}
+,{"stream_name":"stdout","time":1067.794593972,"data":"  vision_hidden_size: 1152\n"}
+,{"stream_name":"stdout","time":1067.794597709,"data":"  image_tokens: 256\n"}
+,{"stream_name":"stdout","time":1067.794601133,"data":"  params_M: {'language_model': 4628.6, 'vision_tower': 412.4, 'connector': 4.1}\n"}
+,{"stream_name":"stdout","time":1067.794604825,"data":"  supervised_text:  Two cats are sleeping on a pink blanket.\u003ceos\u003e\n"}
+,{"stream_name":"stdout","time":1067.794609312,"data":"  loss: 6.8708\n"}
+,{"stream_name":"stdout","time":1067.794612887,"data":"  grad_modules: ['connector']\n"}
+,{"stream_name":"stdout","time":1067.794616321,"data":"  text_answer: Paris\n"}
+,{"stream_name":"stdout","time":1067.794619712,"data":"  ple_max_abs_diff: 0.0\n"}
+,{"stream_name":"stdout","time":1067.794623133,"data":"  peak_vram_gb: 15.21\n"}
+,{"stream_name":"stdout","time":1067.794626599,"data":"  wall_s: 81.8\n"}
+,{"stream_name":"stdout","time":1067.79462999,"data":"total 15.3 min\n"}
+,{"stream_name":"stdout","time":1067.829495123,"data":"ministral-3  ministral-3  PASS  vram=10.73  tokens=256  loss=10.3485  answer='The capital of France is Paris.'\n"}
+,{"stream_name":"stdout","time":1067.829522455,"data":"ministral-3  gemma-4      PASS  vram=10.26  tokens=256  loss=7.0882   answer='The capital of France is Paris.'\n"}
+,{"stream_name":"stdout","time":1067.829528245,"data":"ministral-3  paligemma    PASS  vram=10.73  tokens=256  loss=9.2253   answer='The capital of France is Paris.'\n"}
+,{"stream_name":"stdout","time":1067.829532805,"data":"qwen2        ministral-3  PASS  vram=10.68  tokens=256  loss=9.6592   answer='paris'\n"}
+,{"stream_name":"stdout","time":1067.829537054,"data":"qwen2        gemma-4      PASS  vram=10.22  tokens=256  loss=3.8044   answer='paris'\n"}
+,{"stream_name":"stdout","time":1067.8295408,"data":"qwen2        paligemma    PASS  vram=10.68  tokens=256  loss=3.5931   answer='paris'\n"}
+,{"stream_name":"stdout","time":1067.829544768,"data":"gemma-4      ministral-3  PASS  vram=15.19  tokens=256  loss=6.6262   answer='Paris'\n"}
+,{"stream_name":"stdout","time":1067.829549047,"data":"gemma-4      gemma-4      PASS  vram=14.74  tokens=256  loss=7.0409   answer='Paris'\n"}
+,{"stream_name":"stdout","time":1067.829553188,"data":"gemma-4      paligemma    PASS  vram=15.21  tokens=256  loss=6.8708   answer='Paris'\n"}
+,{"stream_name":"stdout","time":1067.829557499,"data":"{\n"}
+,{"stream_name":"stdout","time":1067.829561148,"data":"  \"passed\": 9,\n"}
+,{"stream_name":"stdout","time":1067.829565124,"data":"  \"skipped\": 0,\n"}
+,{"stream_name":"stdout","time":1067.829569632,"data":"  \"total\": 9,\n"}
+,{"stream_name":"stdout","time":1067.82957381,"data":"  \"factory_commit\": \"6c57c26\",\n"}
+,{"stream_name":"stdout","time":1067.82957791,"data":"  \"transformers\": \"5.20.1\",\n"}
+,{"stream_name":"stdout","time":1067.829582052,"data":"  \"torch\": \"2.11.0+cu128\",\n"}
+,{"stream_name":"stdout","time":1067.829586071,"data":"  \"python\": \"3.13.15\",\n"}
+,{"stream_name":"stdout","time":1067.829589935,"data":"  \"all_passed\": true\n"}
+,{"stream_name":"stdout","time":1067.829593905,"data":"}\n"}
+,{"stream_name":"stderr","time":1071.889851074,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1071.889892207,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1072.203751897,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1072.203779383,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1073.295483356,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1073.392091874,"data":"[NbConvertApp] Writing 69196 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1075.998082017,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1076.976827381,"data":"[NbConvertApp] Writing 450793 bytes to __results__.html\n"}
+]
