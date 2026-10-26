@@ -1,0 +1,28 @@
+{
+  "model_key": "gemma4_e2b_bf16_harvest",
+  "repo": "google/gemma-4-E2B-it",
+  "loader": "harvest",
+  "dtype": "bfloat16",
+  "quant": "none",
+  "task": "mmlu",
+  "num_fewshot": 5,
+  "seed": 1234,
+  "limit": 10,
+  "add_bos_token": true,
+  "acc": 47.54,
+  "stderr": 2.1,
+  "categories": {
+    "humanities": 53.85,
+    "social_sciences": 54.17,
+    "stem": 37.89,
+    "other": 49.23
+  },
+  "load_s": 72.6,
+  "run_min": 19.4,
+  "peak_vram_gb": 15.18,
+  "batch_size": "auto",
+  "python": "3.13.15",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.20.1",
+  "lm_eval": "0.4.13"
+}

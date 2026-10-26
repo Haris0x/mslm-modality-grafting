@@ -1,0 +1,75 @@
+[{"stream_name":"stderr","time":7.739851572,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.739924329,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.739930889,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.7399347899999995,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.357744886,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.357781332,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.357784767,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.357787271,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.43181835,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":14.836933969,"data":"  Getting requirements to build wheel ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":15.090697032,"data":"  Preparing metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":17.219284624,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":17.624309048,"data":"  Getting requirements to build wheel ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":17.827555818,"data":"  Preparing metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":20.407044325,"data":"  Building wheel for sqlitedict (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":20.66046753,"data":"  Building wheel for word2number (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":40.029823294,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":40.029859885,"data":"gradio 6.26.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":59.985150749,"data":"\u001b[0mPython 3.13.15 | torch 2.11.0+cu128 | transformers 5.20.1 | lm_eval 0.4.13\n"}
+,{"stream_name":"stdout","time":60.001950096,"data":"Writing /kaggle/working/mmlu_screen.py\n"}
+,{"stream_name":"stdout","time":509.447808082,"data":"[GPU0] _fp16_harvest: acc=46.84 categories={'humanities': 53.08, 'social_sciences': 55.0, 'stem': 36.32, 'other': 48.46} wall=7.5 min error=None\n"}
+,{"stream_name":"stdout","time":689.649472109,"data":"[GPU0] _bf16_vlm: acc=None categories=None wall=3.0 min error=exit 1\n"}
+,{"stream_name":"stdout","time":689.844906633,"data":" limit=a.limit, random_seed=SEED,\n"}
+,{"stream_name":"stdout","time":689.844934982,"data":"                          numpy_random_seed=SEED, torch_random_seed=SEED, fewshot_random_seed=SEED)\n"}
+,{"stream_name":"stdout","time":689.844941052,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/utils.py\", line 580, in _wrapper\n"}
+,{"stream_name":"stdout","time":689.844945737,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":689.84495009,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/evaluator.py\", line 363, in simple_evaluate\n"}
+,{"stream_name":"stdout","time":689.844955258,"data":"    results = evaluate(\n"}
+,{"stream_name":"stdout","time":689.844978927,"data":"        lm=lm,\n"}
+,{"stream_name":"stdout","time":689.844981888,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":689.844984679,"data":"        confirm_run_unsafe_code=confirm_run_unsafe_code,\n"}
+,{"stream_name":"stdout","time":689.844987037,"data":"    )\n"}
+,{"stream_name":"stdout","time":689.844989293,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/utils.py\", line 580, in _wrapper\n"}
+,{"stream_name":"stdout","time":689.844991775,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":689.844994142,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/evaluator.py\", line 600, in evaluate\n"}
+,{"stream_name":"stdout","time":689.844996559,"data":"    resps = getattr(lm, reqtype)(cloned_reqs)\n"}
+,{"stream_name":"stdout","time":689.844998821,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/models/huggingface.py\", line 1224, in loglikelihood\n"}
+,{"stream_name":"stdout","time":689.84500133,"data":"    return super().loglikelihood(requests, disable_tqdm=disable_tqdm)\n"}
+,{"stream_name":"stdout","time":689.845003648,"data":"           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":689.84500597,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/api/model.py\", line 471, in loglikelihood\n"}
+,{"stream_name":"stdout","time":689.845008349,"data":"    return self._loglikelihood_tokens(new_reqs, disable_tqdm=disable_tqdm)\n"}
+,{"stream_name":"stdout","time":689.845010744,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":689.845013068,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/models/huggingface.py\", line 1504, in _loglikelihood_tokens\n"}
+,{"stream_name":"stdout","time":689.845015547,"data":"    self._model_call(batched_inps, **call_kwargs),\n"}
+,{"stream_name":"stdout","time":689.845017815,"data":"    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":689.845020098,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/models/huggingface.py\", line 1151, in _model_call\n"}
+,{"stream_name":"stdout","time":689.845022516,"data":"    return self.model(inps).logits\n"}
+,{"stream_name":"stdout","time":689.845024748,"data":"           ~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stdout","time":689.845026972,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":689.845029402,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":689.845031696,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":689.845033913,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stdout","time":689.845036315,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":689.845039769,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 943, in wrapper\n"}
+,{"stream_name":"stdout","time":689.845042207,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stdout","time":689.845044442,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/gemma4/modeling_gemma4.py\", line 2619, in forward\n"}
+,{"stream_name":"stdout","time":689.845046865,"data":"    logits = logits / final_logit_softcapping\n"}
+,{"stream_name":"stdout","time":689.845049136,"data":"             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~\n"}
+,{"stream_name":"stdout","time":689.84505465,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.36 GiB is free. Including non-PyTorch memory, this process has 13.20 GiB memory in use. Of the allocated memory 12.49 GiB is allocated by PyTorch, and 596.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stdout","time":689.845060576,"data":"\n"}
+,{"stream_name":"stdout","time":689.845062751,"data":"Running loglikelihood requests:   0%|          | 4/2280 [01:47\u003c17:03:33, 26.98s/it]\n"}
+,{"stream_name":"stdout","time":689.845065192,"data":"\n"}
+,{"stream_name":"stdout","time":1315.050670124,"data":"[GPU1] _bf16_harvest: acc=47.54 categories={'humanities': 53.85, 'social_sciences': 54.17, 'stem': 37.89, 'other': 49.23} wall=20.9 min error=None\n"}
+,{"stream_name":"stdout","time":1315.064710934,"data":"_fp16_harvest    acc=46.84   peak VRAM=15.18  run=5.9 min\n"}
+,{"stream_name":"stdout","time":1315.064744039,"data":"_bf16_harvest    acc=47.54   peak VRAM=15.18  run=19.4 min\n"}
+,{"stream_name":"stdout","time":1315.06475097,"data":"_bf16_vlm        acc=None    peak VRAM=None   run=None min\n"}
+,{"stream_name":"stderr","time":1318.058634404,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1318.058663242,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1318.237348587,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1318.237396311,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1319.023749719,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1319.104850563,"data":"[NbConvertApp] Writing 22008 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1321.588989439,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1322.125353882,"data":"[NbConvertApp] Writing 327260 bytes to __results__.html\n"}
+]

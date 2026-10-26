@@ -1,0 +1,68 @@
+{
+  "limit_per_subject": 10,
+  "results": {
+    "_fp16_harvest": {
+      "model_key": "gemma4_e2b_fp16_harvest",
+      "repo": "google/gemma-4-E2B-it",
+      "loader": "harvest",
+      "dtype": "float16",
+      "quant": "none",
+      "task": "mmlu",
+      "num_fewshot": 5,
+      "seed": 1234,
+      "limit": 10,
+      "add_bos_token": true,
+      "acc": 46.84,
+      "stderr": 2.1,
+      "categories": {
+        "humanities": 53.08,
+        "social_sciences": 55.0,
+        "stem": 36.32,
+        "other": 48.46
+      },
+      "load_s": 74.4,
+      "run_min": 5.9,
+      "peak_vram_gb": 15.18,
+      "batch_size": "auto",
+      "python": "3.13.15",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.20.1",
+      "lm_eval": "0.4.13",
+      "wall_min": 7.5
+    },
+    "_bf16_vlm": {
+      "error": "exit 1",
+      "log_tail": " limit=a.limit, random_seed=SEED,\n                          numpy_random_seed=SEED, torch_random_seed=SEED, fewshot_random_seed=SEED)\n  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/utils.py\", line 580, in _wrapper\n    return fn(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/evaluator.py\", line 363, in simple_evaluate\n    results = evaluate(\n        lm=lm,\n    ...<12 lines>...\n        confirm_run_unsafe_code=confirm_run_unsafe_code,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/utils.py\", line 580, in _wrapper\n    return fn(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/evaluator.py\", line 600, in evaluate\n    resps = getattr(lm, reqtype)(cloned_reqs)\n  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/models/huggingface.py\", line 1224, in loglikelihood\n    return super().loglikelihood(requests, disable_tqdm=disable_tqdm)\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/api/model.py\", line 471, in loglikelihood\n    return self._loglikelihood_tokens(new_reqs, disable_tqdm=disable_tqdm)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/models/huggingface.py\", line 1504, in _loglikelihood_tokens\n    self._model_call(batched_inps, **call_kwargs),\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/lm_eval/models/huggingface.py\", line 1151, in _model_call\n    return self.model(inps).logits\n           ~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 943, in wrapper\n    output = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/gemma4/modeling_gemma4.py\", line 2619, in forward\n    logits = logits / final_logit_softcapping\n             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.36 GiB is free. Including non-PyTorch memory, this process has 13.20 GiB memory in use. Of the allocated memory 12.49 GiB is allocated by PyTorch, and 596.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n\nRunning loglikelihood requests:   0%|          | 4/2280 [01:47<17:03:33, 26.98s/it]\n",
+      "wall_min": 3.0
+    },
+    "_bf16_harvest": {
+      "model_key": "gemma4_e2b_bf16_harvest",
+      "repo": "google/gemma-4-E2B-it",
+      "loader": "harvest",
+      "dtype": "bfloat16",
+      "quant": "none",
+      "task": "mmlu",
+      "num_fewshot": 5,
+      "seed": 1234,
+      "limit": 10,
+      "add_bos_token": true,
+      "acc": 47.54,
+      "stderr": 2.1,
+      "categories": {
+        "humanities": 53.85,
+        "social_sciences": 54.17,
+        "stem": 37.89,
+        "other": 49.23
+      },
+      "load_s": 72.6,
+      "run_min": 19.4,
+      "peak_vram_gb": 15.18,
+      "batch_size": "auto",
+      "python": "3.13.15",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.20.1",
+      "lm_eval": "0.4.13",
+      "wall_min": 20.9
+    }
+  }
+}
