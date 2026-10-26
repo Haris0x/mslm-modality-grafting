@@ -1,0 +1,41 @@
+[{"stream_name":"stderr","time":6.287216958,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.287257853,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.287262938,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.287280016,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.844224881,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.844248657,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.844253494,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.844257263,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.614051523,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":13.969274647,"data":"  Getting requirements to build wheel ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":14.222151946,"data":"  Preparing metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":15.485407287,"data":"  Building wheel for docopt (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":27.875801298,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":27.875828408,"data":"gradio 6.26.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":43.124031298,"data":"\u001b[0mPython 3.13.15 | torch 2.11.0+cu128 | transformers 5.20.1\n"}
+,{"stream_name":"stdout","time":43.12509802,"data":"GPU0: Tesla T4, 15.6 GB, sm_75\n"}
+,{"stream_name":"stdout","time":43.125120682,"data":"GPU1: Tesla T4, 15.6 GB, sm_75\n"}
+,{"stream_name":"stdout","time":43.204311821,"data":"HF_TOKEN not available: PaliGemma 2 skipped and no full run. ConnectionError('Connection error trying to communicate with service.')\n"}
+,{"stream_name":"stdout","time":47.336257606,"data":"{'random': 2910, 'popular': 3000, 'adversarial': 3000} | images: 500 | on disk: 500\n"}
+,{"stream_name":"stdout","time":47.353808141,"data":"Writing /kaggle/working/pope_eval.py\n"}
+,{"stream_name":"stdout","time":47.367849743,"data":"Writing /kaggle/working/pope_screen.py\n"}
+,{"stream_name":"stdout","time":234.44620452,"data":"[GPU0] gemma4_e2b: avg_f1=92.48 n=60 run=0.3 min answers=['Yes', 'No', 'Yes', 'No', 'Yes'] error=None\n"}
+,{"stream_name":"stdout","time":245.985911728,"data":"[GPU1] ministral3_3b: avg_f1=96.83 n=60 run=0.7 min answers=['Yes.', 'No.', 'Yes', 'No.', 'Yes'] error=None\n"}
+,{"stream_name":"stdout","time":325.0759586,"data":"[GPU1] qwen25_vl_3b: avg_f1=81.54 n=60 run=0.4 min answers=['yes', 'no', 'yes', 'no', 'no'] error=None\n"}
+,{"stream_name":"stdout","time":325.091459082,"data":"Skipped: HF_TOKEN not attached. Start the run from the Kaggle editor (Save Version) with the secret attached.\n"}
+,{"stream_name":"stdout","time":325.112255865,"data":"model                           avg F1  random  popular  advers.   VRAM\n"}
+,{"stream_name":"stdout","time":325.112277641,"data":"tinyllava_3.1b (Notebook 06)     86.25       -       -       -       -\n"}
+,{"stream_name":"stdout","time":325.112282967,"data":"gemma4_e2b                       92.48   95.24   95.24   86.96   10.31\n"}
+,{"stream_name":"stdout","time":325.112300626,"data":"ministral3_3b                    96.83   95.24   100.0   95.24    8.24\n"}
+,{"stream_name":"stdout","time":325.112305397,"data":"paligemma2_3b_mix                 None    None    None    None    None\n"}
+,{"stream_name":"stdout","time":325.112308866,"data":"qwen25_vl_3b                     81.54   84.21   84.21   76.19    7.71\n"}
+,{"stream_name":"stdout","time":325.112312343,"data":"{'gemma4_e2b': (92.48, 60), 'ministral3_3b': (96.83, 60), 'qwen25_vl_3b': (81.54, 60)}\n"}
+,{"stream_name":"stderr","time":328.126949106,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":328.12698731,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":328.288994607,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":328.289021609,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":329.02651452,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":329.107899407,"data":"[NbConvertApp] Writing 33198 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":331.577394989,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":332.145125121,"data":"[NbConvertApp] Writing 379593 bytes to __results__.html\n"}
+]

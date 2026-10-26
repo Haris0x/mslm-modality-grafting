@@ -1,0 +1,27 @@
+{
+  "model_key": "ministral3_3b",
+  "repo": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+  "loader": "harvest",
+  "quant": "fp16",
+  "task": "mmlu",
+  "num_fewshot": 5,
+  "seed": 1234,
+  "limit": 5,
+  "add_bos_token": true,
+  "acc": 76.14,
+  "stderr": 2.47,
+  "categories": {
+    "humanities": 73.85,
+    "social_sciences": 81.67,
+    "stem": 73.68,
+    "other": 76.92
+  },
+  "load_s": 140.0,
+  "run_min": 4.7,
+  "peak_vram_gb": 14.82,
+  "batch_size": "auto",
+  "python": "3.13.15",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.20.1",
+  "lm_eval": "0.4.13"
+}

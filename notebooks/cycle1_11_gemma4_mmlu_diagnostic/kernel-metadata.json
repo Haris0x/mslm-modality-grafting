@@ -1,0 +1,19 @@
+{
+  "id": "muhammadharissaeed/mslm-cycle1-11-gemma4-mmlu-diagnostic",
+  "title": "MSLM Cycle1 11 - Gemma4 MMLU Diagnostic",
+  "code_file": "cycle1_11_gemma4_mmlu_diagnostic.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

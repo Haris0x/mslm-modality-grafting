@@ -30,17 +30,23 @@ p.add_argument("out_dir")
 p.add_argument("--limit", type=int, default=None, help="questions per subject (quick check: 5)")
 p.add_argument("--device", default="cuda")
 p.add_argument("--repo", default=None, help="override the repository (local test checkpoints)")
+p.add_argument("--dtype", choices=["float16", "bfloat16", "float32"], default=None, help="default: float16 on cuda")
+p.add_argument("--loader", choices=["causal", "harvest", "vlm"], default=None,
+               help="override; vlm evaluates the full VLM checkpoint on text (diagnostic)")
+p.add_argument("--tag", default="", help="suffix for the output folder")
 a = p.parse_args()
-spec = dict(MODELS[a.model_key], **({"repo": a.repo} if a.repo else {}))
+spec = dict(MODELS[a.model_key], **({"repo": a.repo} if a.repo else {}), **({"loader": a.loader} if a.loader else {}))
 token = os.environ.get("HF_TOKEN")
-dtype = torch.float16 if a.device == "cuda" else torch.float32
+dtype = getattr(torch, a.dtype) if a.dtype else (torch.float16 if a.device == "cuda" else torch.float32)
 
 import transformers
 from transformers import (AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer,
                           BitsAndBytesConfig)
 
 t0 = time.time()
-if spec["loader"] == "harvest":
+if spec["loader"] == "vlm":
+    model = AutoModelForImageTextToText.from_pretrained(spec["repo"], dtype=dtype, token=token).to(a.device)
+elif spec["loader"] == "harvest":
     # decoder taken from the loaded VLM; vision/audio towers and the donor projector are freed
     vlm = AutoModelForImageTextToText.from_pretrained(spec["repo"], dtype=dtype, token=token)
     with torch.device("meta"):
@@ -75,9 +81,10 @@ run_min = round((time.time() - t1) / 60, 1)
 
 r = res["results"]
 acc = lambda t: round(100 * r[t]["acc,none"], 2) if t in r else None
-out = os.path.join(a.out_dir, a.model_key)
+out = os.path.join(a.out_dir, a.model_key + a.tag)
 os.makedirs(out, exist_ok=True)
-summary = {"model_key": a.model_key, "repo": spec["repo"], "loader": spec["loader"], "quant": spec.get("quant", "fp16"),
+summary = {"model_key": a.model_key + a.tag, "repo": spec["repo"], "loader": spec["loader"], "dtype": str(dtype).replace("torch.", ""),
+           "quant": spec.get("quant", "none"),
            "task": "mmlu", "num_fewshot": NUM_FEWSHOT, "seed": SEED, "limit": a.limit, "add_bos_token": add_bos,
            "acc": acc("mmlu"),
            # lm_eval reports "N/A" instead of a number when --limit is used
