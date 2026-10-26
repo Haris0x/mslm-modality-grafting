@@ -25,3 +25,5 @@ profile:               # Notebook 02, T4
 notes: >-
   pt variant gives degenerate free text ('person . person'); irrelevant for encoder harvesting,
   but POPE screening may need a mix/ft variant
+stage1:                 # Notebook 10, fp16, T4
+  pope_avg_f1_mix_variant: 85.92   # google/paligemma2-3b-mix-224, 'answer en' prompt

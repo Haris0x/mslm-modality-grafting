@@ -1,0 +1,12 @@
+{
+  "model_key": "ministral3_3b",
+  "repo": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+  "prompt": "chat",
+  "load_s": 65.2,
+  "transformers": "5.20.1",
+  "torch": "2.11.0+cu128",
+  "python": "3.13.15",
+  "run_min": 140.6,
+  "new_answers": 8910,
+  "peak_vram_gb": 8.41
+}

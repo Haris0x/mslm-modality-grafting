@@ -1,0 +1,49 @@
+{
+  "model_key": "paligemma2_3b_mix",
+  "repo": "google/paligemma2-3b-mix-224",
+  "benchmark": "POPE (COCO, random/popular/adversarial)",
+  "dtype": "float16",
+  "splits": {
+    "random": {
+      "n": 2910,
+      "accuracy": 88.04,
+      "precision": 98.57,
+      "recall": 77.93,
+      "f1": 87.04,
+      "yes_ratio": 40.76
+    },
+    "popular": {
+      "n": 3000,
+      "accuracy": 87.37,
+      "precision": 96.06,
+      "recall": 77.93,
+      "f1": 86.05,
+      "yes_ratio": 40.57
+    },
+    "adversarial": {
+      "n": 3000,
+      "accuracy": 85.9,
+      "precision": 92.7,
+      "recall": 77.93,
+      "f1": 84.68,
+      "yes_ratio": 42.03
+    }
+  },
+  "avg_f1": 85.92,
+  "n_total": 8910,
+  "sample_answers": [
+    "yes",
+    "no",
+    "yes",
+    "no",
+    "no"
+  ],
+  "prompt": "answer_en",
+  "load_s": 30.2,
+  "transformers": "5.20.1",
+  "torch": "2.11.0+cu128",
+  "python": "3.13.15",
+  "run_min": 26.4,
+  "new_answers": 8910,
+  "peak_vram_gb": 6.14
+}

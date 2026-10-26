@@ -1,8 +1,8 @@
 {
   "stage": "Stage 1 vision screening",
   "benchmark": "POPE COCO",
-  "full_run": false,
-  "have_token": false,
+  "full_run": true,
+  "have_token": true,
   "reference_tinyllava_avg_f1": 86.25,
   "quick_check": {
     "gemma4_e2b": {
@@ -46,14 +46,14 @@
         "Yes"
       ],
       "prompt": "chat",
-      "load_s": 148.6,
+      "load_s": 153.5,
       "transformers": "5.20.1",
       "torch": "2.11.0+cu128",
       "python": "3.13.15",
       "run_min": 0.3,
       "new_answers": 60,
       "peak_vram_gb": 10.31,
-      "wall_min": 3.1,
+      "wall_min": 3.2,
       "gpu": 0
     },
     "ministral3_3b": {
@@ -97,15 +97,66 @@
         "Yes"
       ],
       "prompt": "chat",
-      "load_s": 138.3,
+      "load_s": 145.9,
       "transformers": "5.20.1",
       "torch": "2.11.0+cu128",
       "python": "3.13.15",
-      "run_min": 0.7,
+      "run_min": 0.8,
       "new_answers": 60,
       "peak_vram_gb": 8.24,
-      "wall_min": 3.3,
+      "wall_min": 3.5,
       "gpu": 1
+    },
+    "paligemma2_3b_mix": {
+      "model_key": "paligemma2_3b_mix",
+      "repo": "google/paligemma2-3b-mix-224",
+      "benchmark": "POPE (COCO, random/popular/adversarial)",
+      "dtype": "float16",
+      "splits": {
+        "random": {
+          "n": 20,
+          "accuracy": 85.0,
+          "precision": 100.0,
+          "recall": 72.73,
+          "f1": 84.21,
+          "yes_ratio": 40.0
+        },
+        "popular": {
+          "n": 20,
+          "accuracy": 85.0,
+          "precision": 88.89,
+          "recall": 80.0,
+          "f1": 84.21,
+          "yes_ratio": 45.0
+        },
+        "adversarial": {
+          "n": 20,
+          "accuracy": 85.0,
+          "precision": 88.89,
+          "recall": 80.0,
+          "f1": 84.21,
+          "yes_ratio": 45.0
+        }
+      },
+      "avg_f1": 84.21,
+      "n_total": 60,
+      "sample_answers": [
+        "yes",
+        "no",
+        "yes",
+        "no",
+        "no"
+      ],
+      "prompt": "answer_en",
+      "load_s": 80.9,
+      "transformers": "5.20.1",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15",
+      "run_min": 0.2,
+      "new_answers": 60,
+      "peak_vram_gb": 6.14,
+      "wall_min": 1.8,
+      "gpu": 0
     },
     "qwen25_vl_3b": {
       "model_key": "qwen25_vl_3b",
@@ -148,16 +199,221 @@
         "no"
       ],
       "prompt": "chat",
-      "load_s": 46.9,
+      "load_s": 76.4,
       "transformers": "5.20.1",
       "torch": "2.11.0+cu128",
       "python": "3.13.15",
       "run_min": 0.4,
       "new_answers": 60,
       "peak_vram_gb": 7.71,
-      "wall_min": 1.3,
+      "wall_min": 2.0,
       "gpu": 1
     }
   },
-  "results": {}
+  "results": {
+    "gemma4_e2b": {
+      "model_key": "gemma4_e2b",
+      "repo": "google/gemma-4-E2B-it",
+      "benchmark": "POPE (COCO, random/popular/adversarial)",
+      "dtype": "float16",
+      "splits": {
+        "random": {
+          "n": 2910,
+          "accuracy": 87.01,
+          "precision": 95.68,
+          "recall": 78.33,
+          "f1": 86.14,
+          "yes_ratio": 42.2
+        },
+        "popular": {
+          "n": 3000,
+          "accuracy": 85.73,
+          "precision": 91.94,
+          "recall": 78.33,
+          "f1": 84.59,
+          "yes_ratio": 42.6
+        },
+        "adversarial": {
+          "n": 3000,
+          "accuracy": 83.7,
+          "precision": 87.75,
+          "recall": 78.33,
+          "f1": 82.78,
+          "yes_ratio": 44.63
+        }
+      },
+      "avg_f1": 84.5,
+      "n_total": 8910,
+      "sample_answers": [
+        "Yes",
+        "No",
+        "Yes",
+        "No",
+        "Yes"
+      ],
+      "prompt": "chat",
+      "load_s": 78.4,
+      "transformers": "5.20.1",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15",
+      "run_min": 53.0,
+      "new_answers": 8910,
+      "peak_vram_gb": 10.31,
+      "wall_min": 54.5,
+      "gpu": 0
+    },
+    "paligemma2_3b_mix": {
+      "model_key": "paligemma2_3b_mix",
+      "repo": "google/paligemma2-3b-mix-224",
+      "benchmark": "POPE (COCO, random/popular/adversarial)",
+      "dtype": "float16",
+      "splits": {
+        "random": {
+          "n": 2910,
+          "accuracy": 88.04,
+          "precision": 98.57,
+          "recall": 77.93,
+          "f1": 87.04,
+          "yes_ratio": 40.76
+        },
+        "popular": {
+          "n": 3000,
+          "accuracy": 87.37,
+          "precision": 96.06,
+          "recall": 77.93,
+          "f1": 86.05,
+          "yes_ratio": 40.57
+        },
+        "adversarial": {
+          "n": 3000,
+          "accuracy": 85.9,
+          "precision": 92.7,
+          "recall": 77.93,
+          "f1": 84.68,
+          "yes_ratio": 42.03
+        }
+      },
+      "avg_f1": 85.92,
+      "n_total": 8910,
+      "sample_answers": [
+        "yes",
+        "no",
+        "yes",
+        "no",
+        "no"
+      ],
+      "prompt": "answer_en",
+      "load_s": 30.2,
+      "transformers": "5.20.1",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15",
+      "run_min": 26.4,
+      "new_answers": 8910,
+      "peak_vram_gb": 6.14,
+      "wall_min": 27.1,
+      "gpu": 0
+    },
+    "ministral3_3b": {
+      "model_key": "ministral3_3b",
+      "repo": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "benchmark": "POPE (COCO, random/popular/adversarial)",
+      "dtype": "float16",
+      "splits": {
+        "random": {
+          "n": 2910,
+          "accuracy": 83.78,
+          "precision": 98.4,
+          "recall": 69.67,
+          "f1": 81.58,
+          "yes_ratio": 36.49
+        },
+        "popular": {
+          "n": 3000,
+          "accuracy": 82.33,
+          "precision": 93.3,
+          "recall": 69.67,
+          "f1": 79.77,
+          "yes_ratio": 37.33
+        },
+        "adversarial": {
+          "n": 3000,
+          "accuracy": 81.73,
+          "precision": 91.83,
+          "recall": 69.67,
+          "f1": 79.23,
+          "yes_ratio": 37.93
+        }
+      },
+      "avg_f1": 80.19,
+      "n_total": 8910,
+      "sample_answers": [
+        "Yes.",
+        "No.",
+        "Yes",
+        "No.",
+        "Yes"
+      ],
+      "prompt": "chat",
+      "load_s": 65.2,
+      "transformers": "5.20.1",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15",
+      "run_min": 140.6,
+      "new_answers": 8910,
+      "peak_vram_gb": 8.41,
+      "wall_min": 141.9,
+      "gpu": 1
+    },
+    "qwen25_vl_3b": {
+      "model_key": "qwen25_vl_3b",
+      "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "benchmark": "POPE (COCO, random/popular/adversarial)",
+      "dtype": "float16",
+      "splits": {
+        "random": {
+          "n": 2910,
+          "accuracy": 88.18,
+          "precision": 98.65,
+          "recall": 78.13,
+          "f1": 87.2,
+          "yes_ratio": 40.82
+        },
+        "popular": {
+          "n": 3000,
+          "accuracy": 87.47,
+          "precision": 96.07,
+          "recall": 78.13,
+          "f1": 86.18,
+          "yes_ratio": 40.67
+        },
+        "adversarial": {
+          "n": 3000,
+          "accuracy": 86.33,
+          "precision": 93.46,
+          "recall": 78.13,
+          "f1": 85.11,
+          "yes_ratio": 41.8
+        }
+      },
+      "avg_f1": 86.16,
+      "n_total": 8910,
+      "sample_answers": [
+        "yes",
+        "no",
+        "yes",
+        "no",
+        "no"
+      ],
+      "prompt": "chat",
+      "load_s": 13.1,
+      "transformers": "5.20.1",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15",
+      "run_min": 70.4,
+      "new_answers": 8910,
+      "peak_vram_gb": 7.75,
+      "wall_min": 70.8,
+      "gpu": 1
+    }
+  }
 }

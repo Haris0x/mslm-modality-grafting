@@ -30,3 +30,6 @@ profile:               # Notebook 04, transformers 5.20.1, T4
   input_tokens: 966
   disk_footprint_gb: 15.4   # repo appears to store weights twice
 notes: default Instruct release is FP8 (unsupported on T4); use the -BF16 repo and load in fp16
+stage1:                 # Notebooks 09-10, fp16, T4
+  mmlu_5shot: 69.63      # harvested decoder
+  pope_avg_f1: 80.19     # full VLM; yes-ratio 37% (conservative)

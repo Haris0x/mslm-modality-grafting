@@ -1,0 +1,12 @@
+{
+  "model_key": "paligemma2_3b_mix",
+  "repo": "google/paligemma2-3b-mix-224",
+  "prompt": "answer_en",
+  "load_s": 30.2,
+  "transformers": "5.20.1",
+  "torch": "2.11.0+cu128",
+  "python": "3.13.15",
+  "run_min": 26.4,
+  "new_answers": 8910,
+  "peak_vram_gb": 6.14
+}

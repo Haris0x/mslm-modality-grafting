@@ -28,7 +28,8 @@ A vision encoder is harvested from a small VLM (donor) and grafted onto a separa
   - POPE, TinyLLaVA-Phi-2-SigLIP-3.1B fp16: average F1 **86.25** vs published 87.2 (re-scored locally from `results/cycle1_06/pope_answers.jsonl`)
 - **TinyLLaVA Factory fp16 loading** — fixed (Notebook 07): peak VRAM 14.21 → 7.15 GB, equal to the HF path, identical greedy output.
 - **Factory support for the selected models** — done (Notebook 08, version 6): all 9 backbone x donor grafts (Gemma 4 E2B, Ministral 3 3B, Qwen2.5-3B x Gemma 4, Pixtral, SigLIP) assemble, mask labels correctly, train the connector only and generate in fp16 on a T4. Peak VRAM with a frozen LM: ~10.2–10.7 GB for Ministral 3 / Qwen2.5 backbones, ~14.7–15.2 GB for Gemma 4 E2B (QLoRA or other savings needed to train it).
-- **Next:** Stage 1 screening (2–22 Nov); pilot alignment (mid-Nov – 10 Dec); progress review 15 Dec.
+- **Stage 1 screening** — done 26 Oct (Notebooks 09–11). MMLU 5-shot: Ministral 3 3B 69.63, Qwen2.5-3B-Instruct 66.37, Mistral 7B 4-bit 61.22, Gemma 4 E2B 48.42 (fp16 ruled out as cause: 46.84 fp16 vs 47.54 bf16 on a subset). POPE avg F1: Qwen2.5-VL-3B 86.16, PaliGemma 2 mix 85.92, Gemma 4 E2B 84.50, Ministral 3 80.19 (TinyLLaVA 86.25). Recommended pilot pair: Qwen2.5-3B + SigLIP (PaliGemma 2).
+- **Next:** pilot preparation (1–14 Nov) and pilot alignment (mid-Nov – 10 Dec); progress review 15 Dec. Current report: `reports/Cycle1_Progress_Report_v3.docx`.
 
 ## Selected candidates
 

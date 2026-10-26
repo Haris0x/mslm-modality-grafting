@@ -22,3 +22,5 @@ profile:                # Notebook 04, T4
     decode_tok_s: 14.5
   params_M: 7248
   input_tokens: 14
+stage1:                 # Notebook 09, 4-bit
+  mmlu_5shot: 61.22      # below the 3B backbones: grafting not recommended

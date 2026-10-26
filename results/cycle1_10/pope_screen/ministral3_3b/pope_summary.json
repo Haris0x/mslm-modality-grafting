@@ -1,0 +1,49 @@
+{
+  "model_key": "ministral3_3b",
+  "repo": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+  "benchmark": "POPE (COCO, random/popular/adversarial)",
+  "dtype": "float16",
+  "splits": {
+    "random": {
+      "n": 2910,
+      "accuracy": 83.78,
+      "precision": 98.4,
+      "recall": 69.67,
+      "f1": 81.58,
+      "yes_ratio": 36.49
+    },
+    "popular": {
+      "n": 3000,
+      "accuracy": 82.33,
+      "precision": 93.3,
+      "recall": 69.67,
+      "f1": 79.77,
+      "yes_ratio": 37.33
+    },
+    "adversarial": {
+      "n": 3000,
+      "accuracy": 81.73,
+      "precision": 91.83,
+      "recall": 69.67,
+      "f1": 79.23,
+      "yes_ratio": 37.93
+    }
+  },
+  "avg_f1": 80.19,
+  "n_total": 8910,
+  "sample_answers": [
+    "Yes.",
+    "No.",
+    "Yes",
+    "No.",
+    "Yes"
+  ],
+  "prompt": "chat",
+  "load_s": 65.2,
+  "transformers": "5.20.1",
+  "torch": "2.11.0+cu128",
+  "python": "3.13.15",
+  "run_min": 140.6,
+  "new_answers": 8910,
+  "peak_vram_gb": 8.41
+}

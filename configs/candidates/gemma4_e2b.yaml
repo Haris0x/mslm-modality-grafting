@@ -32,3 +32,6 @@ profile:               # Notebook 04, transformers 5.20.1, T4
   decode_tok_s: 13.8
   input_tokens: 284
 notes: fp16 output coherent (no overflow)
+stage1:                 # Notebooks 09-11, fp16, T4
+  mmlu_5shot: 48.42      # harvested decoder; bf16 subset check 47.54 vs fp16 46.84 (precision not the cause)
+  pope_avg_f1: 84.50     # full VLM, own chat template

@@ -1,0 +1,12 @@
+{
+  "model_key": "qwen25_vl_3b",
+  "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "prompt": "chat",
+  "load_s": 13.1,
+  "transformers": "5.20.1",
+  "torch": "2.11.0+cu128",
+  "python": "3.13.15",
+  "run_min": 70.4,
+  "new_answers": 8910,
+  "peak_vram_gb": 7.75
+}

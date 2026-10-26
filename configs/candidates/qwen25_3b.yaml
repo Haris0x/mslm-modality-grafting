@@ -22,3 +22,5 @@ mmlu:                             # Notebook 05, 5-shot fp16, lm_eval 0.4.13
   acc: 65.65
   reference: 65.6
 notes: possible swap for a Qwen 3.5 small model (repo IDs not yet verified)
+stage1:                 # Notebook 09
+  mmlu_5shot_instruct: 66.37

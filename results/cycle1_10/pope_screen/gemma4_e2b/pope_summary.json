@@ -1,0 +1,49 @@
+{
+  "model_key": "gemma4_e2b",
+  "repo": "google/gemma-4-E2B-it",
+  "benchmark": "POPE (COCO, random/popular/adversarial)",
+  "dtype": "float16",
+  "splits": {
+    "random": {
+      "n": 2910,
+      "accuracy": 87.01,
+      "precision": 95.68,
+      "recall": 78.33,
+      "f1": 86.14,
+      "yes_ratio": 42.2
+    },
+    "popular": {
+      "n": 3000,
+      "accuracy": 85.73,
+      "precision": 91.94,
+      "recall": 78.33,
+      "f1": 84.59,
+      "yes_ratio": 42.6
+    },
+    "adversarial": {
+      "n": 3000,
+      "accuracy": 83.7,
+      "precision": 87.75,
+      "recall": 78.33,
+      "f1": 82.78,
+      "yes_ratio": 44.63
+    }
+  },
+  "avg_f1": 84.5,
+  "n_total": 8910,
+  "sample_answers": [
+    "Yes",
+    "No",
+    "Yes",
+    "No",
+    "Yes"
+  ],
+  "prompt": "chat",
+  "load_s": 78.4,
+  "transformers": "5.20.1",
+  "torch": "2.11.0+cu128",
+  "python": "3.13.15",
+  "run_min": 53.0,
+  "new_answers": 8910,
+  "peak_vram_gb": 10.31
+}
