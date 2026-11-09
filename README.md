@@ -18,6 +18,7 @@ A vision encoder is harvested from a small VLM (donor) and grafted onto a separa
 | `results/<cycleN_NN>/` | Output files downloaded from each notebook's saved Kaggle version |
 | `reports/` | Word reports sent to supervisors (`superseded/` for older versions) |
 | `scripts/kaggle/kg.py` | push / status / output / pull helper around the Kaggle CLI |
+| `docs/MS_Thesis_Proposal_Multimodal_SLM_Formatted_2.docx` | Approved thesis proposal: schedule (Table 1), spiral cycles, ablation matrix A/B/C/S (Table 5), benchmarks |
 | `docs/mslm_session_handover.json` | Full Cycle 0 + early Cycle 1 context: environment recipes, results, known issues, next tasks |
 
 ## Status (25 Oct 2026)
