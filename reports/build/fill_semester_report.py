@@ -1,0 +1,314 @@
+"""Fill the university form 'Semester Progress Report - MS Thesis CT-5002' from the repository results.
+
+Usage: python fill_semester_report.py <template.docx> <out.docx> [pilot_results.json]
+The template's own headings, legend, supervisor and chairman sections are kept; the Gantt table is rebuilt
+in the template's style (planned / actual rows, half-month columns, August 2026 to May 2027).
+"""
+import copy, json, os, sys
+from docx import Document
+from docx.enum.text import WD_BREAK
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Pt, Inches, RGBColor
+
+TEMPLATE, OUT = sys.argv[1], sys.argv[2]
+PILOT = json.load(open(sys.argv[3])) if len(sys.argv) > 3 and os.path.exists(sys.argv[3]) else None
+doc = Document(TEMPLATE)
+OLD_GANTT, LEGEND = doc.tables[0]._tbl, doc.tables[1]   # captured before any table is inserted
+P = doc.paragraphs
+FONT = "Times New Roman"
+
+
+def find(text):
+    return next(p for p in doc.paragraphs if p.text.strip().startswith(text))
+
+
+def set_field(label, value):
+    p = find(label)
+    for r in p.runs[1:]:
+        r._r.getparent().remove(r._r)
+    p.runs[0].text = label + " "
+    v = p.add_run(value)
+    v.font.underline = True
+    v.font.bold = True
+    if p.runs[0].font.size:
+        v.font.size = p.runs[0].font.size
+
+
+def remove_empty_between(start_p, end_p):
+    el = start_p._p.getnext()
+    while el is not None and el is not end_p._p:
+        nxt = el.getnext()
+        if el.tag == qn("w:p") and not "".join(t.text or "" for t in el.iter(qn("w:t"))).strip():
+            el.getparent().remove(el)
+        el = nxt
+
+
+def add_runs(p, text, size=11, bold=None):
+    # **bold** markup
+    parts = text.split("**")
+    for i, t in enumerate(parts):
+        if not t:
+            continue
+        r = p.add_run(t)
+        r.font.size, r.font.name = Pt(size), FONT
+        r._r.rPr.rFonts.set(qn("w:cs"), FONT)
+        r.font.bold = True if (i % 2 == 1 or bold) else None
+    return p
+
+
+def para_before(anchor, text="", size=11, bold=None, after=4, indent=None, hanging=None, keep=False):
+    p = anchor.insert_paragraph_before()
+    add_runs(p, text, size, bold)
+    f = p.paragraph_format
+    f.space_after, f.space_before = Pt(after), Pt(0)
+    if indent is not None:
+        f.left_indent = Inches(indent)
+    if hanging is not None:
+        f.first_line_indent = Inches(-hanging)
+    f.keep_with_next = keep
+    return p
+
+
+def bullet_before(anchor, text, size=11):
+    return para_before(anchor, "•  " + text, size, after=3, indent=0.28, hanging=0.2)
+
+
+def shade(cell, fill):
+    tcPr = cell._tc.get_or_add_tcPr()
+    for old in tcPr.findall(qn("w:shd")):
+        tcPr.remove(old)
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear"); shd.set(qn("w:color"), "auto"); shd.set(qn("w:fill"), fill)
+    tcPr.append(shd)
+
+
+def borders(table):
+    tblPr = table._tbl.tblPr
+    b = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        e = OxmlElement(f"w:{edge}")
+        e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "4"); e.set(qn("w:space"), "0"); e.set(qn("w:color"), "000000")
+        b.append(e)
+    tblPr.append(b)
+
+
+def cell_text(cell, text, size=8, bold=False, center=False, font="Book Antiqua"):
+    p = cell.paragraphs[0]
+    for r in p.runs:
+        r._r.getparent().remove(r._r)
+    r = p.add_run(text)
+    r.font.size, r.font.bold, r.font.name = Pt(size), bold, font
+    p.paragraph_format.space_after = p.paragraph_format.space_before = Pt(0)
+    if center:
+        p.alignment = 1
+
+
+def simple_table(anchor, header, rows, widths, size=9.5):
+    t = doc.add_table(rows=1 + len(rows), cols=len(header))
+    borders(t)
+    t.autofit = False
+    for ri, row in enumerate([header] + rows):
+        for ci, val in enumerate(row):
+            c = t.cell(ri, ci)
+            c.width = Inches(widths[ci])
+            cell_text(c, str(val), size, bold=(ri == 0), font=FONT)
+            if ri == 0:
+                shade(c, "D9D9D9")
+    anchor._p.addprevious(t._tbl)
+    return t
+
+
+# ---------------------------------------------------------------- cover fields
+p1 = find("For Registration in")
+for r in p1.runs[1:]:
+    r._r.getparent().remove(r._r)
+p1.runs[0].text = "For Registration in Spring Semester 2027"
+set_field("Name of Student:", "Muhammad Haris Saeed")
+p = find("Roll No:")
+for r in p.runs[1:]:
+    r._r.getparent().remove(r._r)
+p.runs[0].text = "Roll No: "
+for label, value in (("", "CT-056/2025"), ("     Batch: ", "2025"), ("     Programme: ", "MS-CSIT")):
+    if label:
+        p.add_run(label)
+    v = p.add_run(value); v.font.underline = True; v.font.bold = True
+set_field("Thesis title:", "Multimodal Small Language Models: Benchmark-Driven Modality Grafting for "
+          "Resource-Constrained Vision-Language Deployment")
+set_field("Supervisor:", "Prof. Dr. Raheela Asif")
+set_field("Co-Supervisor:", "Rohail Qamar")
+set_field("Date/Semester of commencement:", "17 August 2026 / Fall Semester 2026")
+
+h_details = find("Details of research work completed")
+h_gantt = find("Gantt Chart for MS Thesis Progress Report")
+h_goals = find("Goals/milestones set for the next semester")
+h_super = find("Supervisor’s Comments")
+remove_empty_between(find("(*attach your portal profile)"), h_details)
+for h in (h_details, h_gantt, h_goals, h_super):
+    h.paragraph_format.page_break_before = True
+
+# ---------------------------------------------------------------- research work completed
+note = find("Student to give brief account")
+remove_empty_between(note, h_gantt)
+A = h_gantt   # insert everything before the Gantt heading
+para_before(A, "", after=2)
+para_before(A, "**Reporting period:** 17 August 2026 to December 2026 (Fall Semester 2026, first thesis semester). The "
+            "thesis builds a small vision-language model by modality grafting: the vision encoder of one small "
+            "vision-language model (donor) is attached to a separate small language model (backbone) through a newly "
+            "trained two-layer MLP projector, with donors and backbones chosen by benchmark screening. All experiments "
+            "run on free-tier Kaggle T4 GPUs (2 x 16 GB). Work followed the spiral cycles of the approved proposal.", after=6)
+
+para_before(A, "1. Cycle 0: feasibility and toolchain check (completed)", 11.5, bold=True, keep=True)
+bullet_before(A, "TinyLLaVA Factory, Transformers, PEFT (LoRA) and bitsandbytes (4-bit, QLoRA) verified on the T4; fp16 "
+              "mixed-precision training shown stable (the T4 has no native bf16).")
+bullet_before(A, "Twelve candidate models profiled for memory, time-to-first-token and decoding speed. On the "
+              "co-supervisor's advice the pool was widened to recent releases (Gemma 4, Ministral 3, Mistral 7B), which "
+              "moved the end of Cycle 0 from 30 September to 24 October.")
+bullet_before(A, "Candidates selected: vision donors Gemma 4 E2B, Ministral 3 3B (Pixtral encoder) and PaliGemma 2 3B "
+              "(SigLIP encoder); language backbones Qwen2.5-3B, Gemma 4 E2B and Ministral 3 3B; baselines Qwen2.5-VL-3B "
+              "and TinyLLaVA-3.1B.")
+
+para_before(A, "2. Evaluation harness built and validated (completed)", 11.5, bold=True, keep=True)
+bullet_before(A, "Text side (lm-evaluation-harness, 5-shot MMLU): Qwen2.5-3B reproduced at **65.65** against the published "
+              "65.6. Vision side (POPE object-hallucination benchmark, 8,910 questions): TinyLLaVA-3.1B reproduced at "
+              "average F1 **86.25** against the published 87.2. Both are within the 2-point tolerance set in advance.")
+bullet_before(A, "A version-controlled repository holds all notebooks, harness scripts, model configurations and results; "
+              "notebooks are pushed to Kaggle and results retrieved automatically, with software versions recorded in "
+              "every result.")
+
+para_before(A, "3. Grafting toolchain extended to the selected models (completed)", 11.5, bold=True, keep=True)
+bullet_before(A, "A loading fault in TinyLLaVA Factory was found and fixed (model loaded in fp32 instead of fp16): peak GPU "
+              "memory fell from 14.21 GB to 7.15 GB.")
+bullet_before(A, "The Factory was extended to transformers 5.x and to Gemma 4, Ministral 3 and PaliGemma 2, whose language "
+              "models and vision encoders are harvested from the released checkpoints. All **9 backbone x donor grafts** "
+              "assemble, train the projector only and generate on a T4 (10.2-10.7 GB for Ministral 3 and Qwen2.5 "
+              "backbones; about 15.2 GB for Gemma 4 E2B). Every donor supplies 256 visual tokens per image.")
+
+para_before(A, "4. Stage 1 screening (completed 26 October, ahead of the planned 15 October - 30 November window)", 11.5,
+            bold=True, keep=True)
+simple_table(A, ["Language backbone", "MMLU (5-shot)", "", "Vision-language model", "POPE avg. F1"], [
+    ["Ministral 3 3B", "69.63", "", "Qwen2.5-VL-3B (baseline)", "86.16"],
+    ["Qwen2.5-3B Instruct / base", "66.37 / 65.65", "", "PaliGemma 2 3B (SigLIP)", "85.92"],
+    ["Mistral 7B v0.3 (4-bit)", "61.22", "", "Gemma 4 E2B", "84.50"],
+    ["Gemma 4 E2B", "48.42", "", "Ministral 3 3B (Pixtral)", "80.19"],
+], [1.95, 1.1, 0.15, 2.2, 1.1])
+para_before(A, "", after=2)
+bullet_before(A, "Following the ablation design of the proposal (Table 5), the screening fixes the variants to be trained: "
+              "**A** = SigLIP + Ministral 3 (top-ranked pair), **B** = Gemma 4 vision encoder + Ministral 3 (runner-up "
+              "encoder), **C** = SigLIP + Qwen2.5-3B (runner-up backbone).")
+bullet_before(A, "The low Gemma 4 E2B score was investigated: fp16 against bf16 on a 570-question subset gave 46.84 and "
+              "47.54, so numerical precision is not the cause. Mistral 7B scored below both 3B backbones and is not grafted.")
+
+para_before(A, "5. Cycle 1 pilot: Stage 2 projector alignment", 11.5, bold=True, keep=True)
+if PILOT and PILOT.get("variants") and all("error" not in v for v in PILOT["variants"].values()):
+    v = PILOT["variants"]
+    desc = {"A": "variant A (SigLIP + Ministral 3)", "C": "variant C (SigLIP + Qwen2.5-3B)"}
+    bullet_before(A, f"The projector was trained for one epoch on a fixed {PILOT['n_train']:,}-pair subset of the "
+                  f"LLaVA-Pretrain caption corpus (batch size {PILOT['batch_size']}, fp16 mixed precision), with the "
+                  "encoder and backbone frozen, for variants A and C in parallel on the two GPUs.")
+    for tag in ("A", "C"):
+        if tag in v:
+            r = v[tag]
+            pope = r.get("pope_subset", {}).get("avg_f1")
+            bullet_before(A, f"{desc[tag].capitalize()}: training loss fell from **{r['loss_first']:.2f}** to "
+                          f"**{r['loss_last']:.2f}** with {r['non_finite_losses']} non-finite losses; {r['s_per_step']:.2f} s "
+                          f"per step ({r['samples_per_s']:.1f} pairs/s), peak GPU memory {r['peak_vram_gb']} GB; "
+                          f"{r['train_min']:.0f} minutes in total"
+                          + (f"; POPE subset (300 questions, before Stage 3) average F1 {pope}." if pope is not None else "."))
+    ra = v.get("A", next(iter(v.values())))
+    bullet_before(A, f"Budget calibration: at the measured speed, {100000:,} caption pairs take about "
+                  f"{ra['projected_hours_full_558k'] * 100000 / 558128:.1f} GPU-hours per variant, which sets the Stage 2 "
+                  "corpus size for the nine planned runs (three variants x three seeds) within the 30 GPU-hours per week quota.")
+else:
+    bullet_before(A, "A training script for Stage 2 (projector-only alignment, fp16 mixed precision, resumable) was written "
+                  "and tested. The pilot run on a 20,000-pair subset of the LLaVA-Pretrain caption corpus is in progress for "
+                  "variants A and C; results will be added before the progress presentation.")
+
+para_before(A, "6. Literature review", 11.5, bold=True, keep=True)
+bullet_before(A, "The review of small language models, vision-language architectures, efficient adaptation and "
+              "hallucination evaluation (proposal Section 3) is being extended into thesis Chapter 2.")
+
+# ---------------------------------------------------------------- Gantt chart
+legend_tbl, old = LEGEND, OLD_GANTT
+remove_empty_between(h_gantt, type("X", (), {"_p": old})())
+ACTIVITIES = [   # (name, planned (start, end), actual (start, end) or None); half-month index, 0 = 1-15 Aug 2026
+    ("Literature review", (1, 5), (1, 7)),
+    ("Cycle 0: feasibility and toolchain", (1, 3), (1, 5)),
+    ("Evaluation harness build and validation", (3, 5), (4, 5)),
+    ("Stage 1: screening (3 + 3 candidates)", (5, 7), (5, 5)),
+    ("Cycle 1: pilot alignment run", (7, 8), (6, 7)),
+    ("Stage 2: projector alignment (3 variants)", (10, 13), None),
+    ("Stage 3: instruction tuning (3 variants)", (12, 15), None),
+    ("Multimodal and hallucination benchmarks", (15, 17), None),
+    ("Stage 4: quantization (conditional)", (16, 18), None),
+    ("Trade-off and error analysis", (17, 18), None),
+    ("Thesis write-up", (14, 19), None),
+]
+MONTHS = ["Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May"]
+g = doc.add_table(rows=2 + 2 * len(ACTIVITIES), cols=21)
+borders(g)
+g.autofit = False
+W0, W = 2.25, 0.222
+for row in g.rows:
+    row.height = Pt(13)
+    row.cells[0].width = Inches(W0)
+    for c in row.cells[1:]:
+        c.width = Inches(W)
+cell_text(g.cell(0, 0), "Years", 9, True)
+a = g.cell(0, 1).merge(g.cell(0, 10)); cell_text(a, "2026", 9, True, True)
+b = g.cell(0, 11).merge(g.cell(0, 20)); cell_text(b, "2027", 9, True, True)
+cell_text(g.cell(1, 0), "Months", 9, True)
+for m, name in enumerate(MONTHS):
+    c = g.cell(1, 1 + 2 * m).merge(g.cell(1, 2 + 2 * m))
+    cell_text(c, name, 8.5, True, True); shade(c, "D9D9D9")
+shade(g.cell(1, 0), "D9D9D9")
+for i, (name, planned, actual) in enumerate(ACTIVITIES):
+    r = 2 + 2 * i
+    lab = g.cell(r, 0).merge(g.cell(r + 1, 0))
+    cell_text(lab, name, 8.5)
+    for h in range(planned[0], planned[1] + 1):
+        shade(g.cell(r, 1 + h), "606060")
+    if actual:
+        for h in range(actual[0], actual[1] + 1):
+            shade(g.cell(r + 1, 1 + h), "939393")
+old.addprevious(g._tbl)
+old.getparent().remove(old)
+# note under the legend
+after_legend = legend_tbl._tbl.getnext()
+remove_empty_between(type("X", (), {"_p": legend_tbl._tbl})(), h_goals)
+para_before(h_goals, "", after=2)
+para_before(h_goals, "Each activity has two rows: planned (dark) above, actual (light) below; each month is divided into two "
+            "halves. Planned dates are those of the approved proposal (Table 1). Actual progress is shown up to the date of "
+            "this report. Milestones: proposal submission 21 August 2026 (met); end-of-semester progress review 15 December "
+            "2026; thesis submission 28 May 2027.", 10)
+para_before(h_goals, "Deviations: Cycle 0 ended about three weeks late because the candidate pool was widened; the time was "
+            "recovered by completing Stage 1 screening about five weeks early, so the pilot started on schedule.", 10)
+
+# ---------------------------------------------------------------- goals for next semester
+note2 = find("Should be mentioned in consultation")
+remove_empty_between(note2, h_super)
+G = h_super
+para_before(G, "", after=2)
+para_before(G, "Spring Semester 2027 covers the Development, Testing and Write-up phases of the approved proposal:", after=6)
+simple_table(G, ["Goal / milestone", "Planned period", "Deliverable"], [
+    ["Stage 2: projector alignment of variants A, B and C under identical settings (same corpus subset, budget and three seeds each)",
+     "5 Jan - 20 Feb 2027", "Nine aligned projectors; training logs"],
+    ["Stage 3: visual instruction tuning with LoRA adapters in the backbone (QLoRA where memory requires)",
+     "10 Feb - 20 Mar 2027", "Three grafted models (A, B, C); conditional control S if compute allows"],
+    ["Multimodal and hallucination evaluation of the grafts against their donors and the baselines (VQA benchmarks, POPE, CHAIR; "
+     "MMLU to measure language regression; memory and speed)", "20 Mar - 20 Apr 2027", "Results for RQ1-RQ3 (thesis Ch. 5)"],
+    ["Stage 4: post-training quantization and re-measurement (conditional on schedule)", "10 Apr - 5 May 2027", "Results for RQ4"],
+    ["Trade-off and error analysis", "20 Apr - 10 May 2027", "Thesis Ch. 6"],
+    ["Thesis write-up, revision and formatting", "1 Mar - 25 May 2027", "Complete thesis draft"],
+    ["Thesis report submission", "28 May 2027", "Milestone"],
+], [3.55, 1.35, 1.75], size=10)
+para_before(G, "", after=4)
+para_before(G, "If the schedule slips, scope is reduced in the order fixed in the proposal: halve the Stage 2 corpus, drop "
+            "variant C, drop Stage 4, reduce the candidate pools to two models. Variants A and B and the hallucination "
+            "measurement are not reduced.", 10.5)
+para_before(G, "Points for consultation with the supervisor: the Stage 2 corpus size given the measured pilot speed; "
+            "use of QLoRA for any Gemma 4 backbone run (about 15 GB of the 16 GB GPU before training).", 10.5)
+
+# trailing empty paragraphs after each inserted block were removed; keep supervisor page as in the template
+doc.save(OUT)
+print("written", OUT)

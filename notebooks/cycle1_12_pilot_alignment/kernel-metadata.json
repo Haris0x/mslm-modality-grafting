@@ -1,0 +1,19 @@
+{
+  "id": "muhammadharissaeed/mslm-cycle1-12-pilot-alignment",
+  "title": "MSLM Cycle1 12 - Pilot Alignment",
+  "code_file": "cycle1_12_pilot_alignment.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
