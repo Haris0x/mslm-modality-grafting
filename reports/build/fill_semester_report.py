@@ -210,15 +210,23 @@ if PILOT and PILOT.get("variants") and all("error" not in v for v in PILOT["vari
         if tag in v:
             r = v[tag]
             pope = r.get("pope_subset", {}).get("avg_f1")
-            bullet_before(A, f"{desc[tag].capitalize()}: training loss fell from **{r['loss_first']:.2f}** to "
+            bullet_before(A, f"{desc[tag][0].upper() + desc[tag][1:]}: training loss fell from **{r['loss_first']:.2f}** to "
                           f"**{r['loss_last']:.2f}** with {r['non_finite_losses']} non-finite losses; {r['s_per_step']:.2f} s "
                           f"per step ({r['samples_per_s']:.1f} pairs/s), peak GPU memory {r['peak_vram_gb']} GB; "
                           f"{r['train_min']:.0f} minutes in total"
                           + (f"; POPE subset (300 questions, before Stage 3) average F1 {pope}." if pope is not None else "."))
     ra = v.get("A", next(iter(v.values())))
-    bullet_before(A, f"Budget calibration: at the measured speed, {100000:,} caption pairs take about "
-                  f"{ra['projected_hours_full_558k'] * 100000 / 558128:.1f} GPU-hours per variant, which sets the Stage 2 "
-                  "corpus size for the nine planned runs (three variants x three seeds) within the 30 GPU-hours per week quota.")
+    bullet_before(A, "Generation check after alignment: variant A produces relevant captions for held-out images and "
+                  "balanced yes/no answers on POPE. Variant C reaches a similar loss but its generations are degenerate "
+                  "(a single repeated token for captions, \"yes\" for every POPE question), which points to a prompt-format "
+                  "mismatch for the Qwen base model at inference; this is to be resolved before C is trained in Stage 2 and "
+                  "does not affect variant A.")
+    bullet_before(A, f"Budget calibration: batch size 8 exceeded the 16 GB of the T4, so batch size {PILOT['batch_size']} is "
+                  f"used. At the measured speed the full 558k-pair corpus needs about {ra['projected_hours_full_558k']:.0f} "
+                  f"GPU-hours per run ({ra['projected_hours_full_558k'] * 100000 / 558128:.1f} per 100k pairs). For the nine "
+                  "planned runs (three variants x three seeds) this is too much for the 30 GPU-hours per week quota, so the "
+                  "first de-scoping step of the proposal (half of the Stage 2 corpus) is expected to be applied; gradient "
+                  "checkpointing will be tested to restore a larger batch.")
 else:
     bullet_before(A, "A training script for Stage 2 (projector-only alignment, fp16 mixed precision, resumable) was written "
                   "and tested. The pilot run on a 20,000-pair subset of the LLaVA-Pretrain caption corpus is in progress for "
@@ -236,7 +244,7 @@ ACTIVITIES = [   # (name, planned (start, end), actual (start, end) or None); ha
     ("Cycle 0: feasibility and toolchain", (1, 3), (1, 5)),
     ("Evaluation harness build and validation", (3, 5), (4, 5)),
     ("Stage 1: screening (3 + 3 candidates)", (5, 7), (5, 5)),
-    ("Cycle 1: pilot alignment run", (7, 8), (6, 7)),
+    ("Cycle 1: pilot alignment run", (7, 8), (6, 6)),
     ("Stage 2: projector alignment (3 variants)", (10, 13), None),
     ("Stage 3: instruction tuning (3 variants)", (12, 15), None),
     ("Multimodal and hallucination benchmarks", (15, 17), None),
@@ -282,7 +290,7 @@ para_before(h_goals, "Each activity has two rows: planned (dark) above, actual (
             "this report. Milestones: proposal submission 21 August 2026 (met); end-of-semester progress review 15 December "
             "2026; thesis submission 28 May 2027.", 10)
 para_before(h_goals, "Deviations: Cycle 0 ended about three weeks late because the candidate pool was widened; the time was "
-            "recovered by completing Stage 1 screening about five weeks early, so the pilot started on schedule.", 10)
+            "recovered by completing Stage 1 screening about five weeks early, so the pilot was completed ahead of schedule (14 November).", 10)
 
 # ---------------------------------------------------------------- goals for next semester
 note2 = find("Should be mentioned in consultation")

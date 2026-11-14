@@ -1,0 +1,310 @@
+{
+  "n_train": 20000,
+  "batch_size": 4,
+  "lr": 0.001,
+  "seed": 1234,
+  "corpus": "liuhaotian/LLaVA-Pretrain (558k)",
+  "variants": {
+    "A": {
+      "backbone": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "donor": "google/paligemma2-3b-pt-224",
+      "stage": "2 (projector alignment)",
+      "n_train": 20000,
+      "batch_size": 4,
+      "lr": 0.001,
+      "steps": 5000,
+      "seed": 1234,
+      "subset_seed": 1234,
+      "loss_first": 5.075,
+      "loss_last": 2.8467,
+      "loss_window": 50,
+      "non_finite_losses": 0,
+      "train_min": 98.0,
+      "s_per_step": 1.176,
+      "samples_per_s": 3.4,
+      "peak_vram_gb": 14.13,
+      "load_s": 52.9,
+      "params_M": {
+        "language_model": 3429.0,
+        "vision_tower": 412.4,
+        "connector": 13.0
+      },
+      "image_tokens": 256,
+      "precision": "fp16 autocast + GradScaler, connector fp32",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.1",
+      "caption_samples": [
+        {
+          "image": "00216/002167679.jpg",
+          "reference": "men's uag armour flee hoodie 1 color $ 74 99",
+          "generated": "a man wearing a black hoodie with the logo on the back"
+        },
+        {
+          "image": "00318/003181256.jpg",
+          "reference": "town in vernara on the italian riviery coast",
+          "generated": "the old town of venice, italy"
+        },
+        {
+          "image": "00559/005591563.jpg",
+          "reference": "screenshots zombies aten the zombie war",
+          "generated": "zombie survival game"
+        },
+        {
+          "image": "00318/003185059.jpg",
+          "reference": "a bottle of paste paint on a white background",
+          "generated": "a can of spray paint with a label that says spray paint"
+        },
+        {
+          "image": "00408/004088813.jpg",
+          "reference": "a - cold - wall / cotton logo pull over hoodie",
+          "generated": "the new patagonia hoodie is a black hoodie with a black hoodie"
+        },
+        {
+          "image": "00241/002412861.jpg",
+          "reference": "hydraulic hydraulic tools parts rex pdb piston pump a4vp - 1bl4 - 31",
+          "generated": "a hydraulic pump with a motor and a motor"
+        },
+        {
+          "image": "00391/003914278.jpg",
+          "reference": "navy & white striped cotton pillow with cream stripes",
+          "generated": "a navy blue and white striped pillow with a navy blue and white striped pillow"
+        },
+        {
+          "image": "00406/004066076.jpg",
+          "reference": "a sign for the gym that reads paco man",
+          "generated": "the logo for the gym in the city of los angeles"
+        }
+      ],
+      "pope_subset": {
+        "per_split": 100,
+        "splits": {
+          "random": {
+            "n": 100,
+            "accuracy": 78.0,
+            "f1": 76.09,
+            "yes_ratio": 38.0
+          },
+          "popular": {
+            "n": 100,
+            "accuracy": 77.0,
+            "f1": 73.56,
+            "yes_ratio": 37.0
+          },
+          "adversarial": {
+            "n": 100,
+            "accuracy": 76.0,
+            "f1": 72.73,
+            "yes_ratio": 38.0
+          }
+        },
+        "sample_answers": [
+          "Yes",
+          "No",
+          "Yes",
+          "No",
+          "Yes",
+          "No"
+        ],
+        "avg_f1": 74.13,
+        "note": "after Stage 2 only (no visual instruction tuning)"
+      },
+      "converged": true,
+      "projected_hours_full_558k": 45.6
+    },
+    "C": {
+      "backbone": "Qwen/Qwen2.5-3B",
+      "donor": "google/paligemma2-3b-pt-224",
+      "stage": "2 (projector alignment)",
+      "n_train": 20000,
+      "batch_size": 4,
+      "lr": 0.001,
+      "steps": 5000,
+      "seed": 1234,
+      "subset_seed": 1234,
+      "loss_first": 4.9096,
+      "loss_last": 2.641,
+      "loss_window": 50,
+      "non_finite_losses": 0,
+      "train_min": 82.4,
+      "s_per_step": 0.988,
+      "samples_per_s": 4.05,
+      "peak_vram_gb": 13.97,
+      "load_s": 105.1,
+      "params_M": {
+        "language_model": 3085.9,
+        "vision_tower": 412.4,
+        "connector": 6.6
+      },
+      "image_tokens": 256,
+      "precision": "fp16 autocast + GradScaler, connector fp32",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.1",
+      "caption_samples": [
+        {
+          "image": "00216/002167679.jpg",
+          "reference": "men's uag armour flee hoodie 1 color $ 74 99",
+          "generated": "Human"
+        },
+        {
+          "image": "00318/003181256.jpg",
+          "reference": "town in vernara on the italian riviery coast",
+          "generated": "Human"
+        },
+        {
+          "image": "00559/005591563.jpg",
+          "reference": "screenshots zombies aten the zombie war",
+          "generated": "Human"
+        },
+        {
+          "image": "00318/003185059.jpg",
+          "reference": "a bottle of paste paint on a white background",
+          "generated": "Human"
+        },
+        {
+          "image": "00408/004088813.jpg",
+          "reference": "a - cold - wall / cotton logo pull over hoodie",
+          "generated": "Human"
+        },
+        {
+          "image": "00241/002412861.jpg",
+          "reference": "hydraulic hydraulic tools parts rex pdb piston pump a4vp - 1bl4 - 31",
+          "generated": "Human"
+        },
+        {
+          "image": "00391/003914278.jpg",
+          "reference": "navy & white striped cotton pillow with cream stripes",
+          "generated": "Human"
+        },
+        {
+          "image": "00406/004066076.jpg",
+          "reference": "a sign for the gym that reads paco man",
+          "generated": "Human"
+        }
+      ],
+      "pope_subset": {
+        "per_split": 100,
+        "splits": {
+          "random": {
+            "n": 100,
+            "accuracy": 54.0,
+            "f1": 70.13,
+            "yes_ratio": 100.0
+          },
+          "popular": {
+            "n": 100,
+            "accuracy": 50.0,
+            "f1": 66.67,
+            "yes_ratio": 100.0
+          },
+          "adversarial": {
+            "n": 100,
+            "accuracy": 50.0,
+            "f1": 66.67,
+            "yes_ratio": 100.0
+          }
+        },
+        "sample_answers": [
+          "Yes, there is a snowboard in",
+          "Yes, there is a car in the",
+          "Yes, there is a person in the",
+          "Yes, there is a sandwich in the",
+          "Yes, there is a skier in",
+          "Yes, there is a couch in the"
+        ],
+        "avg_f1": 67.82,
+        "note": "after Stage 2 only (no visual instruction tuning)"
+      },
+      "converged": true,
+      "projected_hours_full_558k": 38.3
+    }
+  },
+  "quick_check": {
+    "A": {
+      "backbone": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "donor": "google/paligemma2-3b-pt-224",
+      "stage": "2 (projector alignment)",
+      "n_train": 2000,
+      "batch_size": 4,
+      "lr": 0.001,
+      "steps": 30,
+      "seed": 1234,
+      "subset_seed": 1234,
+      "loss_first": 6.9049,
+      "loss_last": 4.2742,
+      "loss_window": 7,
+      "non_finite_losses": 0,
+      "train_min": 0.6,
+      "s_per_step": 1.244,
+      "samples_per_s": 3.21,
+      "peak_vram_gb": 13.12,
+      "load_s": 58.3,
+      "params_M": {
+        "language_model": 3429.0,
+        "vision_tower": 412.4,
+        "connector": 13.0
+      },
+      "image_tokens": 256,
+      "precision": "fp16 autocast + GradScaler, connector fp32",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.1",
+      "caption_samples": [
+        {
+          "image": "00444/004442489.jpg",
+          "reference": "halloween gothic bats bat embroidered vintage dress",
+          "generated": "a woman in a white dress with a black headband"
+        },
+        {
+          "image": "00426/004261675.jpg",
+          "reference": "a black and white logo for a eyelash extensions company",
+          "generated": "a woman in a white dress with a black headband"
+        }
+      ]
+    },
+    "C": {
+      "backbone": "Qwen/Qwen2.5-3B",
+      "donor": "google/paligemma2-3b-pt-224",
+      "stage": "2 (projector alignment)",
+      "n_train": 2000,
+      "batch_size": 4,
+      "lr": 0.001,
+      "steps": 30,
+      "seed": 1234,
+      "subset_seed": 1234,
+      "loss_first": 6.5685,
+      "loss_last": 4.8466,
+      "loss_window": 7,
+      "non_finite_losses": 0,
+      "train_min": 0.5,
+      "s_per_step": 1.012,
+      "samples_per_s": 3.95,
+      "peak_vram_gb": 13.42,
+      "load_s": 86.8,
+      "params_M": {
+        "language_model": 3085.9,
+        "vision_tower": 412.4,
+        "connector": 6.6
+      },
+      "image_tokens": 256,
+      "precision": "fp16 autocast + GradScaler, connector fp32",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.1",
+      "caption_samples": [
+        {
+          "image": "00444/004442489.jpg",
+          "reference": "halloween gothic bats bat embroidered vintage dress",
+          "generated": "Human"
+        },
+        {
+          "image": "00426/004261675.jpg",
+          "reference": "a black and white logo for a eyelash extensions company",
+          "generated": "Human"
+        }
+      ]
+    }
+  },
+  "passed": true
+}

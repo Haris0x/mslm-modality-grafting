@@ -1,0 +1,81 @@
+[{"stream_name":"stderr","time":6.453741166,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.453779871,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.453783766,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.453786236,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.007584676,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.007614047,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.007618898,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.007622945,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.144712163,"data":"HF_TOKEN loaded from Kaggle Secrets.\n"}
+,{"stream_name":"stdout","time":28.393874781,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":29.355191407,"data":"  Getting requirements to build wheel ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":29.912080669,"data":"  Preparing metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":31.736296382,"data":"  Building wheel for deepspeed (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":49.736053795,"data":"Python 3.13.16 | torch 2.11.0+cu130 | transformers 5.20.1\n"}
+,{"stream_name":"stdout","time":49.773355042,"data":"GPU0: Tesla T4, 15.6 GB, sm_75\n"}
+,{"stream_name":"stdout","time":49.773384526,"data":"GPU1: Tesla T4, 15.6 GB, sm_75\n"}
+,{"stream_name":"stdout","time":49.773393663,"data":"               total        used        free      shared  buff/cache   available\r\n"}
+,{"stream_name":"stdout","time":49.773397244,"data":"Mem:              31           1          25           0           4          29\r\n"}
+,{"stream_name":"stdout","time":49.900488731,"data":"Writing /kaggle/tmp/tinyllava_factory_fp16_load.patch\n"}
+,{"stream_name":"stdout","time":49.915544691,"data":"Writing /kaggle/tmp/tinyllava_factory_transformers5.patch\n"}
+,{"stream_name":"stdout","time":51.632113436,"data":" tinyllava/data/template/formatter.py |  6 \u001b[32m+++\u001b[m\u001b[31m---\u001b[m\r\n"}
+,{"stream_name":"stdout","time":51.63214642,"data":" tinyllava/model/connector/qformer.py | 12 \u001b[32m++++++\u001b[m\u001b[31m------\u001b[m\r\n"}
+,{"stream_name":"stdout","time":51.632151539,"data":" tinyllava/model/load_model.py        |  2 \u001b[32m+\u001b[m\u001b[31m-\u001b[m\r\n"}
+,{"stream_name":"stdout","time":51.632155486,"data":" 3 files changed, 10 insertions(+), 10 deletions(-)\r\n"}
+,{"stream_name":"stdout","time":51.889394875,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/__init__.py\n"}
+,{"stream_name":"stdout","time":51.904822625,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/patches.py\n"}
+,{"stream_name":"stdout","time":51.918304307,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/harvest.py\n"}
+,{"stream_name":"stdout","time":51.933781524,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/llm.py\n"}
+,{"stream_name":"stdout","time":51.95316977,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/vision.py\n"}
+,{"stream_name":"stdout","time":51.968417697,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/templates.py\n"}
+,{"stream_name":"stdout","time":51.982279331,"data":"Writing /kaggle/working/harness/pope_eval.py\n"}
+,{"stream_name":"stdout","time":52.00193953,"data":"Writing /kaggle/working/harness/pilot_align.py\n"}
+,{"stream_name":"stdout","time":173.954676251,"data":"LLaVA-Pretrain downloaded in 2.0 min: 27.4 GB\n"}
+,{"stream_name":"stdout","time":175.624730258,"data":"POPE subset images: 18\n"}
+,{"stream_name":"stdout","time":485.610760308,"data":"[bs=8] A: loss None -\u003e None | None s/step | peak VRAM None GB | error: .OutOfMemoryError: CUDA out of memory. Tried to allocate 1.10 GiB. GPU 0 has a total capacity of 14.56 GiB of which 56.81 MiB is free. Including non-PyTorch memory, this process has 14.50 GiB memory in use. Of the allocated memory 14.12 GiB is allocated by PyTorch, and 258.59 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stdout","time":485.611304146,"data":"\n"}
+,{"stream_name":"stdout","time":485.611321343,"data":"[bs=8] C: loss None -\u003e None | None s/step | peak VRAM None GB | error: OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 22.81 MiB is free. Including non-PyTorch memory, this process has 14.54 GiB memory in use. Of the allocated memory 14.12 GiB is allocated by PyTorch, and 299.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stdout","time":485.611326239,"data":"\n"}
+,{"stream_name":"stdout","time":717.252126715,"data":"[bs=4] A: loss 6.9049 -\u003e 4.2742 | 1.244 s/step | peak VRAM 13.12 GB | error: \n"}
+,{"stream_name":"stdout","time":717.252177028,"data":"[bs=4] C: loss 6.5685 -\u003e 4.8466 | 1.012 s/step | peak VRAM 13.42 GB | error: \n"}
+,{"stream_name":"stdout","time":717.252184598,"data":"batch size: 4 | estimated pilot minutes per variant: {'A': 104, 'C': 84}\n"}
+,{"stream_name":"stdout","time":6770.172750358,"data":"total wall time 100.9 min\n"}
+,{"stream_name":"stdout","time":6770.594430309,"data":"\n"}
+,{"stream_name":"stdout","time":6770.594467114,"data":"Variant A: mistralai/Ministral-3-3B-Instruct-2512-BF16 + google/paligemma2-3b-pt-224\n"}
+,{"stream_name":"stdout","time":6770.594472886,"data":"  loss 5.075 -\u003e 2.8467 | converged: True | non-finite: 0\n"}
+,{"stream_name":"stdout","time":6770.594477942,"data":"  5000 steps in 98.0 min | 1.176 s/step | 3.4 samples/s | peak VRAM 14.13 GB\n"}
+,{"stream_name":"stdout","time":6770.594482415,"data":"  projected: 45.6 h for the full 558k corpus, 8.2 h per 100k pairs\n"}
+,{"stream_name":"stdout","time":6770.594487094,"data":"  POPE subset avg F1 (Stage 2 only): 74.13 | answers: ['Yes', 'No', 'Yes', 'No', 'Yes', 'No']\n"}
+,{"stream_name":"stdout","time":6770.594491862,"data":"    ref: men's uag armour flee hoodie 1 color $ 74 99\n"}
+,{"stream_name":"stdout","time":6770.594496747,"data":"    gen: a man wearing a black hoodie with the logo on the back\n"}
+,{"stream_name":"stdout","time":6770.594501354,"data":"    ref: town in vernara on the italian riviery coast\n"}
+,{"stream_name":"stdout","time":6770.594505889,"data":"    gen: the old town of venice, italy\n"}
+,{"stream_name":"stdout","time":6770.594510535,"data":"    ref: screenshots zombies aten the zombie war\n"}
+,{"stream_name":"stdout","time":6770.594528478,"data":"    gen: zombie survival game\n"}
+,{"stream_name":"stdout","time":6770.594531957,"data":"    ref: a bottle of paste paint on a white background\n"}
+,{"stream_name":"stdout","time":6770.594535324,"data":"    gen: a can of spray paint with a label that says spray paint\n"}
+,{"stream_name":"stdout","time":6770.594538603,"data":"\n"}
+,{"stream_name":"stdout","time":6770.594543629,"data":"Variant C: Qwen/Qwen2.5-3B + google/paligemma2-3b-pt-224\n"}
+,{"stream_name":"stdout","time":6770.594547089,"data":"  loss 4.9096 -\u003e 2.641 | converged: True | non-finite: 0\n"}
+,{"stream_name":"stdout","time":6770.594550549,"data":"  5000 steps in 82.4 min | 0.988 s/step | 4.05 samples/s | peak VRAM 13.97 GB\n"}
+,{"stream_name":"stdout","time":6770.594562745,"data":"  projected: 38.3 h for the full 558k corpus, 6.9 h per 100k pairs\n"}
+,{"stream_name":"stdout","time":6770.594566957,"data":"  POPE subset avg F1 (Stage 2 only): 67.82 | answers: ['Yes, there is a snowboard in', 'Yes, there is a car in the', 'Yes, there is a person in the', 'Yes, there is a sandwich in the', 'Yes, there is a skier in', 'Yes, there is a couch in the']\n"}
+,{"stream_name":"stdout","time":6770.594572675,"data":"    ref: men's uag armour flee hoodie 1 color $ 74 99\n"}
+,{"stream_name":"stdout","time":6770.594576148,"data":"    gen: Human\n"}
+,{"stream_name":"stdout","time":6770.594579965,"data":"    ref: town in vernara on the italian riviery coast\n"}
+,{"stream_name":"stdout","time":6770.594583802,"data":"    gen: Human\n"}
+,{"stream_name":"stdout","time":6770.594587659,"data":"    ref: screenshots zombies aten the zombie war\n"}
+,{"stream_name":"stdout","time":6770.594591256,"data":"    gen: Human\n"}
+,{"stream_name":"stdout","time":6770.594594884,"data":"    ref: a bottle of paste paint on a white background\n"}
+,{"stream_name":"stdout","time":6770.59459866,"data":"    gen: Human\n"}
+,{"stream_name":"stdout","time":6770.594601817,"data":"\n"}
+,{"stream_name":"stdout","time":6770.594605072,"data":"pilot passed: True\n"}
+,{"stream_name":"stderr","time":6774.178873332,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6774.178909734,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6774.416117501,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6774.416142677,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6775.299987909,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":6775.395663227,"data":"[NbConvertApp] Writing 129276 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":6777.878611683,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6778.799638575,"data":"[NbConvertApp] Writing 569498 bytes to __results__.html\n"}
+]

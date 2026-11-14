@@ -405,9 +405,10 @@ if PILOT:
         f"Projector trained on a fixed {PILOT['n_train']:,}-pair subset of LLaVA-Pretrain, batch {PILOT['batch_size']}, fp16; tower and backbone frozen.",
         "Loss falls steadily with no non-finite values: **the grafting pipeline converges on the T4**." if all(x.get("converged") for x in v.values())
         else "Convergence result per variant is shown in the table.",
-        f"Budget: about **{per100k:.1f} GPU-hours per 100k pairs** for variant A.",
+        "Variant A gives relevant captions and balanced yes/no answers; variant C answers \"yes\" to every question (prompt-format issue to fix before Stage 2).",
+        f"Budget: **{per100k:.1f} GPU-hours per 100k pairs**, about {ra['projected_hours_full_558k']:.0f} h for the full corpus per run: half corpus likely for the nine runs.",
         "~*300-question POPE subset after Stage 2 only (before instruction tuning).",
-    ], size=14, gap=6)
+    ], size=12.5, gap=5)
 else:
     textbox(s, 0.7, 1.9, 11.9, 4.5, [
         "Training script for Stage 2 written and tested: projector-only training, fp16 mixed precision, resumable within Kaggle session limits.",
@@ -423,11 +424,11 @@ table(s, 0.6, 1.75, 12.1, [
     ["Cycle 0: feasibility and toolchain", "24 Aug – 30 Sep", "Completed 24 Oct", "Done (3 weeks late: pool widened)"],
     ["Evaluation harness build and validation", "20 Sep – 31 Oct", "Completed 25 Oct", "Done"],
     ["Stage 1 screening", "15 Oct – 30 Nov", "Completed 26 Oct", "Done (5 weeks early)"],
-    ["Cycle 1 pilot alignment run", "15 Nov – 15 Dec", "Started 14 Nov", "Done" if PILOT else "Running"],
+    ["Cycle 1 pilot alignment run", "15 Nov – 15 Dec", "Completed 14 Nov" if PILOT else "Started 14 Nov", "Done (early)" if PILOT else "Running"],
     ["Stage 2 and Stage 3 training", "5 Jan – 20 Mar 2027", "–", "Next semester"],
     ["Evaluation, quantization, analysis, write-up", "Mar – May 2027", "–", "Submission 28 May 2027"],
 ], [4.3, 2.3, 2.5, 3.0], size=14, row_h=0.5)
-textbox(s, 0.6, 6.0, 12.1, 0.8, ["~The delay in Cycle 0 was recovered by finishing screening early; the pilot started on schedule."], size=15, color=GREY)
+textbox(s, 0.6, 6.0, 12.1, 0.8, ["~The delay in Cycle 0 was recovered by finishing screening early; the pilot was completed ahead of schedule."], size=15, color=GREY)
 
 # ------------------------------------------------------------------ 17. conclusion
 s = new_slide("Conclusion")
