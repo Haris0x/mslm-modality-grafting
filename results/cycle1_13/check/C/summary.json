@@ -1,0 +1,106 @@
+{
+  "backbone": "Qwen/Qwen2.5-3B",
+  "donor": "google/paligemma2-3b-pt-224",
+  "stage": "2 (projector alignment)",
+  "n_train": 20000,
+  "batch_size": 4,
+  "lr": 0.001,
+  "steps": 0,
+  "seed": 1234,
+  "subset_seed": 1234,
+  "loss_first": null,
+  "loss_last": null,
+  "loss_window": 1,
+  "eval_only": true,
+  "non_finite_losses": 0,
+  "train_min": 0.0,
+  "s_per_step": 0.16,
+  "samples_per_s": 0.0,
+  "peak_vram_gb": 7.14,
+  "load_s": 144.0,
+  "params_M": {
+    "language_model": 3085.9,
+    "vision_tower": 412.4,
+    "connector": 6.6
+  },
+  "image_tokens": 256,
+  "precision": "fp16 autocast + GradScaler, connector fp32",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.1",
+  "caption_samples": [
+    {
+      "image": "00216/002167679.jpg",
+      "reference": "men's uag armour flee hoodie 1 color $ 74 99",
+      "generated": "the men's black adidas jacket"
+    },
+    {
+      "image": "00318/003181256.jpg",
+      "reference": "town in vernara on the italian riviery coast",
+      "generated": "the old town of venice, venice, italy"
+    },
+    {
+      "image": "00559/005591563.jpg",
+      "reference": "screenshots zombies aten the zombie war",
+      "generated": "zombies 2 types of zombies"
+    },
+    {
+      "image": "00318/003185059.jpg",
+      "reference": "a bottle of paste paint on a white background",
+      "generated": "a bottle of rasstik, a brand of automotive products"
+    },
+    {
+      "image": "00408/004088813.jpg",
+      "reference": "a - cold - wall / cotton logo pull over hoodie",
+      "generated": "the black hoodie with the word 'black' on the front"
+    },
+    {
+      "image": "00241/002412861.jpg",
+      "reference": "hydraulic hydraulic tools parts rex pdb piston pump a4vp - 1bl4 - 31",
+      "generated": "a new type of hydraulic pump for the hydraulic pump"
+    },
+    {
+      "image": "00391/003914278.jpg",
+      "reference": "navy & white striped cotton pillow with cream stripes",
+      "generated": "a navy and white striped throw pillow"
+    },
+    {
+      "image": "00406/004066076.jpg",
+      "reference": "a sign for the gym that reads paco man",
+      "generated": "the wild card gym in the wild card gym"
+    }
+  ],
+  "pope_subset": {
+    "per_split": 100,
+    "splits": {
+      "random": {
+        "n": 100,
+        "accuracy": 54.0,
+        "f1": 70.13,
+        "yes_ratio": 100.0
+      },
+      "popular": {
+        "n": 100,
+        "accuracy": 50.0,
+        "f1": 66.67,
+        "yes_ratio": 100.0
+      },
+      "adversarial": {
+        "n": 100,
+        "accuracy": 50.0,
+        "f1": 66.67,
+        "yes_ratio": 100.0
+      }
+    },
+    "sample_answers": [
+      "Yes, there is a snowboard in",
+      "Yes, there is a car in the",
+      "Yes, there is a person in the",
+      "Yes, there is a sandwich in the",
+      "Yes, there is a skier in",
+      "Yes, there is a couch in the"
+    ],
+    "avg_f1": 67.82,
+    "note": "after Stage 2 only (no visual instruction tuning)"
+  }
+}

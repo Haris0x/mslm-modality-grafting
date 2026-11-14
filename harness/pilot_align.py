@@ -34,6 +34,7 @@ p.add_argument("--device", default="cuda")
 p.add_argument("--workers", type=int, default=2)
 p.add_argument("--log-every", type=int, default=10)
 p.add_argument("--save-every", type=int, default=250)
+p.add_argument("--connector", default=None, help="trained connector.pt: skip training, run the evaluation only")
 p.add_argument("--pope-data", default=None)
 p.add_argument("--pope-images", default=None)
 p.add_argument("--pope-per-split", type=int, default=100)
@@ -146,6 +147,10 @@ if os.path.exists(ckpt_path):
     sched.load_state_dict(ck["sched"]); scaler.load_state_dict(ck["scaler"])
     step, elapsed_before, losses = ck["step"], ck["elapsed_s"], ck["losses"]
     print(f"resumed from step {step}", flush=True)
+if a.connector:
+    model.connector.load_state_dict(torch.load(a.connector, map_location="cpu"))
+    total = 0
+    print(f"evaluation only, connector from {a.connector}", flush=True)
 
 
 def save_ckpt(elapsed):
@@ -192,9 +197,10 @@ torch.save(model.connector.state_dict(), os.path.join(a.out, "connector.pt"))
 k = max(1, min(50, len(losses) // 4))
 summary = {"backbone": backbone, "donor": donor, "stage": "2 (projector alignment)", "n_train": len(train_idx),
            "batch_size": a.batch_size, "lr": a.lr, "steps": step, "seed": a.seed, "subset_seed": a.subset_seed,
-           "loss_first": round(sum(losses[:k]) / k, 4), "loss_last": round(sum(losses[-k:]) / k, 4), "loss_window": k,
+           "loss_first": round(sum(losses[:k]) / k, 4) if losses else None,
+           "loss_last": round(sum(losses[-k:]) / k, 4) if losses else None, "loss_window": k, "eval_only": bool(a.connector),
            "non_finite_losses": non_finite, "train_min": round(train_s / 60, 1),
-           "s_per_step": round(train_s / max(1, step), 3), "samples_per_s": round(step * a.batch_size / train_s, 2),
+           "s_per_step": round(train_s / max(1, step), 3), "samples_per_s": round(step * a.batch_size / max(train_s, 1e-9), 2),
            "peak_vram_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2) if CUDA else None,
            "load_s": load_s, "params_M": n_params, "image_tokens": None,
            "precision": "fp16 autocast + GradScaler, connector fp32",
@@ -204,8 +210,15 @@ summary = {"backbone": backbone, "donor": donor, "stage": "2 (projector alignmen
 # ---- evaluation: caption samples on held-out pairs, small POPE subset ----
 def generate(input_ids, image, n):
     with torch.inference_mode(), torch.autocast("cuda", dtype=torch.float16, enabled=CUDA):
-        out = model.generate(input_ids[None].to(a.device), images=image[None].to(a.device), do_sample=False,
-                             max_new_tokens=n, pad_token_id=tok.pad_token_id)
+        if len(input_ids) == 1:
+            # The Factory skips image processing for one-token inputs (its cached-decoding shortcut). A
+            # tokenizer without BOS (Qwen) gives exactly that for the caption prompt, so embed directly
+            emb = model.encode_images(image[None].to(a.device)).to(model.language_model.dtype)
+            out = model.language_model.generate(inputs_embeds=emb, do_sample=False, max_new_tokens=n,
+                                                pad_token_id=tok.pad_token_id)
+        else:
+            out = model.generate(input_ids[None].to(a.device), images=image[None].to(a.device), do_sample=False,
+                                 max_new_tokens=n, pad_token_id=tok.pad_token_id)
     return tok.decode(out[0], skip_special_tokens=True).strip()
 
 

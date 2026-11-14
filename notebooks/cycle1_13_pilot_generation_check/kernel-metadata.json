@@ -1,0 +1,21 @@
+{
+  "id": "muhammadharissaeed/mslm-cycle1-13-pilot-generation-check",
+  "title": "MSLM Cycle1 13 - Pilot Generation Check",
+  "code_file": "cycle1_13_pilot_generation_check.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "muhammadharissaeed/mslm-cycle1-12-pilot-alignment"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

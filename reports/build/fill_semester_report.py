@@ -216,11 +216,13 @@ if PILOT and PILOT.get("variants") and all("error" not in v for v in PILOT["vari
                           f"{r['train_min']:.0f} minutes in total"
                           + (f"; POPE subset (300 questions, before Stage 3) average F1 {pope}." if pope is not None else "."))
     ra = v.get("A", next(iter(v.values())))
-    bullet_before(A, "Generation check after alignment: variant A produces relevant captions for held-out images and "
-                  "balanced yes/no answers on POPE. Variant C reaches a similar loss but its generations are degenerate "
-                  "(a single repeated token for captions, \"yes\" for every POPE question), which points to a prompt-format "
-                  "mismatch for the Qwen base model at inference; this is to be resolved before C is trained in Stage 2 and "
-                  "does not affect variant A.")
+    bullet_before(A, "Generation check after alignment: both variants produce relevant captions for held-out images "
+                  "(for a striped pillow, variant C wrote \"a navy and white striped throw pillow\"). On the POPE subset "
+                  "variant A gives balanced yes/no answers, while variant C answers \"yes\" to every question, a bias of "
+                  "the base (non-instruction-tuned) Qwen model that Stage 3 instruction tuning is intended to remove.")
+    bullet_before(A, "The first caption test of variant C returned one repeated word. The cause was the test, not the "
+                  "training: its one-token prompt made TinyLLaVA Factory skip the image. The test was corrected and "
+                  "repeated with the trained projector (Notebook 13).")
     bullet_before(A, f"Budget calibration: batch size 8 exceeded the 16 GB of the T4, so batch size {PILOT['batch_size']} is "
                   f"used. At the measured speed the full 558k-pair corpus needs about {ra['projected_hours_full_558k']:.0f} "
                   f"GPU-hours per run ({ra['projected_hours_full_558k'] * 100000 / 558128:.1f} per 100k pairs). For the nine "
