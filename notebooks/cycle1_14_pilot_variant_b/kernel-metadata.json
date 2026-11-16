@@ -1,0 +1,19 @@
+{
+  "id": "muhammadharissaeed/mslm-cycle1-14-pilot-variant-b",
+  "title": "MSLM Cycle1 14 - Pilot Variant B",
+  "code_file": "cycle1_14_pilot_variant_b.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

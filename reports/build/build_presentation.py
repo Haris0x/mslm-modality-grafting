@@ -389,24 +389,24 @@ textbox(s, 0.6, 4.75, 12.1, 2.0, [
 s = new_slide("Results (5/5): Pilot – Stage 2 Projector Alignment")
 if PILOT:
     v = PILOT["variants"]
-    names = {"A": "A: SigLIP + Ministral 3", "C": "C: SigLIP + Qwen2.5-3B"}
+    names = {"A": "A: SigLIP + Ministral 3", "B": "B: Gemma 4 vision + Ministral 3", "C": "C: SigLIP + Qwen2.5-3B"}
     rows = [["Variant", "Loss start → end", "s / step", "Peak GPU", "Time", "POPE F1*"]]
-    for tag in ("A", "C"):
+    for tag in ("A", "B", "C"):
         if tag in v:
             r = v[tag]
             rows.append([names[tag], f"{r['loss_first']:.2f} → {r['loss_last']:.2f}", f"{r['s_per_step']:.2f}", f"{r['peak_vram_gb']} GB",
                          f"{r['train_min']:.0f} min", str(r.get("pope_subset", {}).get("avg_f1", "–"))])
     if LOSS_PNG:
         s.shapes.add_picture(LOSS_PNG, Inches(0.6), Inches(1.7), width=Inches(6.2))
-    table(s, 7.0, 1.75, 5.7, rows, [1.9, 1.25, 0.6, 0.75, 0.6, 0.6], size=11.5, row_h=0.5)
+    table(s, 7.0, 1.75, 5.7, rows, [1.9, 1.25, 0.6, 0.75, 0.6, 0.6], size=11, row_h=0.45)
     ra = v.get("A", next(iter(v.values())))
     per100k = ra["projected_hours_full_558k"] * 100000 / 558128
-    textbox(s, 7.0, 3.5, 5.7, 3.3, [
+    textbox(s, 7.0, 3.95, 5.7, 3.0, [
         f"Projector trained on a fixed {PILOT['n_train']:,}-pair subset of LLaVA-Pretrain, batch {PILOT['batch_size']}, fp16; tower and backbone frozen.",
         "Loss falls steadily with no non-finite values: **the grafting pipeline converges on the T4**." if all(x.get("converged") for x in v.values())
         else "Convergence result per variant is shown in the table.",
-        "Both variants write relevant captions for held-out images. On POPE, A answers yes/no in balance; C says \"yes\" to everything (base-model bias, expected to go with Stage 3).",
-        f"Budget: **{per100k:.1f} GPU-hours per 100k pairs**, about {ra['projected_hours_full_558k']:.0f} h for the full corpus per run: half corpus likely for the nine runs.",
+        "All three variants write relevant captions for held-out images. On POPE, A and B answer yes/no in balance; C says \"yes\" to everything (base-model bias, expected to go with Stage 3).",
+        f"Budget: **{per100k:.1f} GPU-hours per 100k pairs**, about {ra['projected_hours_full_558k']:.0f} h for the full corpus per run (A; B is slower): half corpus likely for the nine runs.",
         "~*300-question POPE subset after Stage 2 only (before instruction tuning).",
     ], size=12.5, gap=5)
 else:

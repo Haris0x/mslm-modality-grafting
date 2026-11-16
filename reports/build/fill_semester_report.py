@@ -202,11 +202,12 @@ bullet_before(A, "The low Gemma 4 E2B score was investigated: fp16 against bf16 
 para_before(A, "5. Cycle 1 pilot: Stage 2 projector alignment", 11.5, bold=True, keep=True)
 if PILOT and PILOT.get("variants") and all("error" not in v for v in PILOT["variants"].values()):
     v = PILOT["variants"]
-    desc = {"A": "variant A (SigLIP + Ministral 3)", "C": "variant C (SigLIP + Qwen2.5-3B)"}
+    desc = {"A": "variant A (SigLIP + Ministral 3)", "B": "variant B (Gemma 4 vision + Ministral 3)",
+            "C": "variant C (SigLIP + Qwen2.5-3B)"}
     bullet_before(A, f"The projector was trained for one epoch on a fixed {PILOT['n_train']:,}-pair subset of the "
                   f"LLaVA-Pretrain caption corpus (batch size {PILOT['batch_size']}, fp16 mixed precision), with the "
-                  "encoder and backbone frozen, for variants A and C in parallel on the two GPUs.")
-    for tag in ("A", "C"):
+                  "encoder and backbone frozen, for all three ablation variants under identical settings.")
+    for tag in ("A", "B", "C"):
         if tag in v:
             r = v[tag]
             pope = r.get("pope_subset", {}).get("avg_f1")
@@ -216,16 +217,18 @@ if PILOT and PILOT.get("variants") and all("error" not in v for v in PILOT["vari
                           f"{r['train_min']:.0f} minutes in total"
                           + (f"; POPE subset (300 questions, before Stage 3) average F1 {pope}." if pope is not None else "."))
     ra = v.get("A", next(iter(v.values())))
-    bullet_before(A, "Generation check after alignment: both variants produce relevant captions for held-out images "
+    bullet_before(A, "Generation check after alignment: all three variants produce relevant captions for held-out images "
                   "(for a striped pillow, variant C wrote \"a navy and white striped throw pillow\"). On the POPE subset "
-                  "variant A gives balanced yes/no answers, while variant C answers \"yes\" to every question, a bias of "
+                  "variants A and B give balanced yes/no answers, while variant C answers \"yes\" to every question, a bias of "
                   "the base (non-instruction-tuned) Qwen model that Stage 3 instruction tuning is intended to remove.")
     bullet_before(A, "The first caption test of variant C returned one repeated word. The cause was the test, not the "
                   "training: its one-token prompt made TinyLLaVA Factory skip the image. The test was corrected and "
                   "repeated with the trained projector (Notebook 13).")
     bullet_before(A, f"Budget calibration: batch size 8 exceeded the 16 GB of the T4, so batch size {PILOT['batch_size']} is "
                   f"used. At the measured speed the full 558k-pair corpus needs about {ra['projected_hours_full_558k']:.0f} "
-                  f"GPU-hours per run ({ra['projected_hours_full_558k'] * 100000 / 558128:.1f} per 100k pairs). For the nine "
+                  f"GPU-hours per run ({ra['projected_hours_full_558k'] * 100000 / 558128:.1f} per 100k pairs) for variant A and "
+                  + (f"about {v['B']['projected_hours_full_558k']:.0f} for variant B, whose encoder is slower. " if "B" in v else "") +
+                  "For the nine "
                   "planned runs (three variants x three seeds) this is too much for the 30 GPU-hours per week quota, so the "
                   "first de-scoping step of the proposal (half of the Stage 2 corpus) is expected to be applied; gradient "
                   "checkpointing will be tested to restore a larger batch.")

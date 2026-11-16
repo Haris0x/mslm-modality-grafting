@@ -1,0 +1,825 @@
+[transformers] TinyLlavaForConditionalGeneration has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+[transformers] The tokenizer you are loading from 'mistralai/Ministral-3-3B-Instruct-2512-BF16' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading donor VLM mistralai/Ministral-3-3B-Instruct-2512-BF16 (torch.float16)
+Loading weights:   0%|          | 0/458 [00:00<?, ?it/s]Loading weights:   0%|          | 1/458 [00:12<1:33:54, 12.33s/it]Loading weights:  20%|██        | 93/458 [00:13<00:36,  9.90it/s] Loading weights:  23%|██▎       | 106/458 [00:14<00:34, 10.22it/s]Loading weights:  24%|██▍       | 112/458 [00:15<00:35,  9.75it/s]Loading weights:  26%|██▌       | 117/458 [00:15<00:32, 10.41it/s]Loading weights:  26%|██▋       | 121/458 [00:15<00:35,  9.58it/s]Loading weights:  28%|██▊       | 126/458 [00:16<00:31, 10.49it/s]Loading weights:  28%|██▊       | 129/458 [00:16<00:36,  9.04it/s]Loading weights:  29%|██▉       | 135/458 [00:17<00:29, 10.87it/s]Loading weights:  30%|███       | 138/458 [00:17<00:36,  8.83it/s]Loading weights:  31%|███▏      | 144/458 [00:17<00:28, 11.02it/s]Loading weights:  32%|███▏      | 147/458 [00:18<00:36,  8.45it/s]Loading weights:  33%|███▎      | 153/458 [00:18<00:26, 11.34it/s]Loading weights:  34%|███▍      | 156/458 [00:19<00:35,  8.47it/s]Loading weights:  34%|███▍      | 158/458 [00:19<00:32,  9.18it/s]Loading weights:  36%|███▌      | 165/458 [00:20<00:32,  8.89it/s]Loading weights:  37%|███▋      | 171/458 [00:20<00:23, 12.29it/s]Loading weights:  38%|███▊      | 174/458 [00:21<00:33,  8.39it/s]Loading weights:  39%|███▉      | 180/458 [00:21<00:23, 11.95it/s]Loading weights:  40%|███▉      | 183/458 [00:22<00:32,  8.35it/s]Loading weights:  41%|████▏     | 189/458 [00:22<00:23, 11.54it/s]Loading weights:  42%|████▏     | 192/458 [00:23<00:31,  8.48it/s]Loading weights:  43%|████▎     | 198/458 [00:23<00:22, 11.66it/s]Loading weights:  44%|████▍     | 201/458 [00:24<00:31,  8.11it/s]Loading weights:  45%|████▌     | 207/458 [00:24<00:21, 11.82it/s]Loading weights:  46%|████▌     | 210/458 [00:25<00:30,  8.26it/s]Loading weights:  46%|████▋     | 212/458 [00:25<00:27,  8.95it/s]Loading weights:  48%|████▊     | 219/458 [00:26<00:26,  8.87it/s]Loading weights:  48%|████▊     | 221/458 [00:26<00:24,  9.69it/s]Loading weights:  50%|████▉     | 228/458 [00:27<00:25,  9.01it/s]Loading weights:  52%|█████▏    | 237/458 [00:27<00:15, 14.71it/s]Loading weights:  53%|█████▎    | 241/458 [00:27<00:13, 15.70it/s]Loading weights:  56%|█████▌    | 257/458 [00:27<00:06, 30.73it/s]Loading weights:  58%|█████▊    | 266/458 [00:27<00:05, 35.50it/s]Loading weights:  60%|██████    | 275/458 [00:27<00:04, 40.79it/s]Loading weights:  62%|██████▏   | 284/458 [00:27<00:03, 46.68it/s]Loading weights:  64%|██████▍   | 293/458 [00:28<00:03, 52.02it/s]Loading weights:  66%|██████▌   | 302/458 [00:28<00:02, 57.65it/s]Loading weights:  68%|██████▊   | 311/458 [00:28<00:02, 58.96it/s]Loading weights:  70%|██████▉   | 320/458 [00:28<00:02, 60.83it/s]Loading weights:  72%|███████▏  | 329/458 [00:28<00:01, 66.12it/s]Loading weights:  74%|███████▍  | 338/458 [00:28<00:01, 64.87it/s]Loading weights:  76%|███████▌  | 347/458 [00:28<00:01, 63.28it/s]Loading weights:  78%|███████▊  | 356/458 [00:28<00:01, 64.05it/s]Loading weights:  80%|███████▉  | 365/458 [00:29<00:01, 67.81it/s]Loading weights:  82%|████████▏ | 374/458 [00:29<00:01, 65.98it/s]Loading weights:  84%|████████▎ | 383/458 [00:29<00:01, 66.58it/s]Loading weights:  86%|████████▌ | 392/458 [00:29<00:01, 64.77it/s]Loading weights:  88%|████████▊ | 401/458 [00:29<00:00, 65.80it/s]Loading weights:  90%|████████▉ | 410/458 [00:29<00:00, 68.85it/s]Loading weights:  91%|█████████▏| 419/458 [00:29<00:00, 67.75it/s]Loading weights:  94%|█████████▎| 429/458 [00:30<00:00, 69.03it/s]Loading weights:  95%|█████████▌| 437/458 [00:30<00:00, 65.62it/s]Loading weights:  97%|█████████▋| 446/458 [00:30<00:00, 68.58it/s]Loading weights:  99%|█████████▉| 455/458 [00:30<00:00, 72.15it/s]Loading weights: 100%|██████████| 458/458 [00:30<00:00, 15.05it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Harvested language model Ministral3Model from mistralai/Ministral-3-3B-Instruct-2512-BF16
+loading language model from  mistralai/Ministral-3-3B-Instruct-2512-BF16
+Loading donor VLM google/gemma-4-E2B-it (torch.float16)
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:   3%|▎         | 65/1951 [00:00<00:05, 366.83it/s]Loading weights:   7%|▋         | 127/1951 [00:00<00:05, 344.99it/s]Loading weights:  10%|▉         | 189/1951 [00:00<00:05, 341.72it/s]Loading weights:  13%|█▎        | 251/1951 [00:00<00:05, 331.65it/s]Loading weights:  16%|█▌        | 313/1951 [00:00<00:04, 339.59it/s]Loading weights:  19%|█▉        | 375/1951 [00:01<00:04, 336.40it/s]Loading weights:  22%|██▏       | 437/1951 [00:01<00:04, 323.62it/s]Loading weights:  26%|██▌       | 499/1951 [00:01<00:04, 324.29it/s]Loading weights:  29%|██▉       | 561/1951 [00:01<00:04, 325.48it/s]Loading weights:  32%|███▏      | 623/1951 [00:01<00:04, 316.51it/s]Loading weights:  35%|███▌      | 685/1951 [00:02<00:03, 319.81it/s]Loading weights:  38%|███▊      | 746/1951 [00:02<00:03, 372.34it/s]Loading weights:  38%|███▊      | 746/1951 [00:18<00:03, 372.34it/s]Loading weights:  39%|███▊      | 755/1951 [00:26<03:16,  6.10it/s] Loading weights: 100%|██████████| 1951/1951 [00:26<00:00, 73.28it/s]
+Harvested vision tower Gemma4VisionModel from google/gemma-4-E2B-it
+loaded mistralai/Ministral-3-3B-Instruct-2512-BF16 + google/gemma-4-E2B-it in 68.8s | params M {'language_model': 3429.0, 'vision_tower': 167.4, 'connector': 11.8}
+/kaggle/working/harness/pilot_align.py:182: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True); sched.step()
+{"step": 10, "total": 5000, "loss": 8.17, "lr": 7.333333333333333e-05, "elapsed_s": 21.5, "s_per_step": 2.152, "peak_vram_gb": 12.54}
+{"step": 20, "total": 5000, "loss": 4.7687, "lr": 0.00014000000000000001, "elapsed_s": 36.8, "s_per_step": 1.842, "peak_vram_gb": 12.59}
+{"step": 30, "total": 5000, "loss": 4.0419, "lr": 0.00020666666666666666, "elapsed_s": 52.8, "s_per_step": 1.76, "peak_vram_gb": 12.83}
+{"step": 40, "total": 5000, "loss": 4.0976, "lr": 0.00027333333333333333, "elapsed_s": 69.4, "s_per_step": 1.734, "peak_vram_gb": 12.83}
+{"step": 50, "total": 5000, "loss": 4.1956, "lr": 0.00034, "elapsed_s": 86.9, "s_per_step": 1.738, "peak_vram_gb": 12.83}
+{"step": 60, "total": 5000, "loss": 4.0807, "lr": 0.00040666666666666667, "elapsed_s": 104.0, "s_per_step": 1.734, "peak_vram_gb": 12.83}
+{"step": 70, "total": 5000, "loss": 3.7586, "lr": 0.00047333333333333336, "elapsed_s": 120.5, "s_per_step": 1.722, "peak_vram_gb": 12.83}
+{"step": 80, "total": 5000, "loss": 4.0244, "lr": 0.00054, "elapsed_s": 136.8, "s_per_step": 1.709, "peak_vram_gb": 12.83}
+{"step": 90, "total": 5000, "loss": 3.7579, "lr": 0.0006066666666666667, "elapsed_s": 153.2, "s_per_step": 1.702, "peak_vram_gb": 12.83}
+{"step": 100, "total": 5000, "loss": 4.1131, "lr": 0.0006733333333333334, "elapsed_s": 170.0, "s_per_step": 1.7, "peak_vram_gb": 12.83}
+{"step": 110, "total": 5000, "loss": 3.941, "lr": 0.00074, "elapsed_s": 186.7, "s_per_step": 1.697, "peak_vram_gb": 12.83}
+{"step": 120, "total": 5000, "loss": 3.9129, "lr": 0.0008066666666666667, "elapsed_s": 203.3, "s_per_step": 1.694, "peak_vram_gb": 12.83}
+{"step": 130, "total": 5000, "loss": 4.0265, "lr": 0.0008733333333333333, "elapsed_s": 219.7, "s_per_step": 1.69, "peak_vram_gb": 12.83}
+{"step": 140, "total": 5000, "loss": 4.0754, "lr": 0.00094, "elapsed_s": 236.2, "s_per_step": 1.687, "peak_vram_gb": 12.83}
+{"step": 150, "total": 5000, "loss": 4.1526, "lr": 0.001, "elapsed_s": 252.7, "s_per_step": 1.684, "peak_vram_gb": 12.83}
+{"step": 160, "total": 5000, "loss": 4.0701, "lr": 0.0009999895105006994, "elapsed_s": 269.2, "s_per_step": 1.683, "peak_vram_gb": 12.83}
+{"step": 170, "total": 5000, "loss": 3.9749, "lr": 0.000999958042442916, "elapsed_s": 285.8, "s_per_step": 1.681, "peak_vram_gb": 12.83}
+{"step": 180, "total": 5000, "loss": 3.9303, "lr": 0.0009999055971469863, "elapsed_s": 302.5, "s_per_step": 1.68, "peak_vram_gb": 12.83}
+{"step": 190, "total": 5000, "loss": 3.8686, "lr": 0.00099983217681341, "elapsed_s": 319.1, "s_per_step": 1.679, "peak_vram_gb": 12.83}
+{"step": 200, "total": 5000, "loss": 4.0492, "lr": 0.0009997377845227576, "elapsed_s": 335.8, "s_per_step": 1.679, "peak_vram_gb": 12.83}
+{"step": 210, "total": 5000, "loss": 3.9522, "lr": 0.0009996224242355399, "elapsed_s": 352.4, "s_per_step": 1.678, "peak_vram_gb": 12.83}
+{"step": 220, "total": 5000, "loss": 3.8611, "lr": 0.000999486100792044, "elapsed_s": 369.1, "s_per_step": 1.678, "peak_vram_gb": 12.83}
+{"step": 230, "total": 5000, "loss": 4.0355, "lr": 0.0009993288199121283, "elapsed_s": 385.7, "s_per_step": 1.677, "peak_vram_gb": 12.83}
+{"step": 240, "total": 5000, "loss": 3.8085, "lr": 0.0009991505881949837, "elapsed_s": 402.4, "s_per_step": 1.677, "peak_vram_gb": 12.83}
+{"step": 250, "total": 5000, "loss": 3.8269, "lr": 0.0009989514131188558, "elapsed_s": 419.0, "s_per_step": 1.676, "peak_vram_gb": 12.83}
+{"step": 260, "total": 5000, "loss": 3.913, "lr": 0.0009987313030407324, "elapsed_s": 435.9, "s_per_step": 1.676, "peak_vram_gb": 12.83}
+{"step": 270, "total": 5000, "loss": 4.0282, "lr": 0.000998490267195991, "elapsed_s": 452.5, "s_per_step": 1.676, "peak_vram_gb": 12.83}
+{"step": 280, "total": 5000, "loss": 3.7532, "lr": 0.0009982283156980132, "elapsed_s": 469.1, "s_per_step": 1.675, "peak_vram_gb": 12.83}
+{"step": 290, "total": 5000, "loss": 3.9752, "lr": 0.0009979454595377593, "elapsed_s": 485.8, "s_per_step": 1.675, "peak_vram_gb": 12.83}
+{"step": 300, "total": 5000, "loss": 4.3253, "lr": 0.0009976417105833069, "elapsed_s": 502.4, "s_per_step": 1.675, "peak_vram_gb": 12.83}
+{"step": 310, "total": 5000, "loss": 3.9793, "lr": 0.0009973170815793543, "elapsed_s": 519.1, "s_per_step": 1.675, "peak_vram_gb": 12.83}
+{"step": 320, "total": 5000, "loss": 3.8357, "lr": 0.0009969715861466838, "elapsed_s": 535.7, "s_per_step": 1.674, "peak_vram_gb": 12.83}
+{"step": 330, "total": 5000, "loss": 3.9031, "lr": 0.0009966052387815922, "elapsed_s": 552.4, "s_per_step": 1.674, "peak_vram_gb": 12.83}
+{"step": 340, "total": 5000, "loss": 4.0847, "lr": 0.0009962180548552812, "elapsed_s": 569.1, "s_per_step": 1.674, "peak_vram_gb": 12.83}
+{"step": 350, "total": 5000, "loss": 3.8389, "lr": 0.0009958100506132126, "elapsed_s": 585.8, "s_per_step": 1.674, "peak_vram_gb": 12.83}
+{"step": 360, "total": 5000, "loss": 3.7591, "lr": 0.0009953812431744275, "elapsed_s": 602.3, "s_per_step": 1.673, "peak_vram_gb": 12.83}
+{"step": 370, "total": 5000, "loss": 3.9762, "lr": 0.000994931650530827, "elapsed_s": 619.0, "s_per_step": 1.673, "peak_vram_gb": 12.83}
+{"step": 380, "total": 5000, "loss": 3.7775, "lr": 0.0009944612915464182, "elapsed_s": 635.7, "s_per_step": 1.673, "peak_vram_gb": 12.87}
+{"step": 390, "total": 5000, "loss": 3.8569, "lr": 0.000993970185956522, "elapsed_s": 652.3, "s_per_step": 1.673, "peak_vram_gb": 12.87}
+{"step": 400, "total": 5000, "loss": 3.8224, "lr": 0.0009934583543669453, "elapsed_s": 668.9, "s_per_step": 1.672, "peak_vram_gb": 12.87}
+{"step": 410, "total": 5000, "loss": 3.8943, "lr": 0.0009929258182531167, "elapsed_s": 685.6, "s_per_step": 1.672, "peak_vram_gb": 12.87}
+{"step": 420, "total": 5000, "loss": 3.9691, "lr": 0.0009923725999591846, "elapsed_s": 702.1, "s_per_step": 1.672, "peak_vram_gb": 12.87}
+{"step": 430, "total": 5000, "loss": 3.7528, "lr": 0.0009917987226970811, "elapsed_s": 718.7, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 440, "total": 5000, "loss": 3.7292, "lr": 0.0009912042105455461, "elapsed_s": 735.3, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 450, "total": 5000, "loss": 3.7337, "lr": 0.0009905890884491196, "elapsed_s": 751.9, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 460, "total": 5000, "loss": 3.8864, "lr": 0.0009899533822170922, "elapsed_s": 768.6, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 470, "total": 5000, "loss": 3.721, "lr": 0.0009892971185224244, "elapsed_s": 785.3, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 480, "total": 5000, "loss": 3.656, "lr": 0.0009886203249006265, "elapsed_s": 801.9, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 490, "total": 5000, "loss": 3.6708, "lr": 0.0009879230297486035, "elapsed_s": 818.6, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 500, "total": 5000, "loss": 3.7577, "lr": 0.000987205262323463, "elapsed_s": 835.4, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 510, "total": 5000, "loss": 3.647, "lr": 0.0009864670527412892, "elapsed_s": 852.3, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 520, "total": 5000, "loss": 3.4863, "lr": 0.000985708431975877, "elapsed_s": 869.0, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 530, "total": 5000, "loss": 3.6845, "lr": 0.000984929431857435, "elapsed_s": 885.7, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 540, "total": 5000, "loss": 3.7139, "lr": 0.000984130085071248, "elapsed_s": 902.4, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 550, "total": 5000, "loss": 3.6961, "lr": 0.0009833104251563056, "elapsed_s": 919.0, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 560, "total": 5000, "loss": 3.7219, "lr": 0.0009824704865038967, "elapsed_s": 935.6, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 570, "total": 5000, "loss": 3.7938, "lr": 0.0009816103043561648, "elapsed_s": 952.3, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 580, "total": 5000, "loss": 3.5359, "lr": 0.0009807299148046301, "elapsed_s": 968.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 590, "total": 5000, "loss": 3.805, "lr": 0.0009798293547886748, "elapsed_s": 985.5, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 600, "total": 5000, "loss": 3.6007, "lr": 0.0009789086620939935, "elapsed_s": 1002.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 610, "total": 5000, "loss": 3.6962, "lr": 0.000977967875351008, "elapsed_s": 1018.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 620, "total": 5000, "loss": 3.7163, "lr": 0.0009770070340332456, "elapsed_s": 1035.5, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 630, "total": 5000, "loss": 3.6881, "lr": 0.0009760261784556839, "elapsed_s": 1052.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 640, "total": 5000, "loss": 3.8219, "lr": 0.0009750253497730579, "elapsed_s": 1068.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 650, "total": 5000, "loss": 3.8679, "lr": 0.0009740045899781352, "elapsed_s": 1085.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 660, "total": 5000, "loss": 3.8536, "lr": 0.0009729639418999523, "elapsed_s": 1102.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 670, "total": 5000, "loss": 3.5368, "lr": 0.0009719034492020182, "elapsed_s": 1119.0, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 680, "total": 5000, "loss": 3.7281, "lr": 0.0009708231563804828, "elapsed_s": 1135.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 690, "total": 5000, "loss": 3.706, "lr": 0.000969723108762269, "elapsed_s": 1152.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 700, "total": 5000, "loss": 3.7101, "lr": 0.0009686033525031719, "elapsed_s": 1169.0, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 710, "total": 5000, "loss": 3.5331, "lr": 0.0009674639345859214, "elapsed_s": 1185.6, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 720, "total": 5000, "loss": 3.8841, "lr": 0.0009663049028182111, "elapsed_s": 1202.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 730, "total": 5000, "loss": 3.4841, "lr": 0.0009651263058306932, "elapsed_s": 1218.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 740, "total": 5000, "loss": 3.6878, "lr": 0.0009639281930749362, "elapsed_s": 1235.5, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 750, "total": 5000, "loss": 3.4361, "lr": 0.0009627106148213521, "elapsed_s": 1252.1, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 760, "total": 5000, "loss": 3.5352, "lr": 0.0009614736221570857, "elapsed_s": 1269.0, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 770, "total": 5000, "loss": 3.8235, "lr": 0.000960217266983872, "elapsed_s": 1285.6, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 780, "total": 5000, "loss": 3.7177, "lr": 0.0009589416020158577, "elapsed_s": 1302.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 790, "total": 5000, "loss": 3.5983, "lr": 0.0009576466807773898, "elapsed_s": 1318.8, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 800, "total": 5000, "loss": 3.4428, "lr": 0.0009563325576007701, "elapsed_s": 1335.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 810, "total": 5000, "loss": 3.698, "lr": 0.0009549992876239753, "elapsed_s": 1352.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 820, "total": 5000, "loss": 3.6707, "lr": 0.0009536469267883432, "elapsed_s": 1368.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 830, "total": 5000, "loss": 3.7201, "lr": 0.0009522755318362259, "elapsed_s": 1385.6, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 840, "total": 5000, "loss": 3.8785, "lr": 0.0009508851603086093, "elapsed_s": 1402.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 850, "total": 5000, "loss": 3.7871, "lr": 0.0009494758705426977, "elapsed_s": 1419.0, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 860, "total": 5000, "loss": 3.8494, "lr": 0.0009480477216694674, "elapsed_s": 1435.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 870, "total": 5000, "loss": 3.6441, "lr": 0.0009466007736111846, "elapsed_s": 1452.3, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 880, "total": 5000, "loss": 3.8508, "lr": 0.000945135087078892, "elapsed_s": 1469.0, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 890, "total": 5000, "loss": 3.4994, "lr": 0.0009436507235698611, "elapsed_s": 1485.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 900, "total": 5000, "loss": 3.6414, "lr": 0.0009421477453650118, "elapsed_s": 1502.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 910, "total": 5000, "loss": 3.2401, "lr": 0.0009406262155262995, "elapsed_s": 1519.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 920, "total": 5000, "loss": 3.5687, "lr": 0.0009390861978940685, "elapsed_s": 1535.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 930, "total": 5000, "loss": 3.6958, "lr": 0.000937527757084375, "elapsed_s": 1552.6, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 940, "total": 5000, "loss": 3.8361, "lr": 0.0009359509584862735, "elapsed_s": 1569.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 950, "total": 5000, "loss": 3.5599, "lr": 0.0009343558682590756, "elapsed_s": 1585.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 960, "total": 5000, "loss": 3.6636, "lr": 0.0009327425533295723, "elapsed_s": 1602.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 970, "total": 5000, "loss": 3.5868, "lr": 0.0009311110813892269, "elapsed_s": 1619.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 980, "total": 5000, "loss": 3.6402, "lr": 0.0009294615208913349, "elapsed_s": 1635.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 990, "total": 5000, "loss": 3.4516, "lr": 0.0009277939410481506, "elapsed_s": 1652.6, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1000, "total": 5000, "loss": 3.4614, "lr": 0.0009261084118279846, "elapsed_s": 1669.4, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1010, "total": 5000, "loss": 3.4128, "lr": 0.0009244050039522673, "elapsed_s": 1686.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1020, "total": 5000, "loss": 3.4355, "lr": 0.0009226837888925813, "elapsed_s": 1703.1, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1030, "total": 5000, "loss": 3.5802, "lr": 0.0009209448388676635, "elapsed_s": 1719.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1040, "total": 5000, "loss": 3.3895, "lr": 0.0009191882268403742, "elapsed_s": 1736.5, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1050, "total": 5000, "loss": 3.8796, "lr": 0.0009174140265146356, "elapsed_s": 1753.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1060, "total": 5000, "loss": 3.4875, "lr": 0.0009156223123323404, "elapsed_s": 1769.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1070, "total": 5000, "loss": 3.5414, "lr": 0.000913813159470227, "elapsed_s": 1786.4, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1080, "total": 5000, "loss": 3.4732, "lr": 0.0009119866438367263, "elapsed_s": 1803.1, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1090, "total": 5000, "loss": 3.5894, "lr": 0.0009101428420687759, "elapsed_s": 1819.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1100, "total": 5000, "loss": 3.8174, "lr": 0.0009082818315286055, "elapsed_s": 1836.4, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1110, "total": 5000, "loss": 3.662, "lr": 0.00090640369030049, "elapsed_s": 1853.1, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1120, "total": 5000, "loss": 3.5304, "lr": 0.0009045084971874737, "elapsed_s": 1869.8, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1130, "total": 5000, "loss": 3.81, "lr": 0.0009025963317080641, "elapsed_s": 1886.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1140, "total": 5000, "loss": 3.7718, "lr": 0.0009006672740928949, "elapsed_s": 1903.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1150, "total": 5000, "loss": 3.3754, "lr": 0.0008987214052813603, "elapsed_s": 1920.0, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1160, "total": 5000, "loss": 3.5327, "lr": 0.0008967588069182184, "elapsed_s": 1936.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1170, "total": 5000, "loss": 3.6082, "lr": 0.0008947795613501657, "elapsed_s": 1953.4, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1180, "total": 5000, "loss": 3.5093, "lr": 0.0008927837516223824, "elapsed_s": 1970.1, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1190, "total": 5000, "loss": 3.4249, "lr": 0.0008907714614750472, "elapsed_s": 1986.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1200, "total": 5000, "loss": 3.6321, "lr": 0.0008887427753398248, "elapsed_s": 2003.5, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1210, "total": 5000, "loss": 3.535, "lr": 0.0008866977783363219, "elapsed_s": 2020.1, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1220, "total": 5000, "loss": 3.6456, "lr": 0.0008846365562685176, "elapsed_s": 2036.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1230, "total": 5000, "loss": 3.5594, "lr": 0.0008825591956211614, "elapsed_s": 2053.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1240, "total": 5000, "loss": 3.3864, "lr": 0.0008804657835561456, "elapsed_s": 2070.1, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1250, "total": 5000, "loss": 3.5241, "lr": 0.0008783564079088476, "elapsed_s": 2086.8, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1260, "total": 5000, "loss": 3.324, "lr": 0.0008762311571844451, "elapsed_s": 2103.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1270, "total": 5000, "loss": 3.4777, "lr": 0.000874090120554202, "elapsed_s": 2120.5, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1280, "total": 5000, "loss": 3.6191, "lr": 0.0008719333878517273, "elapsed_s": 2137.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1290, "total": 5000, "loss": 3.3361, "lr": 0.0008697610495692054, "elapsed_s": 2153.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1300, "total": 5000, "loss": 3.6312, "lr": 0.0008675731968536002, "elapsed_s": 2170.6, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1310, "total": 5000, "loss": 3.5697, "lr": 0.0008653699215028297, "elapsed_s": 2187.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1320, "total": 5000, "loss": 3.4283, "lr": 0.000863151315961915, "elapsed_s": 2204.0, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1330, "total": 5000, "loss": 3.293, "lr": 0.0008609174733191009, "elapsed_s": 2220.6, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1340, "total": 5000, "loss": 3.8045, "lr": 0.0008586684873019512, "elapsed_s": 2237.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1350, "total": 5000, "loss": 3.3913, "lr": 0.0008564044522734146, "elapsed_s": 2254.1, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1360, "total": 5000, "loss": 3.5544, "lr": 0.0008541254632278665, "elapsed_s": 2270.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1370, "total": 5000, "loss": 3.3392, "lr": 0.0008518316157871231, "elapsed_s": 2287.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1380, "total": 5000, "loss": 3.3746, "lr": 0.0008495230061964287, "elapsed_s": 2303.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1390, "total": 5000, "loss": 3.5775, "lr": 0.0008471997313204182, "elapsed_s": 2320.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1400, "total": 5000, "loss": 3.5021, "lr": 0.0008448618886390521, "elapsed_s": 2337.1, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1410, "total": 5000, "loss": 3.311, "lr": 0.0008425095762435274, "elapsed_s": 2353.8, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1420, "total": 5000, "loss": 3.4731, "lr": 0.0008401428928321608, "elapsed_s": 2370.3, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1430, "total": 5000, "loss": 3.4518, "lr": 0.0008377619377062482, "elapsed_s": 2387.0, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1440, "total": 5000, "loss": 3.8246, "lr": 0.0008353668107658984, "elapsed_s": 2403.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1450, "total": 5000, "loss": 3.5923, "lr": 0.0008329576125058407, "elapsed_s": 2420.4, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1460, "total": 5000, "loss": 3.396, "lr": 0.0008305344440112088, "elapsed_s": 2437.0, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1470, "total": 5000, "loss": 3.6077, "lr": 0.0008280974069532998, "elapsed_s": 2453.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1480, "total": 5000, "loss": 3.3964, "lr": 0.0008256466035853076, "elapsed_s": 2470.4, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1490, "total": 5000, "loss": 3.3402, "lr": 0.0008231821367380334, "elapsed_s": 2487.1, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1500, "total": 5000, "loss": 3.3511, "lr": 0.00082070410981557, "elapsed_s": 2503.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1510, "total": 5000, "loss": 3.5978, "lr": 0.0008182126267909641, "elapsed_s": 2520.8, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1520, "total": 5000, "loss": 3.3571, "lr": 0.0008157077922018536, "elapsed_s": 2537.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1530, "total": 5000, "loss": 3.4173, "lr": 0.000813189711146081, "elapsed_s": 2554.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1540, "total": 5000, "loss": 3.7874, "lr": 0.0008106584892772844, "elapsed_s": 2570.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1550, "total": 5000, "loss": 3.4214, "lr": 0.0008081142328004637, "elapsed_s": 2587.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1560, "total": 5000, "loss": 3.5493, "lr": 0.0008055570484675251, "elapsed_s": 2604.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1570, "total": 5000, "loss": 3.3696, "lr": 0.0008029870435728017, "elapsed_s": 2620.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1580, "total": 5000, "loss": 3.3935, "lr": 0.0008004043259485518, "elapsed_s": 2637.6, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1590, "total": 5000, "loss": 3.5231, "lr": 0.0007978090039604341, "elapsed_s": 2654.3, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1600, "total": 5000, "loss": 3.2473, "lr": 0.0007952011865029613, "elapsed_s": 2671.0, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1610, "total": 5000, "loss": 3.4984, "lr": 0.0007925809829949311, "elapsed_s": 2687.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1620, "total": 5000, "loss": 3.4809, "lr": 0.000789948503374835, "elapsed_s": 2704.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1630, "total": 5000, "loss": 3.2834, "lr": 0.0007873038580962454, "elapsed_s": 2721.1, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1640, "total": 5000, "loss": 3.5539, "lr": 0.0007846471581231813, "elapsed_s": 2737.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1650, "total": 5000, "loss": 3.7998, "lr": 0.0007819785149254532, "elapsed_s": 2754.6, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1660, "total": 5000, "loss": 3.1936, "lr": 0.0007792980404739848, "elapsed_s": 2771.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1670, "total": 5000, "loss": 3.6238, "lr": 0.0007766058472361153, "elapsed_s": 2787.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1680, "total": 5000, "loss": 3.6732, "lr": 0.0007739020481708815, "elapsed_s": 2804.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1690, "total": 5000, "loss": 3.5349, "lr": 0.0007711867567242768, "elapsed_s": 2821.4, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1700, "total": 5000, "loss": 3.3617, "lr": 0.0007684600868244919, "elapsed_s": 2838.1, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1710, "total": 5000, "loss": 3.7244, "lr": 0.0007657221528771353, "elapsed_s": 2854.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1720, "total": 5000, "loss": 3.5674, "lr": 0.0007629730697604314, "elapsed_s": 2871.6, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1730, "total": 5000, "loss": 3.386, "lr": 0.0007602129528204022, "elapsed_s": 2888.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1740, "total": 5000, "loss": 3.3546, "lr": 0.0007574419178660268, "elapsed_s": 2905.1, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1750, "total": 5000, "loss": 3.5652, "lr": 0.0007546600811643815, "elapsed_s": 2921.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1760, "total": 5000, "loss": 3.3971, "lr": 0.0007518675594357633, "elapsed_s": 2938.6, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1770, "total": 5000, "loss": 3.6505, "lr": 0.0007490644698487909, "elapsed_s": 2955.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1780, "total": 5000, "loss": 3.4339, "lr": 0.0007462509300154892, "elapsed_s": 2971.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1790, "total": 5000, "loss": 3.3015, "lr": 0.0007434270579863549, "elapsed_s": 2988.4, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1800, "total": 5000, "loss": 3.4341, "lr": 0.0007405929722454026, "elapsed_s": 3005.1, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1810, "total": 5000, "loss": 3.4976, "lr": 0.0007377487917051938, "elapsed_s": 3021.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1820, "total": 5000, "loss": 3.4109, "lr": 0.0007348946357018479, "elapsed_s": 3038.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1830, "total": 5000, "loss": 3.3065, "lr": 0.0007320306239900343, "elapsed_s": 3055.1, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1840, "total": 5000, "loss": 3.4837, "lr": 0.0007291568767379484, "elapsed_s": 3071.8, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1850, "total": 5000, "loss": 3.6299, "lr": 0.0007262735145222696, "elapsed_s": 3088.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1860, "total": 5000, "loss": 3.316, "lr": 0.0007233806583231011, "elapsed_s": 3105.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1870, "total": 5000, "loss": 3.4011, "lr": 0.000720478429518896, "elapsed_s": 3121.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1880, "total": 5000, "loss": 3.5505, "lr": 0.0007175669498813616, "elapsed_s": 3138.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1890, "total": 5000, "loss": 3.4257, "lr": 0.000714646341570353, "elapsed_s": 3155.4, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 1900, "total": 5000, "loss": 3.1514, "lr": 0.0007117167271287453, "elapsed_s": 3172.0, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1910, "total": 5000, "loss": 3.4172, "lr": 0.0007087782294772926, "elapsed_s": 3188.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1920, "total": 5000, "loss": 3.4836, "lr": 0.000705830971909472, "elapsed_s": 3205.4, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1930, "total": 5000, "loss": 3.4232, "lr": 0.0007028750780863078, "elapsed_s": 3222.0, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1940, "total": 5000, "loss": 3.3727, "lr": 0.0006999106720311845, "elapsed_s": 3238.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1950, "total": 5000, "loss": 3.2328, "lr": 0.0006969378781246438, "elapsed_s": 3255.4, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1960, "total": 5000, "loss": 3.3896, "lr": 0.0006939568210991633, "elapsed_s": 3272.1, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1970, "total": 5000, "loss": 3.5253, "lr": 0.0006909676260339259, "elapsed_s": 3288.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1980, "total": 5000, "loss": 3.1638, "lr": 0.0006879704183495695, "elapsed_s": 3305.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 1990, "total": 5000, "loss": 3.2664, "lr": 0.000684965323802926, "elapsed_s": 3322.0, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 2000, "total": 5000, "loss": 3.2971, "lr": 0.0006819524684817437, "elapsed_s": 3338.6, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 2010, "total": 5000, "loss": 3.2981, "lr": 0.0006789319787993979, "elapsed_s": 3355.5, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 2020, "total": 5000, "loss": 3.4542, "lr": 0.0006759039814895862, "elapsed_s": 3372.2, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 2030, "total": 5000, "loss": 3.1508, "lr": 0.0006728686036010115, "elapsed_s": 3388.9, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 2040, "total": 5000, "loss": 3.4355, "lr": 0.0006698259724920502, "elapsed_s": 3405.7, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 2050, "total": 5000, "loss": 3.4186, "lr": 0.0006667762158254103, "elapsed_s": 3422.4, "s_per_step": 1.669, "peak_vram_gb": 12.87}
+{"step": 2060, "total": 5000, "loss": 3.3386, "lr": 0.0006637194615627733, "elapsed_s": 3439.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2070, "total": 5000, "loss": 3.5659, "lr": 0.0006606558379594261, "elapsed_s": 3455.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2080, "total": 5000, "loss": 3.1318, "lr": 0.0006575854735588793, "elapsed_s": 3472.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2090, "total": 5000, "loss": 3.2654, "lr": 0.0006545084971874737, "elapsed_s": 3489.5, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2100, "total": 5000, "loss": 3.3711, "lr": 0.0006514250379489753, "elapsed_s": 3506.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2110, "total": 5000, "loss": 3.4267, "lr": 0.0006483352252191584, "elapsed_s": 3523.1, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2120, "total": 5000, "loss": 3.4213, "lr": 0.0006452391886403767, "elapsed_s": 3539.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2130, "total": 5000, "loss": 3.1862, "lr": 0.0006421370581161242, "elapsed_s": 3556.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2140, "total": 5000, "loss": 3.5492, "lr": 0.0006390289638055851, "elapsed_s": 3573.4, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2150, "total": 5000, "loss": 3.3, "lr": 0.0006359150361181715, "elapsed_s": 3590.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2160, "total": 5000, "loss": 3.1763, "lr": 0.0006327954057080526, "elapsed_s": 3606.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2170, "total": 5000, "loss": 3.351, "lr": 0.0006296702034686725, "elapsed_s": 3623.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2180, "total": 5000, "loss": 3.5486, "lr": 0.0006265395605272581, "elapsed_s": 3640.6, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2190, "total": 5000, "loss": 3.4074, "lr": 0.0006234036082393171, "elapsed_s": 3657.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2200, "total": 5000, "loss": 2.9824, "lr": 0.0006202624781831269, "elapsed_s": 3674.0, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2210, "total": 5000, "loss": 3.359, "lr": 0.0006171163021542133, "elapsed_s": 3690.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2220, "total": 5000, "loss": 3.3885, "lr": 0.0006139652121598218, "elapsed_s": 3707.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2230, "total": 5000, "loss": 3.5493, "lr": 0.0006108093404133772, "elapsed_s": 3723.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2240, "total": 5000, "loss": 3.485, "lr": 0.0006076488193289374, "elapsed_s": 3740.6, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2250, "total": 5000, "loss": 3.5265, "lr": 0.0006044837815156376, "elapsed_s": 3757.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2260, "total": 5000, "loss": 3.3799, "lr": 0.0006013143597721252, "elapsed_s": 3774.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2270, "total": 5000, "loss": 3.4876, "lr": 0.0005981406870809888, "elapsed_s": 3790.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2280, "total": 5000, "loss": 3.4715, "lr": 0.0005949628966031785, "elapsed_s": 3807.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2290, "total": 5000, "loss": 3.5566, "lr": 0.000591781121672418, "elapsed_s": 3824.4, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2300, "total": 5000, "loss": 3.4133, "lr": 0.0005885954957896114, "elapsed_s": 3841.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2310, "total": 5000, "loss": 3.3539, "lr": 0.0005854061526172403, "elapsed_s": 3857.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2320, "total": 5000, "loss": 3.4141, "lr": 0.0005822132259737565, "elapsed_s": 3874.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2330, "total": 5000, "loss": 3.3782, "lr": 0.0005790168498279673, "elapsed_s": 3891.5, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2340, "total": 5000, "loss": 3.0857, "lr": 0.000575817158293414, "elapsed_s": 3908.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2350, "total": 5000, "loss": 3.5983, "lr": 0.0005726142856227452, "elapsed_s": 3925.0, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2360, "total": 5000, "loss": 3.2565, "lr": 0.0005694083662020835, "elapsed_s": 3941.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2370, "total": 5000, "loss": 3.3408, "lr": 0.0005661995345453867, "elapsed_s": 3958.6, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2380, "total": 5000, "loss": 3.3218, "lr": 0.0005629879252888046, "elapsed_s": 3975.4, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2390, "total": 5000, "loss": 3.3023, "lr": 0.0005597736731850295, "elapsed_s": 3992.1, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2400, "total": 5000, "loss": 3.4749, "lr": 0.0005565569130976422, "elapsed_s": 4008.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2410, "total": 5000, "loss": 3.1921, "lr": 0.0005533377799954532, "elapsed_s": 4025.6, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2420, "total": 5000, "loss": 3.4696, "lr": 0.0005501164089468406, "elapsed_s": 4042.3, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2430, "total": 5000, "loss": 3.2613, "lr": 0.0005468929351140814, "elapsed_s": 4059.0, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2440, "total": 5000, "loss": 3.0739, "lr": 0.000543667493747682, "elapsed_s": 4075.8, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2450, "total": 5000, "loss": 3.27, "lr": 0.0005404402201807021, "elapsed_s": 4092.5, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2460, "total": 5000, "loss": 3.3628, "lr": 0.0005372112498230769, "elapsed_s": 4109.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2470, "total": 5000, "loss": 3.2938, "lr": 0.0005339807181559358, "elapsed_s": 4125.9, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2480, "total": 5000, "loss": 3.7078, "lr": 0.0005307487607259174, "elapsed_s": 4142.7, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2490, "total": 5000, "loss": 3.1694, "lr": 0.0005275155131394824, "elapsed_s": 4159.5, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2500, "total": 5000, "loss": 3.4026, "lr": 0.0005242811110572242, "elapsed_s": 4176.2, "s_per_step": 1.67, "peak_vram_gb": 12.87}
+{"step": 2510, "total": 5000, "loss": 3.3095, "lr": 0.000521045690188176, "elapsed_s": 4193.3, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2520, "total": 5000, "loss": 3.2961, "lr": 0.0005178093862841179, "elapsed_s": 4210.1, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2530, "total": 5000, "loss": 3.4848, "lr": 0.0005145723351338799, "elapsed_s": 4226.9, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2540, "total": 5000, "loss": 3.2869, "lr": 0.000511334672557645, "elapsed_s": 4243.7, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2550, "total": 5000, "loss": 3.3076, "lr": 0.0005080965344012508, "elapsed_s": 4260.5, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2560, "total": 5000, "loss": 3.3446, "lr": 0.0005048580565304888, "elapsed_s": 4277.3, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2570, "total": 5000, "loss": 3.2481, "lr": 0.0005016193748254045, "elapsed_s": 4294.1, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2580, "total": 5000, "loss": 3.3504, "lr": 0.0004983806251745957, "elapsed_s": 4310.8, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2590, "total": 5000, "loss": 3.4391, "lr": 0.0004951419434695113, "elapsed_s": 4327.7, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2600, "total": 5000, "loss": 3.3619, "lr": 0.0004919034655987492, "elapsed_s": 4344.5, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2610, "total": 5000, "loss": 3.311, "lr": 0.000488665327442355, "elapsed_s": 4361.3, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2620, "total": 5000, "loss": 3.4339, "lr": 0.0004854276648661202, "elapsed_s": 4378.1, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2630, "total": 5000, "loss": 3.2854, "lr": 0.00048219061371588217, "elapsed_s": 4394.9, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2640, "total": 5000, "loss": 3.3817, "lr": 0.00047895430981182406, "elapsed_s": 4411.6, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2650, "total": 5000, "loss": 3.2864, "lr": 0.0004757188889427759, "elapsed_s": 4428.3, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2660, "total": 5000, "loss": 3.3934, "lr": 0.0004724844868605176, "elapsed_s": 4445.0, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2670, "total": 5000, "loss": 3.3199, "lr": 0.00046925123927408265, "elapsed_s": 4461.8, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2680, "total": 5000, "loss": 3.4848, "lr": 0.0004660192818440642, "elapsed_s": 4478.5, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2690, "total": 5000, "loss": 3.2428, "lr": 0.0004627887501769232, "elapsed_s": 4495.4, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2700, "total": 5000, "loss": 3.3159, "lr": 0.00045955977981929796, "elapsed_s": 4512.2, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2710, "total": 5000, "loss": 3.4796, "lr": 0.00045633250625231806, "elapsed_s": 4529.0, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2720, "total": 5000, "loss": 3.2392, "lr": 0.0004531070648859187, "elapsed_s": 4545.8, "s_per_step": 1.671, "peak_vram_gb": 12.87}
+{"step": 2730, "total": 5000, "loss": 3.4043, "lr": 0.00044988359105315953, "elapsed_s": 4562.6, "s_per_step": 1.671, "peak_vram_gb": 13.12}
+{"step": 2740, "total": 5000, "loss": 3.4053, "lr": 0.0004466622200045468, "elapsed_s": 4579.4, "s_per_step": 1.671, "peak_vram_gb": 13.12}
+{"step": 2750, "total": 5000, "loss": 3.3702, "lr": 0.000443443086902358, "elapsed_s": 4596.3, "s_per_step": 1.671, "peak_vram_gb": 13.12}
+{"step": 2760, "total": 5000, "loss": 3.2584, "lr": 0.0004402263268149706, "elapsed_s": 4613.3, "s_per_step": 1.671, "peak_vram_gb": 13.12}
+{"step": 2770, "total": 5000, "loss": 3.1493, "lr": 0.00043701207471119553, "elapsed_s": 4630.0, "s_per_step": 1.671, "peak_vram_gb": 13.12}
+{"step": 2780, "total": 5000, "loss": 3.3021, "lr": 0.00043380046545461346, "elapsed_s": 4646.8, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2790, "total": 5000, "loss": 3.284, "lr": 0.0004305916337979168, "elapsed_s": 4663.6, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2800, "total": 5000, "loss": 3.2691, "lr": 0.00042738571437725485, "elapsed_s": 4680.4, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2810, "total": 5000, "loss": 3.5337, "lr": 0.0004241828417065861, "elapsed_s": 4697.3, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2820, "total": 5000, "loss": 3.2777, "lr": 0.00042098315017203284, "elapsed_s": 4714.2, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2830, "total": 5000, "loss": 3.3154, "lr": 0.00041778677402624367, "elapsed_s": 4731.0, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2840, "total": 5000, "loss": 3.2096, "lr": 0.00041459384738275993, "elapsed_s": 4747.9, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2850, "total": 5000, "loss": 3.2213, "lr": 0.00041140450421038864, "elapsed_s": 4764.7, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2860, "total": 5000, "loss": 3.0996, "lr": 0.00040821887832758185, "elapsed_s": 4781.5, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2870, "total": 5000, "loss": 3.0375, "lr": 0.00040503710339682156, "elapsed_s": 4798.3, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2880, "total": 5000, "loss": 3.4233, "lr": 0.0004018593129190113, "elapsed_s": 4814.9, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2890, "total": 5000, "loss": 3.494, "lr": 0.000398685640227875, "elapsed_s": 4831.6, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2900, "total": 5000, "loss": 3.3453, "lr": 0.0003955162184843626, "elapsed_s": 4848.3, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2910, "total": 5000, "loss": 3.4495, "lr": 0.00039235118067106246, "elapsed_s": 4864.9, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2920, "total": 5000, "loss": 3.5679, "lr": 0.0003891906595866229, "elapsed_s": 4881.7, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2930, "total": 5000, "loss": 3.4432, "lr": 0.0003860347878401783, "elapsed_s": 4898.4, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2940, "total": 5000, "loss": 3.2427, "lr": 0.00038288369784578673, "elapsed_s": 4915.2, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2950, "total": 5000, "loss": 3.3482, "lr": 0.00037973752181687335, "elapsed_s": 4932.0, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2960, "total": 5000, "loss": 3.647, "lr": 0.00037659639176068285, "elapsed_s": 4948.8, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2970, "total": 5000, "loss": 3.1232, "lr": 0.0003734604394727419, "elapsed_s": 4965.6, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2980, "total": 5000, "loss": 2.9554, "lr": 0.00037032979653132747, "elapsed_s": 4982.4, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 2990, "total": 5000, "loss": 3.4965, "lr": 0.0003672045942919475, "elapsed_s": 4999.1, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3000, "total": 5000, "loss": 3.5549, "lr": 0.00036408496388182866, "elapsed_s": 5015.9, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3010, "total": 5000, "loss": 3.472, "lr": 0.0003609710361944149, "elapsed_s": 5032.8, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3020, "total": 5000, "loss": 3.566, "lr": 0.0003578629418838757, "elapsed_s": 5049.5, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3030, "total": 5000, "loss": 3.3758, "lr": 0.00035476081135962334, "elapsed_s": 5066.3, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3040, "total": 5000, "loss": 3.2799, "lr": 0.0003516647747808417, "elapsed_s": 5082.9, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3050, "total": 5000, "loss": 3.0384, "lr": 0.0003485749620510247, "elapsed_s": 5099.7, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3060, "total": 5000, "loss": 3.2404, "lr": 0.00034549150281252644, "elapsed_s": 5116.5, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3070, "total": 5000, "loss": 3.2737, "lr": 0.0003424145264411207, "elapsed_s": 5133.2, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3080, "total": 5000, "loss": 3.4612, "lr": 0.0003393441620405738, "elapsed_s": 5149.9, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3090, "total": 5000, "loss": 3.5914, "lr": 0.0003362805384372267, "elapsed_s": 5166.7, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3100, "total": 5000, "loss": 3.2238, "lr": 0.0003332237841745898, "elapsed_s": 5183.5, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3110, "total": 5000, "loss": 3.6614, "lr": 0.0003301740275079499, "elapsed_s": 5200.3, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3120, "total": 5000, "loss": 3.4136, "lr": 0.0003271313963989886, "elapsed_s": 5217.0, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3130, "total": 5000, "loss": 3.2451, "lr": 0.0003240960185104137, "elapsed_s": 5233.8, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3140, "total": 5000, "loss": 3.4244, "lr": 0.0003210680212006021, "elapsed_s": 5250.6, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3150, "total": 5000, "loss": 3.2652, "lr": 0.0003180475315182564, "elapsed_s": 5267.3, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3160, "total": 5000, "loss": 3.3209, "lr": 0.00031503467619707414, "elapsed_s": 5284.0, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3170, "total": 5000, "loss": 3.2472, "lr": 0.0003120295816504305, "elapsed_s": 5300.8, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3180, "total": 5000, "loss": 3.4397, "lr": 0.0003090323739660742, "elapsed_s": 5317.5, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3190, "total": 5000, "loss": 3.334, "lr": 0.0003060431789008368, "elapsed_s": 5334.2, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3200, "total": 5000, "loss": 2.9638, "lr": 0.00030306212187535653, "elapsed_s": 5350.9, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3210, "total": 5000, "loss": 3.2598, "lr": 0.0003000893279688155, "elapsed_s": 5367.6, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3220, "total": 5000, "loss": 3.3049, "lr": 0.0002971249219136924, "elapsed_s": 5384.3, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3230, "total": 5000, "loss": 3.4782, "lr": 0.00029416902809052805, "elapsed_s": 5401.1, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3240, "total": 5000, "loss": 3.2614, "lr": 0.00029122177052270725, "elapsed_s": 5417.8, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3250, "total": 5000, "loss": 3.1415, "lr": 0.0002882832728712549, "elapsed_s": 5434.6, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3260, "total": 5000, "loss": 3.4653, "lr": 0.0002853536584296471, "elapsed_s": 5451.5, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3270, "total": 5000, "loss": 3.2739, "lr": 0.0002824330501186384, "elapsed_s": 5468.2, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3280, "total": 5000, "loss": 3.301, "lr": 0.0002795215704811043, "elapsed_s": 5484.9, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3290, "total": 5000, "loss": 3.5415, "lr": 0.0002766193416768988, "elapsed_s": 5501.7, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3300, "total": 5000, "loss": 3.1564, "lr": 0.0002737264854777306, "elapsed_s": 5518.6, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3310, "total": 5000, "loss": 3.8353, "lr": 0.0002708431232620516, "elapsed_s": 5535.4, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3320, "total": 5000, "loss": 3.2066, "lr": 0.00026796937600996585, "elapsed_s": 5552.2, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3330, "total": 5000, "loss": 3.3251, "lr": 0.00026510536429815226, "elapsed_s": 5569.0, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3340, "total": 5000, "loss": 3.457, "lr": 0.00026225120829480607, "elapsed_s": 5585.9, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3350, "total": 5000, "loss": 3.0886, "lr": 0.00025940702775459747, "elapsed_s": 5602.6, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3360, "total": 5000, "loss": 3.2545, "lr": 0.00025657294201364525, "elapsed_s": 5619.3, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3370, "total": 5000, "loss": 3.1348, "lr": 0.0002537490699845109, "elapsed_s": 5636.0, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3380, "total": 5000, "loss": 3.3522, "lr": 0.00025093553015120937, "elapsed_s": 5652.8, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3390, "total": 5000, "loss": 3.4086, "lr": 0.00024813244056423687, "elapsed_s": 5669.6, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3400, "total": 5000, "loss": 3.3627, "lr": 0.00024533991883561845, "elapsed_s": 5686.3, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3410, "total": 5000, "loss": 3.2547, "lr": 0.0002425580821339733, "elapsed_s": 5703.0, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3420, "total": 5000, "loss": 3.4941, "lr": 0.00023978704717959775, "elapsed_s": 5719.8, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3430, "total": 5000, "loss": 3.2551, "lr": 0.00023702693023956866, "elapsed_s": 5736.5, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3440, "total": 5000, "loss": 3.3898, "lr": 0.00023427784712286499, "elapsed_s": 5753.3, "s_per_step": 1.672, "peak_vram_gb": 13.12}
+{"step": 3450, "total": 5000, "loss": 3.3037, "lr": 0.0002315399131755081, "elapsed_s": 5770.2, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3460, "total": 5000, "loss": 3.2069, "lr": 0.00022881324327572334, "elapsed_s": 5787.0, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3470, "total": 5000, "loss": 3.1444, "lr": 0.0002260979518291186, "elapsed_s": 5803.9, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3480, "total": 5000, "loss": 3.0455, "lr": 0.00022339415276388476, "elapsed_s": 5820.7, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3490, "total": 5000, "loss": 3.1166, "lr": 0.0002207019595260154, "elapsed_s": 5837.5, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3500, "total": 5000, "loss": 3.1719, "lr": 0.0002180214850745467, "elapsed_s": 5854.4, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3510, "total": 5000, "loss": 3.0042, "lr": 0.00021535284187681865, "elapsed_s": 5871.4, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3520, "total": 5000, "loss": 3.4001, "lr": 0.00021269614190375474, "elapsed_s": 5888.2, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3530, "total": 5000, "loss": 3.2543, "lr": 0.00021005149662516514, "elapsed_s": 5904.9, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3540, "total": 5000, "loss": 3.5299, "lr": 0.00020741901700506898, "elapsed_s": 5921.6, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3550, "total": 5000, "loss": 3.1416, "lr": 0.00020479881349703882, "elapsed_s": 5938.3, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3560, "total": 5000, "loss": 3.0112, "lr": 0.00020219099603956592, "elapsed_s": 5955.0, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3570, "total": 5000, "loss": 3.3026, "lr": 0.00019959567405144823, "elapsed_s": 5971.7, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3580, "total": 5000, "loss": 3.3068, "lr": 0.00019701295642719836, "elapsed_s": 5988.4, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3590, "total": 5000, "loss": 3.1639, "lr": 0.00019444295153247504, "elapsed_s": 6005.1, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3600, "total": 5000, "loss": 3.161, "lr": 0.0001918857671995365, "elapsed_s": 6021.8, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3610, "total": 5000, "loss": 3.2757, "lr": 0.0001893415107227157, "elapsed_s": 6038.6, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3620, "total": 5000, "loss": 3.1772, "lr": 0.00018681028885391904, "elapsed_s": 6055.4, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3630, "total": 5000, "loss": 3.0327, "lr": 0.00018429220779814655, "elapsed_s": 6072.2, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3640, "total": 5000, "loss": 3.254, "lr": 0.00018178737320903598, "elapsed_s": 6089.1, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3650, "total": 5000, "loss": 3.2465, "lr": 0.00017929589018443015, "elapsed_s": 6105.9, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3660, "total": 5000, "loss": 3.1841, "lr": 0.0001768178632619668, "elapsed_s": 6122.8, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3670, "total": 5000, "loss": 3.1621, "lr": 0.0001743533964146924, "elapsed_s": 6139.6, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3680, "total": 5000, "loss": 3.3777, "lr": 0.00017190259304670035, "elapsed_s": 6156.5, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3690, "total": 5000, "loss": 3.065, "lr": 0.00016946555598879137, "elapsed_s": 6173.3, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3700, "total": 5000, "loss": 3.1671, "lr": 0.00016704238749415957, "elapsed_s": 6190.1, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3710, "total": 5000, "loss": 3.3984, "lr": 0.0001646331892341018, "elapsed_s": 6206.9, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3720, "total": 5000, "loss": 3.0129, "lr": 0.00016223806229375182, "elapsed_s": 6223.7, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3730, "total": 5000, "loss": 3.3156, "lr": 0.00015985710716783937, "elapsed_s": 6240.5, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3740, "total": 5000, "loss": 3.0895, "lr": 0.00015749042375647277, "elapsed_s": 6257.2, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3750, "total": 5000, "loss": 3.3581, "lr": 0.00015513811136094803, "elapsed_s": 6273.9, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3760, "total": 5000, "loss": 3.2711, "lr": 0.00015280026867958203, "elapsed_s": 6290.9, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3770, "total": 5000, "loss": 3.2708, "lr": 0.00015047699380357134, "elapsed_s": 6307.6, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3780, "total": 5000, "loss": 3.1328, "lr": 0.00014816838421287694, "elapsed_s": 6324.4, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3790, "total": 5000, "loss": 3.5476, "lr": 0.00014587453677213346, "elapsed_s": 6341.3, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3800, "total": 5000, "loss": 3.5885, "lr": 0.00014359554772658552, "elapsed_s": 6358.1, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3810, "total": 5000, "loss": 3.2613, "lr": 0.00014133151269804872, "elapsed_s": 6374.9, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3820, "total": 5000, "loss": 3.2737, "lr": 0.000139082526680899, "elapsed_s": 6391.7, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3830, "total": 5000, "loss": 3.2298, "lr": 0.0001368486840380851, "elapsed_s": 6408.6, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3840, "total": 5000, "loss": 3.0192, "lr": 0.00013463007849717036, "elapsed_s": 6425.5, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3850, "total": 5000, "loss": 3.4304, "lr": 0.00013242680314639978, "elapsed_s": 6442.2, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3860, "total": 5000, "loss": 3.049, "lr": 0.00013023895043079458, "elapsed_s": 6459.0, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3870, "total": 5000, "loss": 3.3217, "lr": 0.00012806661214827286, "elapsed_s": 6475.8, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3880, "total": 5000, "loss": 3.0364, "lr": 0.00012590987944579806, "elapsed_s": 6492.6, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3890, "total": 5000, "loss": 3.1102, "lr": 0.00012376884281555483, "elapsed_s": 6509.3, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3900, "total": 5000, "loss": 3.5504, "lr": 0.00012164359209115234, "elapsed_s": 6526.2, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3910, "total": 5000, "loss": 3.0031, "lr": 0.00011953421644385443, "elapsed_s": 6543.0, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3920, "total": 5000, "loss": 3.3483, "lr": 0.00011744080437883859, "elapsed_s": 6559.9, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3930, "total": 5000, "loss": 3.4811, "lr": 0.00011536344373148244, "elapsed_s": 6576.7, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3940, "total": 5000, "loss": 3.1739, "lr": 0.00011330222166367798, "elapsed_s": 6593.4, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3950, "total": 5000, "loss": 3.1163, "lr": 0.00011125722466017529, "elapsed_s": 6610.3, "s_per_step": 1.673, "peak_vram_gb": 13.12}
+{"step": 3960, "total": 5000, "loss": 3.0431, "lr": 0.00010922853852495279, "elapsed_s": 6627.2, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 3970, "total": 5000, "loss": 3.3181, "lr": 0.00010721624837761768, "elapsed_s": 6644.0, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 3980, "total": 5000, "loss": 3.0747, "lr": 0.00010522043864983427, "elapsed_s": 6660.9, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 3990, "total": 5000, "loss": 3.1839, "lr": 0.00010324119308178165, "elapsed_s": 6677.6, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4000, "total": 5000, "loss": 3.2097, "lr": 0.00010127859471863954, "elapsed_s": 6694.4, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4010, "total": 5000, "loss": 3.2279, "lr": 9.933272590710496e-05, "elapsed_s": 6711.4, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4020, "total": 5000, "loss": 3.3813, "lr": 9.740366829193587e-05, "elapsed_s": 6728.2, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4030, "total": 5000, "loss": 3.3987, "lr": 9.549150281252633e-05, "elapsed_s": 6745.0, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4040, "total": 5000, "loss": 3.4727, "lr": 9.359630969951011e-05, "elapsed_s": 6761.8, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4050, "total": 5000, "loss": 2.9869, "lr": 9.171816847139447e-05, "elapsed_s": 6778.7, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4060, "total": 5000, "loss": 3.2746, "lr": 8.985715793122406e-05, "elapsed_s": 6795.5, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4070, "total": 5000, "loss": 3.1645, "lr": 8.801335616327377e-05, "elapsed_s": 6812.4, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4080, "total": 5000, "loss": 3.2226, "lr": 8.618684052977305e-05, "elapsed_s": 6829.2, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4090, "total": 5000, "loss": 3.0818, "lr": 8.437768766765974e-05, "elapsed_s": 6846.1, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4100, "total": 5000, "loss": 3.3552, "lr": 8.258597348536434e-05, "elapsed_s": 6862.9, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4110, "total": 5000, "loss": 3.1224, "lr": 8.08117731596259e-05, "elapsed_s": 6879.8, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4120, "total": 5000, "loss": 3.1716, "lr": 7.905516113233651e-05, "elapsed_s": 6896.7, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4130, "total": 5000, "loss": 3.0833, "lr": 7.731621110741871e-05, "elapsed_s": 6913.4, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4140, "total": 5000, "loss": 3.4832, "lr": 7.559499604773279e-05, "elapsed_s": 6930.2, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4150, "total": 5000, "loss": 3.4621, "lr": 7.38915881720154e-05, "elapsed_s": 6946.9, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4160, "total": 5000, "loss": 3.1958, "lr": 7.220605895184934e-05, "elapsed_s": 6963.7, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4170, "total": 5000, "loss": 2.9303, "lr": 7.053847910866512e-05, "elapsed_s": 6980.3, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4180, "total": 5000, "loss": 3.2397, "lr": 6.888891861077301e-05, "elapsed_s": 6997.0, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4190, "total": 5000, "loss": 3.1521, "lr": 6.725744667042777e-05, "elapsed_s": 7013.8, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4200, "total": 5000, "loss": 2.9871, "lr": 6.564413174092454e-05, "elapsed_s": 7030.6, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4210, "total": 5000, "loss": 3.33, "lr": 6.404904151372648e-05, "elapsed_s": 7047.4, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4220, "total": 5000, "loss": 3.0251, "lr": 6.247224291562508e-05, "elapsed_s": 7064.2, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4230, "total": 5000, "loss": 3.3633, "lr": 6.091380210593145e-05, "elapsed_s": 7081.0, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4240, "total": 5000, "loss": 3.5276, "lr": 5.9373784473700676e-05, "elapsed_s": 7097.9, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4250, "total": 5000, "loss": 3.2142, "lr": 5.785225463498828e-05, "elapsed_s": 7114.8, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4260, "total": 5000, "loss": 3.5453, "lr": 5.6349276430138984e-05, "elapsed_s": 7131.9, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4270, "total": 5000, "loss": 2.8678, "lr": 5.4864912921107954e-05, "elapsed_s": 7148.8, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4280, "total": 5000, "loss": 3.2506, "lr": 5.3399226388815444e-05, "elapsed_s": 7165.7, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4290, "total": 5000, "loss": 3.2401, "lr": 5.1952278330532734e-05, "elapsed_s": 7182.6, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4300, "total": 5000, "loss": 3.2904, "lr": 5.0524129457302394e-05, "elapsed_s": 7199.4, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4310, "total": 5000, "loss": 3.3114, "lr": 4.911483969139085e-05, "elapsed_s": 7216.2, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4320, "total": 5000, "loss": 3.2736, "lr": 4.772446816377407e-05, "elapsed_s": 7232.9, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4330, "total": 5000, "loss": 3.2505, "lr": 4.635307321165688e-05, "elapsed_s": 7249.7, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4340, "total": 5000, "loss": 3.3053, "lr": 4.5000712376024824e-05, "elapsed_s": 7266.5, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4350, "total": 5000, "loss": 3.4231, "lr": 4.366744239922998e-05, "elapsed_s": 7283.2, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4360, "total": 5000, "loss": 3.3201, "lr": 4.235331922261032e-05, "elapsed_s": 7299.9, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4370, "total": 5000, "loss": 2.9339, "lr": 4.105839798414246e-05, "elapsed_s": 7316.6, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4380, "total": 5000, "loss": 3.1718, "lr": 3.9782733016128e-05, "elapsed_s": 7333.4, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4390, "total": 5000, "loss": 3.3086, "lr": 3.852637784291424e-05, "elapsed_s": 7350.1, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4400, "total": 5000, "loss": 3.3446, "lr": 3.728938517864794e-05, "elapsed_s": 7366.8, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4410, "total": 5000, "loss": 3.181, "lr": 3.60718069250639e-05, "elapsed_s": 7383.6, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4420, "total": 5000, "loss": 3.2708, "lr": 3.4873694169306966e-05, "elapsed_s": 7400.3, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4430, "total": 5000, "loss": 3.3719, "lr": 3.369509718178887e-05, "elapsed_s": 7417.0, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4440, "total": 5000, "loss": 2.9552, "lr": 3.253606541407872e-05, "elapsed_s": 7433.7, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4450, "total": 5000, "loss": 2.8988, "lr": 3.1396647496828245e-05, "elapsed_s": 7450.6, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4460, "total": 5000, "loss": 3.2258, "lr": 3.0276891237731086e-05, "elapsed_s": 7467.4, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4470, "total": 5000, "loss": 3.1442, "lr": 2.9176843619517335e-05, "elapsed_s": 7484.3, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4480, "total": 5000, "loss": 3.1122, "lr": 2.8096550797981846e-05, "elapsed_s": 7501.1, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4490, "total": 5000, "loss": 2.7346, "lr": 2.7036058100047722e-05, "elapsed_s": 7518.0, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4500, "total": 5000, "loss": 3.1477, "lr": 2.5995410021864786e-05, "elapsed_s": 7534.9, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4510, "total": 5000, "loss": 3.1336, "lr": 2.497465022694212e-05, "elapsed_s": 7551.9, "s_per_step": 1.674, "peak_vram_gb": 13.12}
+{"step": 4520, "total": 5000, "loss": 3.3532, "lr": 2.397382154431632e-05, "elapsed_s": 7568.7, "s_per_step": 1.675, "peak_vram_gb": 13.12}
+{"step": 4530, "total": 5000, "loss": 3.3902, "lr": 2.299296596675443e-05, "elapsed_s": 7585.5, "s_per_step": 1.675, "peak_vram_gb": 13.12}
+{"step": 4540, "total": 5000, "loss": 3.3972, "lr": 2.2032124648992014e-05, "elapsed_s": 7602.5, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4550, "total": 5000, "loss": 3.2179, "lr": 2.109133790600648e-05, "elapsed_s": 7619.3, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4560, "total": 5000, "loss": 3.1465, "lr": 2.0170645211325335e-05, "elapsed_s": 7636.1, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4570, "total": 5000, "loss": 3.1423, "lr": 1.9270085195370046e-05, "elapsed_s": 7652.9, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4580, "total": 5000, "loss": 3.2115, "lr": 1.8389695643835304e-05, "elapsed_s": 7669.6, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4590, "total": 5000, "loss": 3.3813, "lr": 1.7529513496103322e-05, "elapsed_s": 7686.4, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4600, "total": 5000, "loss": 3.274, "lr": 1.6689574843694434e-05, "elapsed_s": 7703.1, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4610, "total": 5000, "loss": 3.2507, "lr": 1.5869914928752115e-05, "elapsed_s": 7719.8, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4620, "total": 5000, "loss": 2.8978, "lr": 1.5070568142564856e-05, "elapsed_s": 7736.6, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4630, "total": 5000, "loss": 3.4684, "lr": 1.4291568024122847e-05, "elapsed_s": 7753.4, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4640, "total": 5000, "loss": 3.1763, "lr": 1.3532947258710903e-05, "elapsed_s": 7770.3, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4650, "total": 5000, "loss": 3.3249, "lr": 1.2794737676536993e-05, "elapsed_s": 7787.2, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4660, "total": 5000, "loss": 3.1367, "lr": 1.2076970251396591e-05, "elapsed_s": 7804.1, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4670, "total": 5000, "loss": 3.2675, "lr": 1.1379675099373487e-05, "elapsed_s": 7820.9, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4680, "total": 5000, "loss": 3.1999, "lr": 1.0702881477575589e-05, "elapsed_s": 7837.8, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4690, "total": 5000, "loss": 3.3739, "lr": 1.004661778290783e-05, "elapsed_s": 7854.7, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4700, "total": 5000, "loss": 3.4156, "lr": 9.410911550880418e-06, "elapsed_s": 7871.6, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4710, "total": 5000, "loss": 3.3658, "lr": 8.795789454453806e-06, "elapsed_s": 7888.5, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4720, "total": 5000, "loss": 3.3529, "lr": 8.20127730291903e-06, "elapsed_s": 7905.4, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4730, "total": 5000, "loss": 3.196, "lr": 7.627400040815413e-06, "elapsed_s": 7922.1, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4740, "total": 5000, "loss": 3.0614, "lr": 7.074181746883402e-06, "elapsed_s": 7938.9, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4750, "total": 5000, "loss": 3.3919, "lr": 6.541645633054649e-06, "elapsed_s": 7955.7, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4760, "total": 5000, "loss": 3.0491, "lr": 6.029814043477966e-06, "elapsed_s": 7972.7, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4770, "total": 5000, "loss": 3.1049, "lr": 5.538708453581786e-06, "elapsed_s": 7989.4, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4780, "total": 5000, "loss": 2.9078, "lr": 5.068349469173006e-06, "elapsed_s": 8006.3, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4790, "total": 5000, "loss": 3.0869, "lr": 4.618756825572612e-06, "elapsed_s": 8023.1, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4800, "total": 5000, "loss": 3.2467, "lr": 4.189949386787462e-06, "elapsed_s": 8039.9, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4810, "total": 5000, "loss": 3.3457, "lr": 3.781945144718857e-06, "elapsed_s": 8056.8, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4820, "total": 5000, "loss": 3.3106, "lr": 3.3947612184077047e-06, "elapsed_s": 8073.6, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4830, "total": 5000, "loss": 3.1333, "lr": 3.028413853316092e-06, "elapsed_s": 8090.5, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4840, "total": 5000, "loss": 3.213, "lr": 2.682918420645719e-06, "elapsed_s": 8107.3, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4850, "total": 5000, "loss": 3.2419, "lr": 2.3582894166930268e-06, "elapsed_s": 8124.1, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4860, "total": 5000, "loss": 3.383, "lr": 2.0545404622407395e-06, "elapsed_s": 8140.9, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4870, "total": 5000, "loss": 3.2947, "lr": 1.7716843019867646e-06, "elapsed_s": 8157.7, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4880, "total": 5000, "loss": 3.0135, "lr": 1.509732804009012e-06, "elapsed_s": 8174.5, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4890, "total": 5000, "loss": 3.2902, "lr": 1.2686969592676788e-06, "elapsed_s": 8191.3, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4900, "total": 5000, "loss": 3.1142, "lr": 1.0485868811441758e-06, "elapsed_s": 8208.1, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4910, "total": 5000, "loss": 3.1425, "lr": 8.494118050164645e-07, "elapsed_s": 8224.9, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4920, "total": 5000, "loss": 3.0703, "lr": 6.711800878718144e-07, "elapsed_s": 8241.6, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4930, "total": 5000, "loss": 3.1317, "lr": 5.138992079561367e-07, "elapsed_s": 8258.4, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4940, "total": 5000, "loss": 3.3207, "lr": 3.7757576446018073e-07, "elapsed_s": 8275.3, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4950, "total": 5000, "loss": 3.469, "lr": 2.6221547724253336e-07, "elapsed_s": 8292.1, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4960, "total": 5000, "loss": 3.239, "lr": 1.6782318658992157e-07, "elapsed_s": 8308.9, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4970, "total": 5000, "loss": 3.2138, "lr": 9.440285301370866e-08, "elapsed_s": 8325.7, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4980, "total": 5000, "loss": 3.0598, "lr": 4.1957557084082445e-08, "elapsed_s": 8342.5, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 4990, "total": 5000, "loss": 3.1931, "lr": 1.0489499300603279e-08, "elapsed_s": 8359.3, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+{"step": 5000, "total": 5000, "loss": 3.3141, "lr": 0.0, "elapsed_s": 8376.1, "s_per_step": 1.675, "peak_vram_gb": 13.67}
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=8) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+RESULT_JSON:{"backbone": "mistralai/Ministral-3-3B-Instruct-2512-BF16", "donor": "google/gemma-4-E2B-it", "stage": "2 (projector alignment)", "n_train": 20000, "batch_size": 4, "lr": 0.001, "steps": 5000, "seed": 1234, "subset_seed": 1234, "loss_first": 5.0548, "loss_last": 3.2039, "loss_window": 50, "eval_only": false, "non_finite_losses": 0, "train_min": 139.6, "s_per_step": 1.675, "samples_per_s": 2.39, "peak_vram_gb": 13.67, "load_s": 68.8, "params_M": {"language_model": 3429.0, "vision_tower": 167.4, "connector": 11.8}, "image_tokens": 256, "precision": "fp16 autocast + GradScaler, connector fp32", "python": "3.13.16", "torch": "2.11.0+cu130", "transformers": "5.20.1", "caption_samples": [{"image": "00216/002167679.jpg", "reference": "men's uag armour flee hoodie 1 color $ 74 99", "generated": "the new men's hoodie in black"}, {"image": "00318/003181256.jpg", "reference": "town in vernara on the italian riviery coast", "generated": "the old town of venice, italy"}, {"image": "00559/005591563.jpg", "reference": "screenshots zombies aten the zombie war", "generated": "the game is a game of the darkest dungeon"}, {"image": "00318/003185059.jpg", "reference": "a bottle of paste paint on a white background", "generated": "a bottle of a white liquid with a label that reads 'sulfur dioxide'"}, {"image": "00408/004088813.jpg", "reference": "a - cold - wall / cotton logo pull over hoodie", "generated": "the new black hoodie with the logo on the back"}, {"image": "00241/002412861.jpg", "reference": "hydraulic hydraulic tools parts rex pdb piston pump a4vp - 1bl4 - 31", "generated": "a close up of a water pump"}, {"image": "00391/003914278.jpg", "reference": "navy & white striped cotton pillow with cream stripes", "generated": "a red and white striped pillow with a white border"}, {"image": "00406/004066076.jpg", "reference": "a sign for the gym that reads paco man", "generated": "the logo for the movie the dark knight"}], "pope_subset": {"per_split": 100, "splits": {"random": {"n": 100, "accuracy": 81.0, "f1": 81.55, "yes_ratio": 49.0}, "popular": {"n": 100, "accuracy": 71.0, "f1": 72.38, "yes_ratio": 55.0}, "adversarial": {"n": 100, "accuracy": 66.0, "f1": 69.09, "yes_ratio": 60.0}}, "sample_answers": ["Yes", "No.", "Yes.", "No.", "Yes", "No."], "avg_f1": 74.34, "note": "after Stage 2 only (no visual instruction tuning)"}}
