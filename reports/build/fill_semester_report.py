@@ -35,6 +35,10 @@ def set_field(label, value):
         v.font.size = p.runs[0].font.size
 
 
+def delete(p):
+    p._p.getparent().remove(p._p)
+
+
 def remove_empty_between(start_p, end_p):
     el = start_p._p.getnext()
     while el is not None and el is not end_p._p:
@@ -143,13 +147,16 @@ h_details = find("Details of research work completed")
 h_gantt = find("Gantt Chart for MS Thesis Progress Report")
 h_goals = find("Goals/milestones set for the next semester")
 h_super = find("Supervisor’s Comments")
-remove_empty_between(find("(*attach your portal profile)"), h_details)
+portal = find("(*attach your portal profile)")
+remove_empty_between(portal, h_details)
+delete(portal)      # template instruction to the student; the profile is attached to the submission
 for h in (h_details, h_gantt, h_goals, h_super):
     h.paragraph_format.page_break_before = True
 
 # ---------------------------------------------------------------- research work completed
 note = find("Student to give brief account")
 remove_empty_between(note, h_gantt)
+delete(note)        # template instruction
 A = h_gantt   # insert everything before the Gantt heading
 para_before(A, "", after=2)
 para_before(A, "**Reporting period:** 17 August 2026 to December 2026 (Fall Semester 2026, first thesis semester). The "
@@ -223,7 +230,7 @@ if PILOT and PILOT.get("variants") and all("error" not in v for v in PILOT["vari
                   "the base (non-instruction-tuned) Qwen model that Stage 3 instruction tuning is intended to remove.")
     bullet_before(A, "The first caption test of variant C returned one repeated word. The cause was the test, not the "
                   "training: its one-token prompt made TinyLLaVA Factory skip the image. The test was corrected and "
-                  "repeated with the trained projector (Notebook 13).")
+                  "repeated with the trained projector.")
     bullet_before(A, f"Budget calibration: batch size 8 exceeded the 16 GB of the T4, so batch size {PILOT['batch_size']} is "
                   f"used. At the measured speed the full 558k-pair corpus needs about {ra['projected_hours_full_558k']:.0f} "
                   f"GPU-hours per run ({ra['projected_hours_full_558k'] * 100000 / 558128:.1f} per 100k pairs) for variant A and "
@@ -238,8 +245,16 @@ else:
                   "variants A and C; results will be added before the progress presentation.")
 
 para_before(A, "6. Literature review", 11.5, bold=True, keep=True)
-bullet_before(A, "The review of small language models, vision-language architectures, efficient adaptation and "
-              "hallucination evaluation (proposal Section 3) is being extended into thesis Chapter 2.")
+bullet_before(A, "The review of the proposal (Section 3: small language models, vision-language architectures, efficient "
+              "adaptation, hallucination evaluation) is being extended into thesis Chapter 2 following a written review "
+              "protocol: search strings for eight databases, inclusion criteria for 2021-2027, and backward and forward "
+              "snowballing from the closest related work.")
+bullet_before(A, "A reading list of 76 papers has been compiled, 24 of them new since the proposal. The most important "
+              "additions are four controlled design-space studies of vision-language models (Prismatic VLMs, Idefics2, MM1, "
+              "Cambrian-1), which measure how much the vision encoder and the language backbone each contribute and are the "
+              "closest related work to research questions 1 and 2, and the technical reports of the screened candidates.")
+bullet_before(A, "Planned: reading in December and January, section drafts from mid-January, and the full chapter draft "
+              "to the supervisors by 21 February 2027.")
 
 # ---------------------------------------------------------------- Gantt chart
 legend_tbl, old = LEGEND, OLD_GANTT
@@ -300,6 +315,7 @@ para_before(h_goals, "Deviations: Cycle 0 ended about three weeks late because t
 # ---------------------------------------------------------------- goals for next semester
 note2 = find("Should be mentioned in consultation")
 remove_empty_between(note2, h_super)
+delete(note2)       # template instruction
 G = h_super
 para_before(G, "", after=2)
 para_before(G, "Spring Semester 2027 covers the Development, Testing and Write-up phases of the approved proposal:", after=6)
