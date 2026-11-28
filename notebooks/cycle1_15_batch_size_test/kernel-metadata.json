@@ -1,0 +1,19 @@
+{
+  "id": "muhammadharissaeed/mslm-cycle1-15-batch-size-test",
+  "title": "MSLM Cycle1 15 - Batch Size Test",
+  "code_file": "cycle1_15_batch_size_test.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -32,6 +32,7 @@ p.add_argument("--seed", type=int, default=1234)
 p.add_argument("--subset-seed", type=int, default=1234, help="same subset for every variant and seed")
 p.add_argument("--device", default="cuda")
 p.add_argument("--workers", type=int, default=2)
+p.add_argument("--grad-ckpt", action="store_true", help="gradient checkpointing in the language model (larger batch)")
 p.add_argument("--log-every", type=int, default=10)
 p.add_argument("--save-every", type=int, default=250)
 p.add_argument("--connector", default=None, help="trained connector.pt: skip training, run the evaluation only")
@@ -90,6 +91,11 @@ model.connector.float()
 model.requires_grad_(False)
 model.connector.requires_grad_(True)
 model.eval()   # frozen parts stay in eval mode; the connector has no dropout or normalisation
+if a.grad_ckpt:
+    # Recompute decoder activations in the backward pass instead of storing them. transformers only checkpoints
+    # in training mode; the decoders have no dropout (attention_dropout 0), so train mode changes nothing else
+    model.language_model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.language_model.train()
 load_s = round(time.time() - t0, 1)
 tok = model.tokenizer
 params = [x for x in model.connector.parameters() if x.requires_grad]
@@ -170,7 +176,7 @@ while step < total:
     ids, labels, mask, images = next(it)
     ids, labels, mask, images = ids.to(a.device), labels.to(a.device), mask.to(a.device), images.to(a.device)
     with torch.autocast("cuda", dtype=torch.float16, enabled=CUDA):
-        loss = model(input_ids=ids, attention_mask=mask, labels=labels, images=images).loss
+        loss = model(input_ids=ids, attention_mask=mask, labels=labels, images=images, use_cache=False).loss
     if not torch.isfinite(loss):
         non_finite += 1
         opt.zero_grad(set_to_none=True)
@@ -203,11 +209,12 @@ summary = {"backbone": backbone, "donor": donor, "stage": "2 (projector alignmen
            "s_per_step": round(train_s / max(1, step), 3), "samples_per_s": round(step * a.batch_size / max(train_s, 1e-9), 2),
            "peak_vram_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2) if CUDA else None,
            "load_s": load_s, "params_M": n_params, "image_tokens": None,
-           "precision": "fp16 autocast + GradScaler, connector fp32",
+           "precision": "fp16 autocast + GradScaler, connector fp32", "grad_ckpt": a.grad_ckpt,
            "python": sys.version.split()[0], "torch": torch.__version__, "transformers": transformers.__version__}
 
 
 # ---- evaluation: caption samples on held-out pairs, small POPE subset ----
+model.eval()
 def generate(input_ids, image, n):
     with torch.inference_mode(), torch.autocast("cuda", dtype=torch.float16, enabled=CUDA):
         if len(input_ids) == 1:
