@@ -12,7 +12,7 @@ __pycache__/
 notebooks/*/kaggle_latest.ipynb
 
 # Office lock files
-~$*.docx
+~$*
 
 # Trained weights (kept on disk and in the Kaggle notebook output)
 *.pt
