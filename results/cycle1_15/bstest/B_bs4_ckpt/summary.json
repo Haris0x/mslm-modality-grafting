@@ -1,0 +1,33 @@
+{
+  "backbone": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+  "donor": "google/gemma-4-E2B-it",
+  "stage": "2 (projector alignment)",
+  "n_train": 2000,
+  "batch_size": 4,
+  "lr": 0.001,
+  "steps": 30,
+  "seed": 1234,
+  "subset_seed": 1234,
+  "loss_first": 9.5329,
+  "loss_last": 4.3248,
+  "loss_window": 7,
+  "eval_only": false,
+  "non_finite_losses": 0,
+  "train_min": 1.1,
+  "s_per_step": 2.221,
+  "samples_per_s": 1.8,
+  "peak_vram_gb": 9.45,
+  "load_s": 77.3,
+  "params_M": {
+    "language_model": 3429.0,
+    "vision_tower": 167.4,
+    "connector": 11.8
+  },
+  "image_tokens": null,
+  "precision": "fp16 autocast + GradScaler, connector fp32",
+  "grad_ckpt": true,
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.1",
+  "caption_samples": []
+}

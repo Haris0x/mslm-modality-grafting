@@ -237,8 +237,13 @@ if PILOT and PILOT.get("variants") and all("error" not in v for v in PILOT["vari
                   + (f"about {v['B']['projected_hours_full_558k']:.0f} for variant B, whose encoder is slower. " if "B" in v else "") +
                   "For the nine "
                   "planned runs (three variants x three seeds) this is too much for the 30 GPU-hours per week quota, so the "
-                  "first de-scoping step of the proposal (half of the Stage 2 corpus) is expected to be applied; gradient "
-                  "checkpointing will be tested to restore a larger batch.")
+                  "first de-scoping step of the proposal (half of the Stage 2 corpus) is expected to be applied.")
+    bullet_before(A, "Gradient checkpointing was tested as a way to fit a larger batch (30 training steps per setting, all "
+                  "three variants). It lowers peak memory at batch size 4 from 12.7-13.4 GB to 9.5-9.9 GB, but the "
+                  "recomputation reduces throughput by 22-30%, and batch size 8 with checkpointing is still slower per "
+                  "image-caption pair than batch size 4 without it (variant B: 1.98 against 2.54 pairs/s; variant C: 3.11 "
+                  "against 4.79 pairs/s). Batch size 16 ran out of memory. Stage 2 therefore keeps batch size 4 without "
+                  "checkpointing, and the budget estimate above stands.")
 else:
     bullet_before(A, "A training script for Stage 2 (projector-only alignment, fp16 mixed precision, resumable) was written "
                   "and tested. The pilot run on a 20,000-pair subset of the LLaVA-Pretrain caption corpus is in progress for "

@@ -1,0 +1,6 @@
+{"step": 5, "total": 30, "loss": 7.7716, "lr": 0.0009537877098354786, "elapsed_s": 14.2, "s_per_step": 2.832, "peak_vram_gb": 12.95}
+{"step": 10, "total": 30, "loss": 4.8225, "lr": 0.0007805935326811913, "elapsed_s": 19.0, "s_per_step": 1.897, "peak_vram_gb": 13.04}
+{"step": 15, "total": 30, "loss": 4.6526, "lr": 0.0005270694542927088, "elapsed_s": 23.9, "s_per_step": 1.592, "peak_vram_gb": 13.05}
+{"step": 20, "total": 30, "loss": 4.1123, "lr": 0.000265795779650105, "elapsed_s": 28.8, "s_per_step": 1.441, "peak_vram_gb": 13.05}
+{"step": 25, "total": 30, "loss": 4.3962, "lr": 7.157141191620536e-05, "elapsed_s": 33.9, "s_per_step": 1.355, "peak_vram_gb": 13.12}
+{"step": 30, "total": 30, "loss": 4.1724, "lr": 0.0, "elapsed_s": 38.9, "s_per_step": 1.296, "peak_vram_gb": 13.12}

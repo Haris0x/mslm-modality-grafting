@@ -406,7 +406,7 @@ if PILOT:
         "Loss falls steadily with no non-finite values: **the grafting pipeline converges on the T4**." if all(x.get("converged") for x in v.values())
         else "Convergence result per variant is shown in the table.",
         "All three variants write relevant captions for held-out images. On POPE, A and B answer yes/no in balance; C says \"yes\" to everything (base-model bias, expected to go with Stage 3).",
-        f"Budget: **{per100k:.1f} GPU-hours per 100k pairs**, about {ra['projected_hours_full_558k']:.0f} h for the full corpus per run (A; B is slower): half corpus likely for the nine runs.",
+        f"Budget: **{per100k:.1f} GPU-hours per 100k pairs**, about {ra['projected_hours_full_558k']:.0f} h for the full corpus per run (A; B is slower): half corpus likely for the nine runs. Gradient checkpointing saves ~3.5 GB but is 22-30% slower, so batch 4 is kept.",
         "~*300-question POPE subset after Stage 2 only (before instruction tuning).",
     ], size=12.5, gap=5)
 else:

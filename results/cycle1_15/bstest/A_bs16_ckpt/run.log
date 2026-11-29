@@ -1,0 +1,43 @@
+[transformers] TinyLlavaForConditionalGeneration has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+[transformers] The tokenizer you are loading from 'mistralai/Ministral-3-3B-Instruct-2512-BF16' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading donor VLM mistralai/Ministral-3-3B-Instruct-2512-BF16 (torch.float16)
+Loading weights:   0%|          | 0/458 [00:00<?, ?it/s]Loading weights:   0%|          | 1/458 [00:12<1:36:41, 12.69s/it]Loading weights:  19%|█▉        | 89/458 [00:12<00:37,  9.74it/s] Loading weights:  28%|██▊       | 129/458 [00:17<00:35,  9.34it/s]Loading weights:  32%|███▏      | 146/458 [00:18<00:30, 10.21it/s]Loading weights:  34%|███▍      | 156/458 [00:20<00:32,  9.25it/s]Loading weights:  36%|███▌      | 163/458 [00:20<00:28, 10.30it/s]Loading weights:  37%|███▋      | 170/458 [00:21<00:29,  9.83it/s]Loading weights:  38%|███▊      | 175/458 [00:22<00:31,  8.91it/s]Loading weights:  40%|███▉      | 183/458 [00:23<00:31,  8.87it/s]Loading weights:  42%|████▏     | 192/458 [00:23<00:29,  9.17it/s]Loading weights:  43%|████▎     | 199/458 [00:24<00:22, 11.43it/s]Loading weights:  44%|████▍     | 203/458 [00:24<00:27,  9.33it/s]Loading weights:  46%|████▌     | 210/458 [00:25<00:28,  8.85it/s]Loading weights:  48%|████▊     | 219/458 [00:26<00:25,  9.23it/s]Loading weights:  48%|████▊     | 221/458 [00:26<00:24,  9.71it/s]Loading weights:  50%|████▉     | 228/458 [00:27<00:24,  9.38it/s]Loading weights:  50%|█████     | 230/458 [00:27<00:22,  9.98it/s]Loading weights:  52%|█████▏    | 238/458 [00:27<00:16, 13.74it/s]Loading weights:  56%|█████▌    | 257/458 [00:28<00:07, 28.12it/s]Loading weights:  58%|█████▊    | 266/458 [00:28<00:05, 34.13it/s]Loading weights:  60%|██████    | 275/458 [00:28<00:04, 39.13it/s]Loading weights:  62%|██████▏   | 284/458 [00:28<00:03, 44.67it/s]Loading weights:  64%|██████▍   | 293/458 [00:28<00:03, 49.87it/s]Loading weights:  66%|██████▌   | 302/458 [00:28<00:02, 55.55it/s]Loading weights:  68%|██████▊   | 311/458 [00:28<00:02, 55.12it/s]Loading weights:  70%|██████▉   | 320/458 [00:29<00:02, 59.20it/s]Loading weights:  72%|███████▏  | 329/458 [00:29<00:02, 61.62it/s]Loading weights:  74%|███████▍  | 338/458 [00:29<00:01, 63.49it/s]Loading weights:  76%|███████▌  | 347/458 [00:29<00:01, 66.88it/s]Loading weights:  78%|███████▊  | 356/458 [00:29<00:01, 64.98it/s]Loading weights:  80%|███████▉  | 365/458 [00:29<00:01, 65.00it/s]Loading weights:  82%|████████▏ | 374/458 [00:29<00:01, 66.57it/s]Loading weights:  84%|████████▎ | 383/458 [00:29<00:01, 67.60it/s]Loading weights:  86%|████████▌ | 392/458 [00:30<00:00, 68.12it/s]Loading weights:  88%|████████▊ | 401/458 [00:30<00:00, 68.29it/s]Loading weights:  90%|████████▉ | 410/458 [00:30<00:00, 66.87it/s]Loading weights:  91%|█████████▏| 419/458 [00:30<00:00, 66.97it/s]Loading weights:  93%|█████████▎| 428/458 [00:30<00:00, 62.68it/s]Loading weights:  95%|█████████▌| 437/458 [00:30<00:00, 68.84it/s]Loading weights:  97%|█████████▋| 446/458 [00:30<00:00, 66.58it/s]Loading weights: 100%|█████████▉| 456/458 [00:31<00:00, 73.21it/s]Loading weights: 100%|██████████| 458/458 [00:31<00:00, 14.76it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Harvested language model Ministral3Model from mistralai/Ministral-3-3B-Instruct-2512-BF16
+loading language model from  mistralai/Ministral-3-3B-Instruct-2512-BF16
+Loading donor VLM google/paligemma2-3b-pt-224 (torch.float16)
+Loading weights:   0%|          | 0/727 [00:00<?, ?it/s]Loading weights:   0%|          | 1/727 [00:17<3:32:11, 17.54s/it]Loading weights:  32%|███▏      | 234/727 [00:18<00:27, 18.23it/s]Loading weights:  38%|███▊      | 278/727 [00:20<00:24, 18.10it/s]Loading weights:  41%|████      | 299/727 [00:20<00:21, 20.30it/s]Loading weights:  44%|████▎     | 317/727 [00:20<00:17, 22.97it/s]Loading weights:  46%|████▌     | 333/727 [00:20<00:15, 26.06it/s]Loading weights:  48%|████▊     | 348/727 [00:21<00:12, 30.00it/s]Loading weights:  50%|█████     | 365/727 [00:21<00:10, 35.75it/s]Loading weights:  52%|█████▏    | 381/727 [00:21<00:08, 43.07it/s]Loading weights:  54%|█████▍    | 396/727 [00:21<00:06, 50.99it/s]Loading weights:  57%|█████▋    | 411/727 [00:21<00:05, 57.91it/s]Loading weights:  59%|█████▊    | 427/727 [00:21<00:04, 68.35it/s]Loading weights:  61%|██████    | 443/727 [00:21<00:03, 77.22it/s]Loading weights:  63%|██████▎   | 459/727 [00:21<00:03, 86.18it/s]Loading weights:  65%|██████▌   | 475/727 [00:22<00:02, 96.75it/s]Loading weights:  68%|██████▊   | 491/727 [00:22<00:02, 104.46it/s]Loading weights:  70%|██████▉   | 507/727 [00:22<00:01, 110.76it/s]Loading weights:  72%|███████▏  | 523/727 [00:22<00:01, 115.93it/s]Loading weights:  74%|███████▍  | 539/727 [00:22<00:01, 121.23it/s]Loading weights:  76%|███████▋  | 555/727 [00:22<00:01, 125.27it/s]Loading weights:  79%|███████▊  | 571/727 [00:22<00:01, 125.94it/s]Loading weights:  81%|████████  | 587/727 [00:22<00:01, 129.00it/s]Loading weights:  83%|████████▎ | 603/727 [00:23<00:00, 132.90it/s]Loading weights:  85%|████████▌ | 619/727 [00:23<00:00, 126.35it/s]Loading weights:  87%|████████▋ | 635/727 [00:23<00:00, 126.90it/s]Loading weights:  92%|█████████▏| 667/727 [00:23<00:00, 139.36it/s]Loading weights:  94%|█████████▍| 683/727 [00:23<00:00, 139.13it/s]Loading weights:  96%|█████████▌| 699/727 [00:23<00:00, 137.47it/s]Loading weights:  98%|█████████▊| 715/727 [00:23<00:00, 139.69it/s]Loading weights: 100%|██████████| 727/727 [00:23<00:00, 30.46it/s] 
+Harvested vision tower SiglipVisionModel from google/paligemma2-3b-pt-224
+loaded mistralai/Ministral-3-3B-Instruct-2512-BF16 + google/paligemma2-3b-pt-224 in 75.2s | params M {'language_model': 3429.0, 'vision_tower': 412.4, 'connector': 13.0}
+Traceback (most recent call last):
+  File "/kaggle/working/harness/pilot_align.py", line 185, in <module>
+    scaler.scale(loss).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.20 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.76 GiB is free. Including non-PyTorch memory, this process has 12.79 GiB memory in use. Of the allocated memory 12.42 GiB is allocated by PyTorch, and 248.24 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

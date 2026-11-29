@@ -70,7 +70,7 @@ add(S4, 3, "Sanh et al., DistilBERT", 2019, "NeurIPS workshop", "48", "Distillat
 add(S4, 3, "Gu et al., MiniLLM", 2024, "ICLR", "49", "Distillation (background)")
 add(S4, 3, "Xu et al., Survey on knowledge distillation of LLMs", 2024, "arXiv", "50", "Distillation (background)")
 add(S4, 2, "Micikevicius et al., Mixed precision training", 2018, "ICLR", "new", "fp16 + loss scaling used on the T4")
-add(S4, 2, "Chen et al., Training deep nets with sublinear memory cost (gradient checkpointing)", 2016, "arXiv", "new", "Memory-saving method tested in Notebook 15")
+add(S4, 2, "Chen et al., Training deep nets with sublinear memory cost (gradient checkpointing)", 2016, "arXiv", "new", "Memory-saving method tested in the pilot; too slow on the T4")
 add(S5, 2, "Hendrycks et al., MMLU", 2021, "ICLR", "41", "Stage 1 language screening")
 add(S5, 3, "Cobbe et al., GSM8K", 2021, "arXiv", "42", "Language benchmark")
 add(S5, 3, "Zellers et al., HellaSwag", 2019, "ACL", "43", "Language benchmark")
@@ -186,8 +186,8 @@ bullet("The screened candidates are Gemma 4 E2B, Ministral 3 3B, Qwen2.5-3B and 
 bullet("Four controlled design-space studies (Prismatic VLMs, Idefics2, MM1, Cambrian-1) ask how much the vision "
        "encoder and the backbone each contribute. They are the closest related work to RQ1 and RQ2 and are missing "
        "from the proposal; the review must state clearly how this thesis differs from them.")
-bullet("The training setup now depends on fp16 mixed precision and (possibly) gradient checkpointing on the T4; "
-       "these are cited briefly where the method is described.")
+bullet("The training setup now depends on fp16 mixed precision on the T4; gradient checkpointing was tested "
+       "and rejected (22-30% slower). Both are cited briefly where the method is described.")
 bullet("Pilot findings that link to the literature: the base Qwen model answering \"yes\" to every POPE question "
        "(language prior, POPE paper) and the slower Gemma 4 encoder (efficiency literature).")
 
