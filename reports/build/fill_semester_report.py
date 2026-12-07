@@ -6,7 +6,11 @@ in the template's style (planned / actual rows, half-month columns, August 2026 
 """
 import copy, json, os, sys
 from docx import Document
-from docx.enum.text import WD_BREAK
+from docx.enum.section import WD_ORIENT
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_BREAK, WD_ALIGN_PARAGRAPH
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from refs import Refs, JOURNAL
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, Inches, RGBColor
@@ -17,6 +21,7 @@ doc = Document(TEMPLATE)
 OLD_GANTT, LEGEND = doc.tables[0]._tbl, doc.tables[1]   # captured before any table is inserted
 P = doc.paragraphs
 FONT = "Times New Roman"
+R = Refs()
 
 
 def find(text):
@@ -61,11 +66,14 @@ def add_runs(p, text, size=11, bold=None):
     return p
 
 
-def para_before(anchor, text="", size=11, bold=None, after=4, indent=None, hanging=None, keep=False):
+def para_before(anchor, text="", size=11, bold=None, after=4, indent=None, hanging=None, keep=False, justify=None):
     p = anchor.insert_paragraph_before()
     add_runs(p, text, size, bold)
     f = p.paragraph_format
     f.space_after, f.space_before = Pt(after), Pt(0)
+    f.line_spacing = 1.05
+    if justify if justify is not None else not bold:
+        f.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     if indent is not None:
         f.left_indent = Inches(indent)
     if hanging is not None:
@@ -108,19 +116,71 @@ def cell_text(cell, text, size=8, bold=False, center=False, font="Book Antiqua")
         p.alignment = 1
 
 
-def simple_table(anchor, header, rows, widths, size=9.5):
+def cell_margins(table, top=40, side=80):
+    tblPr = table._tbl.tblPr
+    m = OxmlElement("w:tblCellMar")
+    for edge, v in (("top", top), ("left", side), ("bottom", top), ("right", side)):
+        e = OxmlElement(f"w:{edge}"); e.set(qn("w:w"), str(v)); e.set(qn("w:type"), "dxa"); m.append(e)
+    tblPr.append(m)
+
+
+def repeat_header(row):
+    trPr = row._tr.get_or_add_trPr()
+    h = OxmlElement("w:tblHeader"); h.set(qn("w:val"), "true"); trPr.append(h)
+
+
+TABLE_NO = [0]
+
+
+def caption_before(anchor, text):
+    TABLE_NO[0] += 1
+    para_before(anchor, f"**Table {TABLE_NO[0]}:** {text}", 10, after=3, keep=True, justify=False)
+    return TABLE_NO[0]
+
+
+def simple_table(anchor, header, rows, widths, size=9.5, caption=None, center_cols=(), markup=False):
+    if caption:
+        caption_before(anchor, caption)
     t = doc.add_table(rows=1 + len(rows), cols=len(header))
     borders(t)
+    cell_margins(t)
     t.autofit = False
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    repeat_header(t.rows[0])
     for ri, row in enumerate([header] + rows):
         for ci, val in enumerate(row):
             c = t.cell(ri, ci)
             c.width = Inches(widths[ci])
-            cell_text(c, str(val), size, bold=(ri == 0), font=FONT)
+            if markup and ri:
+                p = c.paragraphs[0]
+                add_runs(p, str(val), size)
+                p.paragraph_format.space_after = Pt(0)
+            else:
+                cell_text(c, str(val), size, bold=(ri == 0), font=FONT, center=(ri == 0 or ci in center_cols))
             if ri == 0:
                 shade(c, "D9D9D9")
     anchor._p.addprevious(t._tbl)
     return t
+
+
+def section_break_before(anchor, landscape):
+    """End the current section just before `anchor`; the section that ends here gets the given orientation."""
+    p = anchor.insert_paragraph_before()
+    p.paragraph_format.space_after = Pt(0)
+    body_sect = doc.sections[-1]._sectPr
+    sp = copy.deepcopy(body_sect)
+    pgSz = sp.find(qn("w:pgSz"))
+    w, h = int(pgSz.get(qn("w:w"))), int(pgSz.get(qn("w:h")))
+    if landscape:
+        pgSz.set(qn("w:w"), str(max(w, h))); pgSz.set(qn("w:h"), str(min(w, h))); pgSz.set(qn("w:orient"), "landscape")
+    else:
+        pgSz.set(qn("w:w"), str(min(w, h))); pgSz.set(qn("w:h"), str(max(w, h)))
+        pgSz.attrib.pop(qn("w:orient"), None)
+    for t in sp.findall(qn("w:type")):
+        sp.remove(t)
+    ty = OxmlElement("w:type"); ty.set(qn("w:val"), "nextPage"); sp.insert(0, ty)
+    p._p.get_or_add_pPr().append(sp)
+    return p
 
 
 # ---------------------------------------------------------------- cover fields
@@ -159,14 +219,16 @@ remove_empty_between(note, h_gantt)
 delete(note)        # template instruction
 A = h_gantt   # insert everything before the Gantt heading
 para_before(A, "", after=2)
-para_before(A, "**Reporting period:** 17 August 2026 to December 2026 (Fall Semester 2026, first thesis semester). The "
+para_before(A, "**Reporting period:** 17 August 2026 to 15 December 2026 (Fall Semester 2026, first thesis semester). The "
             "thesis builds a small vision-language model by modality grafting: the vision encoder of one small "
             "vision-language model (donor) is attached to a separate small language model (backbone) through a newly "
-            "trained two-layer MLP projector, with donors and backbones chosen by benchmark screening. All experiments "
+            f"trained two-layer MLP projector {R.cite('llava', 'llava15')}, with donors and backbones chosen by benchmark "
+            f"screening. Small language models are the setting of the base survey {R.cite('wang_slm')}. All experiments "
             "run on free-tier Kaggle T4 GPUs (2 x 16 GB). Work followed the spiral cycles of the approved proposal.", after=6)
 
 para_before(A, "1. Cycle 0: feasibility and toolchain check (completed)", 11.5, bold=True, keep=True)
-bullet_before(A, "TinyLLaVA Factory, Transformers, PEFT (LoRA) and bitsandbytes (4-bit, QLoRA) verified on the T4; fp16 "
+bullet_before(A, f"TinyLLaVA Factory {R.cite('tinyllava')}, Transformers, PEFT (LoRA {R.cite('lora')}) and bitsandbytes "
+              f"(4-bit, QLoRA {R.cite('qlora')}) verified on the T4; fp16 "
               "mixed-precision training shown stable (the T4 has no native bf16).")
 bullet_before(A, "Twelve candidate models profiled for memory, time-to-first-token and decoding speed. On the "
               "co-supervisor's advice the pool was widened to recent releases (Gemma 4, Ministral 3, Mistral 7B), which "
@@ -176,8 +238,8 @@ bullet_before(A, "Candidates selected: vision donors Gemma 4 E2B, Ministral 3 3B
               "and TinyLLaVA-3.1B.")
 
 para_before(A, "2. Evaluation harness built and validated (completed)", 11.5, bold=True, keep=True)
-bullet_before(A, "Text side (lm-evaluation-harness, 5-shot MMLU): Qwen2.5-3B reproduced at **65.65** against the published "
-              "65.6. Vision side (POPE object-hallucination benchmark, 8,910 questions): TinyLLaVA-3.1B reproduced at "
+bullet_before(A, f"Text side (lm-evaluation-harness, 5-shot MMLU {R.cite('mmlu')}): Qwen2.5-3B reproduced at **65.65** against the published "
+              f"65.6. Vision side (POPE object-hallucination benchmark {R.cite('pope')}, 8,910 questions): TinyLLaVA-3.1B reproduced at "
               "average F1 **86.25** against the published 87.2. Both are within the 2-point tolerance set in advance.")
 bullet_before(A, "A version-controlled repository holds all notebooks, harness scripts, model configurations and results; "
               "notebooks are pushed to Kaggle and results retrieved automatically, with software versions recorded in "
@@ -193,12 +255,13 @@ bullet_before(A, "The Factory was extended to transformers 5.x and to Gemma 4, M
 
 para_before(A, "4. Stage 1 screening (completed 26 October, ahead of the planned 15 October - 30 November window)", 11.5,
             bold=True, keep=True)
-simple_table(A, ["Language backbone", "MMLU (5-shot)", "", "Vision-language model", "POPE avg. F1"], [
-    ["Ministral 3 3B", "69.63", "", "Qwen2.5-VL-3B (baseline)", "86.16"],
-    ["Qwen2.5-3B Instruct / base", "66.37 / 65.65", "", "PaliGemma 2 3B (SigLIP)", "85.92"],
-    ["Mistral 7B v0.3 (4-bit)", "61.22", "", "Gemma 4 E2B", "84.50"],
-    ["Gemma 4 E2B", "48.42", "", "Ministral 3 3B (Pixtral)", "80.19"],
-], [1.95, 1.1, 0.15, 2.2, 1.1])
+simple_table(A, ["Rank", "Language backbone", "MMLU, 5-shot (%)", "Vision-language model", "POPE avg. F1 (%)"], [
+    ["1", "Ministral 3 3B", "69.63", f"Qwen2.5-VL-3B {R.cite('qwen25vl')} (baseline)", "86.16"],
+    ["2", "Qwen2.5-3B Instruct / base", "66.37 / 65.65", f"PaliGemma 2 3B {R.cite('paligemma')} (SigLIP)", "85.92"],
+    ["3", "Mistral 7B v0.3 (4-bit)", "61.22", "Gemma 4 E2B", "84.50"],
+    ["4", "Gemma 4 E2B", "48.42", "Ministral 3 3B (Pixtral)", "80.19"],
+], [0.5, 1.9, 1.15, 2.25, 1.1], caption="Stage 1 screening results (language backbones ranked by MMLU; vision-language "
+   "models ranked by POPE).", center_cols=(0, 2, 4))
 para_before(A, "", after=2)
 bullet_before(A, "Following the ablation design of the proposal (Table 5), the screening fixes the variants to be trained: "
               "**A** = SigLIP + Ministral 3 (top-ranked pair), **B** = Gemma 4 vision encoder + Ministral 3 (runner-up "
@@ -214,15 +277,20 @@ if PILOT and PILOT.get("variants") and all("error" not in v for v in PILOT["vari
     bullet_before(A, f"The projector was trained for one epoch on a fixed {PILOT['n_train']:,}-pair subset of the "
                   f"LLaVA-Pretrain caption corpus (batch size {PILOT['batch_size']}, fp16 mixed precision), with the "
                   "encoder and backbone frozen, for all three ablation variants under identical settings.")
+    rows = []
     for tag in ("A", "B", "C"):
         if tag in v:
             r = v[tag]
             pope = r.get("pope_subset", {}).get("avg_f1")
-            bullet_before(A, f"{desc[tag][0].upper() + desc[tag][1:]}: training loss fell from **{r['loss_first']:.2f}** to "
-                          f"**{r['loss_last']:.2f}** with {r['non_finite_losses']} non-finite losses; {r['s_per_step']:.2f} s "
-                          f"per step ({r['samples_per_s']:.1f} pairs/s), peak GPU memory {r['peak_vram_gb']} GB; "
-                          f"{r['train_min']:.0f} minutes in total"
-                          + (f"; POPE subset (300 questions, before Stage 3) average F1 {pope}." if pope is not None else "."))
+            rows.append([desc[tag].replace("variant ", ""), f"{r['loss_first']:.2f} → {r['loss_last']:.2f}",
+                         str(r["non_finite_losses"]), f"{r['s_per_step']:.2f} ({r['samples_per_s']:.1f})",
+                         f"{r['peak_vram_gb']}", f"{r['train_min']:.0f}", f"{pope}" if pope is not None else "–"])
+    para_before(A, "", after=2)
+    simple_table(A, ["Variant", "Training loss (start → end)", "Non-finite losses", "s / step (pairs / s)",
+                     "Peak GPU memory (GB)", "Time (min)", "POPE subset F1 (%)"], rows,
+                 [1.9, 1.0, 0.7, 0.9, 0.8, 0.6, 0.8], caption="Pilot Stage 2 alignment on 20,000 pairs (POPE subset: 300 "
+                 "questions, before Stage 3 instruction tuning).", center_cols=(1, 2, 3, 4, 5, 6))
+    para_before(A, "", after=2)
     ra = v.get("A", next(iter(v.values())))
     bullet_before(A, "Generation check after alignment: all three variants produce relevant captions for held-out images "
                   "(for a striped pillow, variant C wrote \"a navy and white striped throw pillow\"). On the POPE subset "
@@ -254,12 +322,37 @@ bullet_before(A, "The review of the proposal (Section 3: small language models, 
               "adaptation, hallucination evaluation) is being extended into thesis Chapter 2 following a written review "
               "protocol: search strings for eight databases, inclusion criteria for 2021-2027, and backward and forward "
               "snowballing from the closest related work.")
-bullet_before(A, "A reading list of 76 papers has been compiled, 24 of them new since the proposal. The most important "
+bullet_before(A, "A reading list of 94 papers has been compiled, 42 of them new since the proposal (including the journal articles below). Key "
               "additions are four controlled design-space studies of vision-language models (Prismatic VLMs, Idefics2, MM1, "
               "Cambrian-1), which measure how much the vision encoder and the language backbone each contribute and are the "
               "closest related work to research questions 1 and 2, and the technical reports of the screened candidates.")
+pubs = sorted({p["publisher"] for p in JOURNAL})
+bullet_before(A, f"On the co-supervisor's advice, {len(JOURNAL)} recent journal articles ({min(p['year'] for p in JOURNAL)}-"
+              f"{max(p['year'] for p in JOURNAL)}; {', '.join(pubs[:-1])} and {pubs[-1]}) were reviewed in a structured table "
+              f"(Table {TABLE_NO[0] + 1}): reference, year, proposed methodology, model or technique, dataset, key findings and "
+              "limitations. Every citation was checked against the publisher's record (Crossref DOI).")
+bullet_before(A, "Synthesis: efficient designs compress visual tokens or shrink the model but fix the vision encoder and "
+              "language model by design; hallucination studies mostly evaluate 7B models with training-free fixes; efficient "
+              "adaptation work (QLoRA, distillation, quantization) reports accuracy and memory but rarely hallucination. No "
+              "study selects the components of a small VLM by benchmark and measures accuracy, hallucination and cost "
+              "together, which is the gap this thesis addresses.")
 bullet_before(A, "Planned: reading in December and January, section drafts from mid-January, and the full chapter draft "
               "to the supervisors by 21 February 2027.")
+
+# literature table on landscape pages, then the reference list
+section_break_before(A, landscape=False)
+caption_before(A, "Literature review of recent journal articles on small and efficient vision-language models.")
+lit_rows = [[f"{p['short']} {R.cite(p['key'])}\n{p['venue']}", str(p["year"]), p["methodology"], p["model_technique"],
+             p["dataset"], p["key_findings"], p["limitations"]] for p in JOURNAL]
+lt = simple_table(A, ["Reference", "Year", "Proposed methodology", "Model / technique", "Dataset", "Key findings",
+                      "Limitations"], [[c.replace("\n", " – ") if i == 0 else c for i, c in enumerate(r)] for r in lit_rows],
+                  [1.35, 0.45, 1.55, 1.2, 1.2, 1.7, 1.55], size=8.5, center_cols=(1,))
+para_before(A, "* Limitation assessed by the author relative to small vision-language models on constrained hardware; the "
+            "others are stated in the papers.", 9, after=0)
+section_break_before(A, landscape=True)
+para_before(A, "References", 11.5, bold=True, keep=True, after=4)
+for line in R.listing():
+    para_before(A, line, 9.5, after=2, indent=0.4, hanging=0.4, justify=False)
 
 # ---------------------------------------------------------------- Gantt chart
 legend_tbl, old = LEGEND, OLD_GANTT
@@ -335,7 +428,7 @@ simple_table(G, ["Goal / milestone", "Planned period", "Deliverable"], [
     ["Trade-off and error analysis", "20 Apr - 10 May 2027", "Thesis Ch. 6"],
     ["Thesis write-up, revision and formatting", "1 Mar - 25 May 2027", "Complete thesis draft"],
     ["Thesis report submission", "28 May 2027", "Milestone"],
-], [3.55, 1.35, 1.75], size=10)
+], [3.55, 1.35, 1.75], size=10, caption="Goals and milestones for Spring Semester 2027.")
 para_before(G, "", after=4)
 para_before(G, "If the schedule slips, scope is reduced in the order fixed in the proposal: halve the Stage 2 corpus, drop "
             "variant C, drop Stage 4, reduce the candidate pools to two models. Variants A and B and the hallucination "

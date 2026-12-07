@@ -100,6 +100,15 @@ add(SM, 2, "Wohlin, Guidelines for snowballing in systematic literature studies"
 add(SM, 3, "Keshav, How to read a paper", 2007, "ACM SIGCOMM CCR", "new", "Three-pass reading method")
 add(SM, 3, "Weihrich, The TOWS matrix; Helms and Nixon, SWOT review", 1982, "LRP; JSM", "26, 27", "SWOT synthesis")
 
+# recent journal articles requested by the co-supervisor (verified against Crossref; see reports/build/journal_papers.json)
+import json, os
+JOURNAL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "journal_papers.json"), encoding="utf-8"))
+JSEC = {"Small and efficient vision-language models": S3, "Hallucination and evaluation of vision-language models": S5,
+        "Efficient adaptation and deployment": S4}
+for j in JOURNAL:
+    title = j["citation"].split("“")[1].split("”")[0].rstrip(",")
+    add(JSEC[j["group"]], 2, f"{j['short']}, {title}", j["year"], j["venue"], "journal", j["key_findings"])
+
 # ------------------------------------------------------------------ document helpers
 doc = Document()
 st = doc.styles["Normal"]
@@ -352,6 +361,18 @@ for j, w in enumerate([11, 14, 14, 80, 11, 8, 12, 12, 30]):
     sl.column_dimensions[chr(65 + j)].width = w
 sl.freeze_panes = "A2"
 
+jt = wb.create_sheet("Journal table")
+jt.append(["Reference", "Year", "Proposed methodology", "Model / technique", "Dataset", "Key findings", "Limitations",
+           "Publisher", "Theme", "Full citation"])
+for j in JOURNAL:
+    jt.append([f"{j['short']} – {j['venue']}", j["year"], j["methodology"], j["model_technique"], j["dataset"],
+               j["key_findings"], j["limitations"], j["publisher"], j["group"], j["citation"]])
+jt.append([])
+jt.append(["* Limitation assessed by the author; others are stated in the papers. Every entry was verified against its Crossref DOI record."])
+for j, w in enumerate([28, 6, 40, 28, 28, 40, 34, 10, 22, 70]):
+    jt.column_dimensions[chr(65 + j)].width = w
+jt.freeze_panes = "B2"
+
 fl = wb.create_sheet("Flow counts")
 for row in [["Stage", "Count", "Note"], ["Records identified (databases)", "", "sum of Hits in Search log"],
             ["Records from snowballing", "", ""], ["Duplicates removed", "", ""], ["Screened (title/abstract)", "", ""],
@@ -359,7 +380,7 @@ for row in [["Stage", "Count", "Note"], ["Records identified (databases)", "", "
             ["Included in the review", "", ""]]:
     fl.append(row)
 fl.column_dimensions["A"].width, fl.column_dimensions["B"].width, fl.column_dimensions["C"].width = 38, 10, 40
-for sheet in (ws, sl, fl):
+for sheet in (ws, sl, jt, fl):
     for c in sheet[1]:
         c.font, c.fill = hdr_font, hdr_fill
     for row in sheet.iter_rows(min_row=2):

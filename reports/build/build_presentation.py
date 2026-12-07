@@ -12,6 +12,9 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 from lxml import etree
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from refs import Refs, JOURNAL, FOUNDATIONAL
+R = Refs()
 
 SAMPLE, OUT = sys.argv[1], sys.argv[2]
 PILOT = json.load(open(sys.argv[3])) if len(sys.argv) > 3 and os.path.exists(sys.argv[3]) else None
@@ -104,7 +107,10 @@ def table(slide, x, y, w, rows, col_w, size=13, header=True, row_h=0.38, first_c
             tf = c.text_frame; tf.word_wrap = True
             p = tf.paragraphs[0]
             head = header and ri == 0
-            runs(p, str(val), size, RGBColor(0xFF, 0xFF, 0xFF) if head else DARK, bold=head or (first_col_bold and ci == 0))
+            lines = str(val).split("\n")
+            runs(p, lines[0], size, RGBColor(0xFF, 0xFF, 0xFF) if head else DARK, bold=head or (first_col_bold and ci == 0))
+            for extra in lines[1:]:
+                runs(tf.add_paragraph(), extra, size - 1, ACCENT)
             c.fill.solid()
             c.fill.fore_color.rgb = NAVY if head else (LIGHT if (first_col_bold and ci == 0) else RGBColor(0xFF, 0xFF, 0xFF) if ri % 2 else RGBColor(0xF4, 0xF7, 0xFB))
     return t
@@ -188,13 +194,13 @@ for sh in first.shapes:
 # ------------------------------------------------------------------ 2. introduction
 s = new_slide("Introduction and Background")
 textbox(s, 0.7, 1.75, 11.9, 5.0, [
-    "**Small Language Models (SLMs)**, from a few hundred million to a few billion parameters, are a practical alternative to cloud-hosted large models where compute, privacy or connectivity is limited [1].",
-    "A **vision-language model (VLM)** has three separable parts [2], [3]:",
+    f"**Small Language Models (SLMs)**, from a few hundred million to a few billion parameters, are a practical alternative to cloud-hosted large models where compute, privacy or connectivity is limited {R.cite('wang_slm')}.",
+    f"A **vision-language model (VLM)** has three separable parts {R.cite('llava', 'tinyllava')}:",
     (1, "a **vision tower** that encodes the image,"),
     (1, "a **projector** that maps visual features into the language model's embedding space,"),
     (1, "a **language backbone** that generates the text."),
-    "The LLaVA recipe trains this in two stages: projector alignment on image-caption pairs, then visual instruction tuning. TinyLLaVA showed it works at the 3B scale [3].",
-    "Extending SLMs to multiple modalities is identified as an open problem in the base survey [1, Sec. 9.7].",
+    f"The LLaVA recipe trains this in two stages: projector alignment on image-caption pairs, then visual instruction tuning {R.cite('llava15')}. TinyLLaVA showed it works at the 3B scale {R.cite('tinyllava')}.",
+    f"Extending SLMs to multiple modalities is identified as an open problem in the base survey [{R.num('wang_slm')}, Sec. 9.7].",
 ], size=19, gap=8)
 
 # ------------------------------------------------------------------ 3. motivation and scope
@@ -214,33 +220,33 @@ textbox(s, 6.9, 1.75, 5.8, 5.0, [
 ], size=18, gap=8)
 
 # ------------------------------------------------------------------ 4-5. related work
-FIELDS = ["Title of paper", "Authors", "Journal / Conference", "Main contribution", "Source of data", "Findings", "Limitations"]
-RW = [
-    (["Visual Instruction Tuning (LLaVA) [2]", "H. Liu, C. Li, Q. Wu, Y. J. Lee", "NeurIPS 2023",
-      "Connects a frozen CLIP vision encoder to a language model through a simple projection; two-stage training (feature alignment, then instruction tuning).",
-      "595K filtered CC3M image-caption pairs; 158K GPT-generated instruction samples on COCO images.",
-      "Strong multimodal instruction following at modest training cost; state of the art on ScienceQA at publication.",
-      "7B-13B backbones; one fixed encoder-backbone pairing; object hallucination not controlled."],
-     ["TinyLLaVA: A Framework of Small-scale Large Multimodal Models [3]", "B. Zhou, Y. Hu, X. Weng, et al.", "arXiv:2402.14289, 2024",
-      "Unified framework and codebase (TinyLLaVA Factory) studying vision encoders, connectors, small backbones, data and training recipes.",
-      "LLaVA-1.5 and ShareGPT4V training sets.",
-      "Best 3.1B model (SigLIP + Phi-2) matches or exceeds 7B models; encoder and backbone choice both matter.",
-      "Components chosen by design; recombining parts of released VLMs is not studied; hallucination and efficiency not co-reported."]),
-    (["Evaluating Object Hallucination in Large Vision-Language Models (POPE) [19]", "Y. Li, Y. Du, K. Zhou, J. Wang, W. X. Zhao, J.-R. Wen", "EMNLP 2023",
-      "Polling-based object probing: balanced yes/no questions with random, popular and adversarial negative objects.",
-      "MSCOCO val2014 (500 images; 8,910 questions over three settings).",
-      "Models tend to affirm frequent and co-occurring objects: language priors override visual evidence.",
-      "Evaluated on 7B+ models; object existence only."],
-     ["A Comprehensive Survey of Small Language Models in the Era of LLMs [1]", "F. Wang, Z. Zhang, X. Zhang, et al.", "ACM Trans. Intell. Syst. Technol., 2025",
-      "Organises SLM research into techniques, enhancement, applications, collaboration with LLMs and trustworthiness.",
-      "Survey (no new data).",
-      "Lists multimodal SLMs, benchmarking infrastructure and joint performance-efficiency enhancement as open problems.",
-      "No empirical study of how to construct a multimodal SLM."]),
-]
-for i, (a, b) in enumerate(RW):
-    s = new_slide(f"Related Work ({i + 1}/2)")
-    rows = [[f, a[k], b[k]] for k, f in enumerate(FIELDS)]
-    table(s, 0.6, 1.7, 12.1, rows, [2.1, 5.0, 5.0], size=12.5, header=False, row_h=0.6, first_col_bold=True)
+RW_HEAD = ["Reference", "Year", "Proposed Methodology", "Model / Technique", "Dataset", "Key Findings", "Limitations"]
+RW_COLS = [1.45, 0.55, 2.2, 1.6, 1.7, 2.35, 2.25]
+RW_ITEMS = [("Foundational work", FOUNDATIONAL)]
+for group in ("Small and efficient vision-language models", "Hallucination and evaluation of vision-language models",
+              "Efficient adaptation and deployment"):
+    RW_ITEMS.append((group, [p for p in JOURNAL if p["group"] == group]))
+RW_SLIDES = []
+for group, papers in RW_ITEMS:
+    for k in range(0, len(papers), 3):
+        RW_SLIDES.append((group, papers[k:k + 3]))
+for i, (group, papers) in enumerate(RW_SLIDES):
+    s = new_slide(f"Related Work ({i + 1}/{len(RW_SLIDES)})", group + (" – journal articles" if group != "Foundational work" else ""))
+    rows = [RW_HEAD] + [[f"{p['short']} {R.cite(p['key'])}\n{p['venue']}", str(p["year"]), p["methodology"], p["model_technique"],
+                         p["dataset"], p["key_findings"], p["limitations"]] for p in papers]
+    table(s, 0.45, 1.65, 12.4, rows, RW_COLS, size=12, row_h=0.4)
+    if any(p["limitations"].endswith("*") for p in papers):
+        textbox(s, 0.45, 6.85, 12.0, 0.35, ["~* Limitation assessed by the author; others are stated in the paper."], size=10, color=GREY)
+PUBS = sorted({p["publisher"] for p in JOURNAL})
+s = new_slide("Related Work: Summary")
+textbox(s, 0.7, 1.75, 11.9, 5.0, [
+    f"**{len(JOURNAL)} recent journal articles** ({min(p['year'] for p in JOURNAL)}–{max(p['year'] for p in JOURNAL)}; {', '.join(PUBS)}) added to the foundational work of the proposal.",
+    "**Efficient VLM designs** compress visual tokens, add lightweight modules or shrink the model, but each fixes its vision encoder and language model by design.",
+    "**Hallucination work** is dominated by surveys and training-free fixes evaluated on 7B models; evidence below 4B parameters is scarce.",
+    "**Efficient adaptation** (QLoRA, distillation, quantization) is reported mainly as accuracy and memory; hallucination is rarely measured alongside cost.",
+    "~",
+    "~**Gap carried into this thesis:** no study selects the vision tower and backbone of a small VLM by benchmark and measures accuracy, hallucination and cost together.",
+], size=18, gap=9)
 
 # ------------------------------------------------------------------ 6. research gap
 s = new_slide("Research Gap")
@@ -283,7 +289,7 @@ table(s, 6.9, 1.75, 5.8, [
     ["4. Quantization", "Post-training quantization and re-measurement (conditional)"],
 ], [1.9, 3.9], size=13, row_h=0.62)
 textbox(s, 0.6, 5.35, 12.1, 1.3, [
-    "Tools: TinyLLaVA Factory, Hugging Face Transformers, PEFT (LoRA / QLoRA), lm-evaluation-harness; all runs on Kaggle T4 GPUs in fp16.",
+    f"Tools: TinyLLaVA Factory {R.cite('tinyllava')}, Hugging Face Transformers, PEFT (LoRA {R.cite('lora')} / QLoRA {R.cite('qlora')}), lm-evaluation-harness; all runs on Kaggle T4 GPUs in fp16.",
     "Reproducibility: fixed seeds, pinned software versions recorded in every result, version-controlled notebooks and results.",
 ], size=15, gap=4)
 
@@ -312,8 +318,8 @@ textbox(s, 0.6, 6.45, 12.1, 0.5, ["~Identical projector, corpus subset, budget, 
 s = new_slide("Evaluation", "Benchmarks, metrics and harness validation")
 table(s, 0.6, 1.75, 6.4, [
     ["Dimension", "Benchmark / metric"],
-    ["Language capability", "MMLU 5-shot (also applied to the grafted model to detect regression)"],
-    ["Object hallucination", "POPE (random / popular / adversarial), CHAIR"],
+    ["Language capability", f"MMLU 5-shot {R.cite('mmlu')} (also applied to the grafted model to detect regression)"],
+    ["Object hallucination", f"POPE {R.cite('pope')} (random / popular / adversarial), CHAIR {R.cite('chair')}"],
     ["Visual question answering", "VQAv2, GQA, TextVQA, ScienceQA (core set)"],
     ["Efficiency", "Peak GPU memory, model footprint, time to first token, decoding speed"],
 ], [2.2, 4.2], size=13, row_h=0.62)
@@ -364,7 +370,7 @@ s = new_slide("Results (3/5): Stage 1 Screening – Vision Models")
 bar_chart(s, 0.6, 1.7, 7.4, 4.9, ["TinyLLaVA 3.1B (ref.)", "Qwen2.5-VL-3B (baseline)", "PaliGemma 2 (SigLIP)", "Gemma 4 E2B", "Ministral 3 (Pixtral)"],
           [86.25, 86.16, 85.92, 84.50, 80.19], "POPE average F1 (%), 8,910 questions", 70, 90, highlight=(2,))
 textbox(s, 8.3, 1.9, 4.4, 4.6, [
-    "Among the donors, the **SigLIP** family (PaliGemma 2) ranks first (V1), close to both baselines.",
+    f"Among the donors, the **SigLIP** family (PaliGemma 2 {R.cite('paligemma')}) ranks first (V1), close to both baselines (Qwen2.5-VL {R.cite('qwen25vl')}, TinyLLaVA).",
     "**Gemma 4** vision is the runner-up (V2), with the smallest encoder (167M parameters).",
     "Ministral 3 answers 'no' more often (yes-ratio 37%), which lowers its recall.",
     "POPE scores a whole VLM, so it is indirect evidence about the encoder – the reason for variants B and S.",
@@ -465,21 +471,12 @@ table(s, 0.6, 1.75, 12.1, [
 textbox(s, 0.6, 5.7, 12.1, 1.0, ["~De-scoping order if the schedule slips (from the proposal): halve the Stage 2 corpus → drop variant C → drop Stage 4. Variants A and B and the hallucination measurement are never cut."], size=14, color=GREY)
 
 # ------------------------------------------------------------------ 20. references
-s = new_slide("References")
-textbox(s, 0.7, 1.7, 11.9, 5.2, [
-    "~[1] F. Wang et al., “A comprehensive survey of small language models in the era of large language models,” ACM Trans. Intell. Syst. Technol., vol. 16, no. 6, 2025.",
-    "~[2] H. Liu, C. Li, Q. Wu, and Y. J. Lee, “Visual instruction tuning,” in NeurIPS, 2023.",
-    "~[3] B. Zhou, Y. Hu, X. Weng, et al., “TinyLLaVA: A framework of small-scale large multimodal models,” arXiv:2402.14289, 2024.",
-    "~[12] H. Liu, C. Li, Y. Li, and Y. J. Lee, “Improved baselines with visual instruction tuning,” in CVPR, 2024.",
-    "~[14] L. Beyer et al., “PaliGemma: A versatile 3B VLM for transfer,” arXiv:2407.07726, 2024.",
-    "~[15] S. Bai et al., “Qwen2.5-VL technical report,” arXiv:2502.13923, 2025.",
-    "~[18] A. Rohrbach et al., “Object hallucination in image captioning,” in EMNLP, 2018.",
-    "~[19] Y. Li et al., “Evaluating object hallucination in large vision-language models,” in EMNLP, 2023.",
-    "~[34] E. J. Hu et al., “LoRA: Low-rank adaptation of large language models,” in ICLR, 2022.",
-    "~[35] T. Dettmers et al., “QLoRA: Efficient finetuning of quantized LLMs,” in NeurIPS, 2023.",
-    "~[41] D. Hendrycks et al., “Measuring massive multitask language understanding,” in ICLR, 2021.",
-    "~Reference numbers follow the approved thesis proposal.",
-], size=13, gap=4)
+REF_LINES = R.listing()
+PER = 10
+for k in range(0, len(REF_LINES), PER):
+    n = (len(REF_LINES) + PER - 1) // PER
+    s = new_slide("References" + (f" ({k // PER + 1}/{n})" if n > 1 else ""))
+    textbox(s, 0.6, 1.65, 12.1, 5.4, ["~" + line for line in REF_LINES[k:k + PER]], size=11.5, gap=3)
 
 prs.save(OUT)
 os.remove(LOGO_FILE)
