@@ -328,9 +328,74 @@ bullet_before(A, "A reading list of 94 papers has been compiled, 42 of them new 
               "closest related work to research questions 1 and 2, and the technical reports of the screened candidates.")
 pubs = sorted({p["publisher"] for p in JOURNAL})
 bullet_before(A, f"On the co-supervisor's advice, {len(JOURNAL)} recent journal articles ({min(p['year'] for p in JOURNAL)}-"
-              f"{max(p['year'] for p in JOURNAL)}; {', '.join(pubs[:-1])} and {pubs[-1]}) were reviewed in a structured table "
-              f"(Table {TABLE_NO[0] + 1}): reference, year, proposed methodology, model or technique, dataset, key findings and "
-              "limitations. Every citation was checked against the publisher's record (Crossref DOI).")
+              f"{max(p['year'] for p in JOURNAL)}; {', '.join(pubs[:-1])} and {pubs[-1]}) were reviewed below, covering each "
+              "study's methodology, model or technique, datasets, key findings and limitations. Every citation was checked "
+              "against the publisher's record (Crossref DOI).")
+c = R.cite
+SUB = lambda t: para_before(A, t, 11, bold=True, keep=True, after=3)
+LIT = lambda t: para_before(A, t, 11, after=6)
+SUB("6.1 Small and efficient vision-language models")
+LIT(f"Jin et al. {c('jin2025')} survey efficient multimodal LLMs and show that most are built from the same three parts as "
+    "the models in this thesis: a lightweight vision encoder, a projector (MLP, attention or Mamba based) and a compact "
+    "language model, made deployable through pruning, distillation, quantization and parameter-efficient fine-tuning. "
+    "They note, however, that few studies report real deployment latency or energy. Zhang et al. "
+    f"{c('zhang2024')} review the pre-training of vision-language models and show that web-scale contrastive image–text "
+    "training (CLIP-style encoders such as SigLIP) gives one model zero-shot ability across many recognition tasks; their "
+    "scope is recognition, and generative LLaVA-style models and hallucination are not covered. Sun et al. "
+    f"{c('sun2026')} organise multimodal perception into a five-stage taxonomy that traces the move from simple structural "
+    "connectors towards perception–reasoning synergy, but their analysis centres on large frontier models rather than "
+    "models below 4B parameters.")
+LIT(f"Two recent works modify the small LLaVA-style design directly. Seg-LLaVA {c('guo2026')} feeds instance-segmentation "
+    "output to a small model as a lightweight visual prompt through a multi-layer linear projector, improving fine-grained "
+    "region perception without significantly more trainable parameters, at the price of running an external segmenter at "
+    f"inference. DiViCo {c('wang2026')} keeps only the most-attended visual tokens of LLaVA-1.5-7B and models the discarded "
+    "information with a learned variational term, cutting FLOPs by 67.7% and inference time by 51.7% while keeping 95.6% of "
+    "the uncompressed accuracy; its effect on 3B-scale models and on hallucination was not reported. Closest in spirit to "
+    f"this thesis, Qolda {c('arystanbekov2026')} assembles a 4.3B model from an InternVL3.5 vision encoder and the Qwen3-4B "
+    "language model, trained in four stages (language fine-tuning, projector alignment, chain-of-thought tuning and "
+    "preference optimisation against hallucination) on 13.8 million trilingual samples. It outperforms larger baselines on "
+    "Kazakh tasks and runs on consumer hardware, but training used 16 H100 GPUs and relied on synthetic and "
+    "machine-translated data.")
+SUB("6.2 Hallucination and evaluation of vision-language models")
+LIT(f"Kehkashan et al. {c('kehkashan2026')} review 261 studies from 2018 to 2026 and propose a six-category taxonomy. They "
+    "conclude that multimodal hallucination arises from the interaction of the vision encoder, projector and language "
+    "decoder, the three components that a graft recombines, and that evaluation and mitigation still have major gaps; small "
+    "models and the cost of mitigation are not treated separately. Two training-free methods reduce hallucination at "
+    f"inference time on 7B models. CLVA {c('yang2026')} reinforces mid-layer visual anchor features when deep-layer "
+    "attention drifts to visual noise, raising POPE accuracy by 0.6 to 7.1 points over other training-free methods and "
+    "lowering CHAIRs from 15.2 to 12.7 with almost no overhead, although it was tested on only three 7B models with "
+    f"hyperparameters tuned on COCO. Li and Liu {c('li2026')} rescale visual-token attention and reweight attention heads, "
+    "reducing CHAIR by 15.5% at sentence level and 5.7% at instance level on average, but the method needs manual tuning "
+    f"and counting and relation errors remain. Qu et al. {c('qu2026')} show that hallucination is worse for non-English "
+    "questions and reduce it with multilingual fine-tuning followed by direct preference optimisation on cross-lingual, "
+    "hallucination-aware preference pairs, evaluated on POPE in 13 languages; the sampling and preference training it "
+    "requires are costly on low-memory GPUs.")
+LIT(f"On evaluation, LVLM-eHub {c('xu2025')} tests 13 models on 42 benchmarks, including object hallucination, together with "
+    "an online arena, and finds that model configuration, alignment mechanism and training data all strongly affect "
+    "multimodal ability; it covers 2023-era models and does not focus on small models or compute cost. TinyLVLM-eHub "
+    f"{c('shao2025')} shows that a compact benchmark of 2.1K samples can still rank models reliably and that even GPT-4V "
+    "hallucinates objects, but its judge is an ensemble of a paid proprietary model, which limits low-budget "
+    "reproducibility. Together these studies support the choice of POPE and CHAIR in this thesis: both are established, "
+    "automatic and inexpensive to run on a T4 GPU.")
+SUB("6.3 Efficient adaptation and deployment")
+LIT(f"QuantFT-VL {c('jin2026')} initialises the LoRA factors of 4-bit QLoRA from a singular value decomposition of the "
+    "quantization residual instead of zero. On MobileVLM-1.7B it gains 3.27 points on average over standard QLoRA across "
+    "GQA, ScienceQA, TextVQA, POPE, MME and MMBench and converges in about 4.7k instead of 29k steps on two RTX 3090 GPUs; "
+    f"it was shown on a single backbone and needs an offline decomposition step. LLaVA-CKD {c('gkalelis2026')} uses the same "
+    "architecture as this thesis (SigLIP, a two-layer MLP projector and Qwen2.5), trained on LLaVA-558K and LLaVA-665K, and "
+    "distils knowledge through intermediate-size teachers: its 0.5B student exceeds TinyLLaVA-0.5B by 2.3 points, although "
+    f"the benefit shrinks when the teacher–student gap is large and several teachers raise the training cost. EdgeV-SE "
+    f"{c('jeon2026')} fine-tunes BLIP-Large with QLoRA (rank 16) and uncertainty-aware self-reflection losses, raising "
+    "macro-F1 on hurricane-damage images from 0.911 to 0.985 and cutting hallucination from 11% to 6%, at 1.8 s per image "
+    "and 0.92 GB on a Jetson Orin Nano; it was evaluated in one domain on one device.")
+LIT(f"Baran {c('baran2026')} replaces the vision encoder of MobileVLM with an efficient CNN and then applies structured "
+    "pruning and INT4/INT8 quantization, shrinking the model by 85% (3,450 to 510 MB) while keeping 98.7% of its VQA "
+    "accuracy in real time on smartphones. This encoder swap is close to grafting, but it was tested only on thermal images "
+    f"and without general or hallucination benchmarks. Kim et al. {c('kim2026')} combine distillation with INT8 weight-only "
+    "post-training quantization, losing 1.5 F1 points on MELD while reducing the encoder from 1.32 GB to 409 MB and latency "
+    f"4.7-fold on a Jetson AGX Orin. Dritsas and Trigka {c('dritsas2026')} link quantization, pruning and distillation to "
+    "compiler toolchains (TVM, Core ML, TensorRT-LLM) and observe that benchmarks rarely test hallucination and robustness "
+    "at low precision; their survey covers text-only language models, not the vision encoder or the projector.")
 bullet_before(A, "Synthesis: efficient designs compress visual tokens or shrink the model but fix the vision encoder and "
               "language model by design; hallucination studies mostly evaluate 7B models with training-free fixes; efficient "
               "adaptation work (QLoRA, distillation, quantization) reports accuracy and memory but rarely hallucination. No "
@@ -339,17 +404,7 @@ bullet_before(A, "Synthesis: efficient designs compress visual tokens or shrink 
 bullet_before(A, "Planned: reading in December and January, section drafts from mid-January, and the full chapter draft "
               "to the supervisors by 21 February 2027.")
 
-# literature table on landscape pages, then the reference list
-section_break_before(A, landscape=False)
-caption_before(A, "Literature review of recent journal articles on small and efficient vision-language models.")
-lit_rows = [[f"{p['short']} {R.cite(p['key'])}\n{p['venue']}", str(p["year"]), p["methodology"], p["model_technique"],
-             p["dataset"], p["key_findings"], p["limitations"]] for p in JOURNAL]
-lt = simple_table(A, ["Reference", "Year", "Proposed methodology", "Model / technique", "Dataset", "Key findings",
-                      "Limitations"], [[c.replace("\n", " – ") if i == 0 else c for i, c in enumerate(r)] for r in lit_rows],
-                  [1.35, 0.45, 1.55, 1.2, 1.2, 1.7, 1.55], size=8.5, center_cols=(1,))
-para_before(A, "* Limitation assessed by the author relative to small vision-language models on constrained hardware; the "
-            "others are stated in the papers.", 9, after=0)
-section_break_before(A, landscape=True)
+# reference list
 para_before(A, "References", 11.5, bold=True, keep=True, after=4)
 for line in R.listing():
     para_before(A, line, 9.5, after=2, indent=0.4, hanging=0.4, justify=False)
