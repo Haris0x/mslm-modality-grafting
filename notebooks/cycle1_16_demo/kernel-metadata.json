@@ -1,0 +1,22 @@
+{
+  "id": "muhammadharissaeed/mslm-cycle1-16-demo",
+  "title": "MSLM Cycle1 16 - Demo",
+  "code_file": "cycle1_16_demo.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "muhammadharissaeed/mslm-cycle1-12-pilot-alignment",
+    "muhammadharissaeed/mslm-cycle1-14-pilot-variant-b"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
