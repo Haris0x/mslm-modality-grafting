@@ -1,0 +1,23 @@
+{
+  "notebook": "muhammadharissaeed/mslm-cycle1-16-demo",
+  "date": "2026-12-08",
+  "variant": "A: SigLIP (PaliGemma 2) + Ministral 3 3B, projector from Notebook 12 (Stage 2 pilot, 20k pairs)",
+  "load_seconds": 102.9,
+  "gpu_memory_gb": 7.7,
+  "examples": [
+    {"image": "COCO_val2014_000000310196.jpg", "caption": "a skier is skiing down a slope in the snow",
+     "questions": [{"q": "Is there a snowboard in the image?", "truth": "yes", "answer": "Yes"},
+                   {"q": "Is there a backpack in the image?", "truth": "no", "answer": "No"}]},
+    {"image": "COCO_val2014_000000210789.jpg", "caption": "a young girl and her mother are walking down the street with an umbrella",
+     "questions": [{"q": "Is there a truck in the image?", "truth": "yes", "answer": "No"},
+                   {"q": "Is there a car in the image?", "truth": "no", "answer": "No."}]},
+    {"image": "COCO_val2014_000000429109.jpg", "caption": "a bus stop with a bus parked in front of it",
+     "questions": [{"q": "Is there a person in the image?", "truth": "yes", "answer": "No"},
+                   {"q": "Is there a dining table in the image?", "truth": "no", "answer": "No."}]},
+    {"image": "COCO_val2014_000000211674.jpg", "caption": "a bus with a sign that says 'bus tour'",
+     "questions": [{"q": "Is there a person in the image?", "truth": "yes", "answer": "Yes"},
+                   {"q": "Is there a dining table in the image?", "truth": "no", "answer": "No"}]}
+  ],
+  "live_cell": {"question": "Is there a dog in the image?", "answer": "no", "caption_seconds": 1.7, "answer_seconds": 0.21},
+  "yes_no_correct": "6 of 8 (both errors are missed objects that are present: truck, person)"
+}

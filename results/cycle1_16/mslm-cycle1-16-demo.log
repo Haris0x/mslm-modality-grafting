@@ -1,0 +1,131 @@
+[{"stream_name":"stderr","time":9.11847597,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.118544984,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.118554225,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.118558477,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.761453733,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.761498929,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.761527741,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.761531699,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.102656658,"data":"HF_TOKEN loaded from Kaggle Secrets.\n"}
+,{"stream_name":"stdout","time":34.266779872,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":35.383314447,"data":"  Getting requirements to build wheel ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":35.890491096,"data":"  Preparing metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":37.713570775,"data":"  Building wheel for deepspeed (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":59.752088749,"data":"Python 3.13.16 | torch 2.11.0+cu130 | transformers 5.20.1\n"}
+,{"stream_name":"stdout","time":59.753049971,"data":"GPU0: Tesla T4, 15.6 GB, sm_75\n"}
+,{"stream_name":"stdout","time":59.75306691,"data":"GPU1: Tesla T4, 15.6 GB, sm_75\n"}
+,{"stream_name":"stdout","time":59.753072851,"data":"               total        used        free      shared  buff/cache   available\r\n"}
+,{"stream_name":"stdout","time":59.753078534,"data":"Mem:              31           1          24           0           6          29\r\n"}
+,{"stream_name":"stdout","time":59.822551783,"data":"Writing /kaggle/tmp/tinyllava_factory_fp16_load.patch\n"}
+,{"stream_name":"stdout","time":59.836659947,"data":"Writing /kaggle/tmp/tinyllava_factory_transformers5.patch\n"}
+,{"stream_name":"stdout","time":61.82386345,"data":" tinyllava/data/template/formatter.py |  6 \u001b[32m+++\u001b[m\u001b[31m---\u001b[m\r\n"}
+,{"stream_name":"stdout","time":61.823893448,"data":" tinyllava/model/connector/qformer.py | 12 \u001b[32m++++++\u001b[m\u001b[31m------\u001b[m\r\n"}
+,{"stream_name":"stdout","time":61.82389924,"data":" tinyllava/model/load_model.py        |  2 \u001b[32m+\u001b[m\u001b[31m-\u001b[m\r\n"}
+,{"stream_name":"stdout","time":61.823904316,"data":" 3 files changed, 10 insertions(+), 10 deletions(-)\r\n"}
+,{"stream_name":"stdout","time":62.078342539,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/__init__.py\n"}
+,{"stream_name":"stdout","time":62.092600413,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/patches.py\n"}
+,{"stream_name":"stdout","time":62.106124562,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/harvest.py\n"}
+,{"stream_name":"stdout","time":62.120687834,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/llm.py\n"}
+,{"stream_name":"stdout","time":62.135782547,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/vision.py\n"}
+,{"stream_name":"stdout","time":62.149996392,"data":"Writing /kaggle/working/harness/factory_ext/mslm_factory_ext/templates.py\n"}
+,{"stream_name":"stdout","time":62.16520957,"data":"Writing /kaggle/working/harness/demo.py\n"}
+,{"stream_name":"stderr","time":77.012438042,"data":"[transformers] TinyLlavaForConditionalGeneration has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n"}
+,{"stream_name":"stderr","time":77.012469151,"data":"  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n"}
+,{"stream_name":"stderr","time":77.012475289,"data":"  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n"}
+,{"stream_name":"stderr","time":77.012479494,"data":"  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\n"}
+,{"stream_name":"stderr","time":77.012483481,"data":"\n"}
+,{"stream_name":"stderr","time":77.012486904,"data":"[transformers] TinyLlavaForConditionalGeneration has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n"}
+,{"stream_name":"stderr","time":77.01249348,"data":"  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n"}
+,{"stream_name":"stderr","time":77.012497607,"data":"  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n"}
+,{"stream_name":"stderr","time":77.012522524,"data":"  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\n"}
+,{"stream_name":"stderr","time":90.586906333,"data":"[transformers] The tokenizer you are loading from 'mistralai/Ministral-3-3B-Instruct-2512-BF16' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n"}
+,{"stream_name":"stderr","time":90.586946076,"data":"\n"}
+,{"stream_name":"stderr","time":90.586950201,"data":"[transformers] The tokenizer you are loading from 'mistralai/Ministral-3-3B-Instruct-2512-BF16' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n"}
+,{"stream_name":"stdout","time":91.067209327,"data":"Loading donor VLM mistralai/Ministral-3-3B-Instruct-2512-BF16 (torch.float16)\n"}
+,{"stream_name":"stderr","time":135.616435665,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":135.616474478,"data":"\n"}
+,{"stream_name":"stderr","time":135.616478703,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":135.814931345,"data":"Harvested language model Ministral3Model from mistralai/Ministral-3-3B-Instruct-2512-BF16\n"}
+,{"stream_name":"stdout","time":135.815000716,"data":"loading language model from  mistralai/Ministral-3-3B-Instruct-2512-BF16\n"}
+,{"stream_name":"stdout","time":135.815006513,"data":"Loading donor VLM google/paligemma2-3b-pt-224 (torch.float16)\n"}
+,{"stream_name":"stdout","time":175.741127246,"data":"Harvested vision tower SiglipVisionModel from google/paligemma2-3b-pt-224\n"}
+,{"stream_name":"stdout","time":179.367969301,"data":"variant A (SigLIP (PaliGemma 2) + Ministral 3 3B) loaded in 102.9 s from /kaggle/input/notebooks/muhammadharissaeed/mslm-cycle1-12-pilot-alignment/pilot/A/connector.pt\n"}
+,{"stream_name":"stdout","time":179.368004774,"data":"GPU memory in use: 7.7 GB on GPU0\n"}
+,{"stream_name":"stdout","time":180.13081171,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":180.130837948,"data":"COCO_val2014_000000310196.jpg\n"}
+,{"stream_name":"stderr","time":185.226060467,"data":"[transformers] Both `max_new_tokens` (=40) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":185.226096902,"data":"\n"}
+,{"stream_name":"stderr","time":185.226102106,"data":"[transformers] Both `max_new_tokens` (=40) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":187.321318641,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":187.321351699,"data":"\n"}
+,{"stream_name":"stderr","time":187.321358928,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":187.536057709,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":187.536096919,"data":"\n"}
+,{"stream_name":"stderr","time":187.536101133,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stdout","time":187.70981607,"data":"  Q: Is there a snowboard in the image?  | ground truth: yes | A: Yes\n"}
+,{"stream_name":"stdout","time":187.933158267,"data":"  Q: Is there a backpack in the image?  | ground truth: no | A: No\n"}
+,{"stream_name":"stdout","time":187.933193796,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":187.933198308,"data":"COCO_val2014_000000210789.jpg\n"}
+,{"stream_name":"stderr","time":187.973349267,"data":"[transformers] Both `max_new_tokens` (=40) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":187.973420216,"data":"\n"}
+,{"stream_name":"stderr","time":187.973426522,"data":"[transformers] Both `max_new_tokens` (=40) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":189.671266424,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":189.671306003,"data":"\n"}
+,{"stream_name":"stderr","time":189.671311975,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":189.895388318,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":189.895421894,"data":"\n"}
+,{"stream_name":"stderr","time":189.895426838,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stdout","time":190.06698546,"data":"  Q: Is there a truck in the image?  | ground truth: yes | A: No\n"}
+,{"stream_name":"stdout","time":190.331342135,"data":"  Q: Is there a car in the image?  | ground truth: no | A: No.\n"}
+,{"stream_name":"stdout","time":190.427272435,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":190.427298057,"data":"COCO_val2014_000000429109.jpg\n"}
+,{"stream_name":"stderr","time":190.462611315,"data":"[transformers] Both `max_new_tokens` (=40) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":190.462633847,"data":"\n"}
+,{"stream_name":"stderr","time":190.462638687,"data":"[transformers] Both `max_new_tokens` (=40) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":192.184106209,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":192.184162017,"data":"\n"}
+,{"stream_name":"stderr","time":192.184167191,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":192.406924301,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":192.406973163,"data":"\n"}
+,{"stream_name":"stderr","time":192.406978833,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stdout","time":192.578937131,"data":"  Q: Is there a person in the image?  | ground truth: yes | A: No\n"}
+,{"stream_name":"stdout","time":192.83645625,"data":"  Q: Is there a dining table in the image?  | ground truth: no | A: No.\n"}
+,{"stream_name":"stdout","time":192.897192371,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":192.897218194,"data":"COCO_val2014_000000211674.jpg\n"}
+,{"stream_name":"stderr","time":192.935125944,"data":"[transformers] Both `max_new_tokens` (=40) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":192.935154448,"data":"\n"}
+,{"stream_name":"stderr","time":192.935163224,"data":"[transformers] Both `max_new_tokens` (=40) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":194.629093714,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":194.629129386,"data":"\n"}
+,{"stream_name":"stderr","time":194.629133738,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":194.854738181,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":194.854774021,"data":"\n"}
+,{"stream_name":"stderr","time":194.854779294,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stdout","time":195.026403563,"data":"  Q: Is there a person in the image?  | ground truth: yes | A: Yes\n"}
+,{"stream_name":"stdout","time":195.04809789,"data":"  Q: Is there a dining table in the image?  | ground truth: no | A: No\n"}
+,{"stream_name":"stderr","time":195.37647388,"data":"[transformers] Both `max_new_tokens` (=40) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":195.376534274,"data":"\n"}
+,{"stream_name":"stderr","time":195.376542899,"data":"[transformers] Both `max_new_tokens` (=40) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":197.088076095,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":197.088117373,"data":"\n"}
+,{"stream_name":"stderr","time":197.088123493,"data":"[transformers] Both `max_new_tokens` (=16) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)\n"}
+,{"stream_name":"stderr","time":203.973435795,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":203.973483103,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":204.14106372,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":204.141090595,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":204.934550831,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":205.098053667,"data":"[NbConvertApp] Writing 2081380 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":207.668139773,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":208.361028396,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":208.361055707,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":208.36127068,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":208.361529369,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":208.361722024,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":208.362009299,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":208.362221725,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":208.362515767,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":208.362721127,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":208.36297986,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":208.363161937,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":208.363460745,"data":"[NbConvertApp] Writing 640191 bytes to __results__.html\n"}
+]
