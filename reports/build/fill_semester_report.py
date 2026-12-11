@@ -11,7 +11,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_BREAK, WD_ALIGN_PARAGRAPH
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from refs import Refs, JOURNAL
-from docmeta import set_core
+from docmeta import set_core, fix_core_rel
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, Inches, RGBColor
@@ -334,7 +334,27 @@ bullet_before(A, f"On the co-supervisor's advice, {len(JOURNAL)} recent journal 
 c = R.cite
 SUB = lambda t: para_before(A, t, 11, bold=True, keep=True, after=3)
 LIT = lambda t: para_before(A, t, 11, after=6)
-SUB("6.1 Small and efficient vision-language models")
+SUB("6.1 Base paper: a survey of small language models")
+LIT(f"The base paper of this thesis is the survey of small language models by Wang et al. {c('wang_slm')}, published in ACM "
+    "Transactions on Intelligent Systems and Technology (2025). It motivates small models by the cost of large ones: "
+    "Llama 3.1 with 405B parameters needs about 202.5 GB of GPU memory even at 4-bit precision, and Llama 2 7B takes about "
+    "84 s to process 100 tokens on a smartphone with a Snapdragon 685 processor, while cloud hosting raises privacy "
+    "concerns. Rather than a fixed parameter count, the survey defines a small language model relative to the task and "
+    "the available resources: the lower bound is the smallest size at which the model shows the ability the task needs, "
+    "and the upper bound is the largest size that can be run within the resource limits. This thesis adopts that "
+    "definition, with one 16 GB T4 GPU as the resource limit, which places the candidates at about 3B parameters.")
+LIT("The survey organises the field into architectures (Transformer, Mamba and hybrid designs), training from scratch, "
+    "obtaining small models from large ones by pruning, knowledge distillation, quantization and low-rank approximation, "
+    "enhancement through supervised fine-tuning and post-training or quantization-aware training, on-device deployment "
+    "with memory and runtime optimisation, collaboration between small and large models, and trustworthiness "
+    "(robustness, privacy, reliability including hallucination, safety and fairness). Its coverage is almost entirely "
+    "text-only, and this leaves two open problems that this thesis takes up. First, its future-directions section notes "
+    "that research on multimodal small models is limited, citing only a few compact models such as SmolVLM, and calls for "
+    "the integration of further modalities. Second, it argues that small models need dedicated benchmarks, because "
+    "current evaluation reports mainly accuracy while on-device use must balance capability with response time, memory, "
+    "storage and power. The thesis responds to both: it builds multimodal small models from released components and "
+    "evaluates them on accuracy, hallucination and resource cost together.")
+SUB("6.2 Small and efficient vision-language models")
 LIT(f"Jin et al. {c('jin2025')} survey efficient multimodal LLMs and show that most are built from the same three parts as "
     "the models in this thesis: a lightweight vision encoder, a projector (MLP, attention or Mamba based) and a compact "
     "language model, made deployable through pruning, distillation, quantization and parameter-efficient fine-tuning. "
@@ -356,7 +376,7 @@ LIT(f"Two recent works modify the small LLaVA-style design directly. Seg-LLaVA {
     "preference optimisation against hallucination) on 13.8 million trilingual samples. It outperforms larger baselines on "
     "Kazakh tasks and runs on consumer hardware, but training used 16 H100 GPUs and relied on synthetic and "
     "machine-translated data.")
-SUB("6.2 Hallucination and evaluation of vision-language models")
+SUB("6.3 Hallucination and evaluation of vision-language models")
 LIT(f"Kehkashan et al. {c('kehkashan2026')} review 261 studies from 2018 to 2026 and propose a six-category taxonomy. They "
     "conclude that multimodal hallucination arises from the interaction of the vision encoder, projector and language "
     "decoder, the three components that a graft recombines, and that evaluation and mitigation still have major gaps; small "
@@ -377,7 +397,7 @@ LIT(f"On evaluation, LVLM-eHub {c('xu2025')} tests 13 models on 42 benchmarks, i
     "hallucinates objects, but its judge is an ensemble of a paid proprietary model, which limits low-budget "
     "reproducibility. Together these studies support the choice of POPE and CHAIR in this thesis: both are established, "
     "automatic and inexpensive to run on a T4 GPU.")
-SUB("6.3 Efficient adaptation and deployment")
+SUB("6.4 Efficient adaptation and deployment")
 LIT(f"QuantFT-VL {c('jin2026')} initialises the LoRA factors of 4-bit QLoRA from a singular value decomposition of the "
     "quantization residual instead of zero. On MobileVLM-1.7B it gains 3.27 points on average over standard QLoRA across "
     "GQA, ScienceQA, TextVQA, POPE, MME and MMBench and converges in about 4.7k instead of 29k steps on two RTX 3090 GPUs; "
@@ -492,6 +512,7 @@ para_before(G, "Points for consultation with the supervisor: the Stage 2 corpus 
             "use of QLoRA for any Gemma 4 backbone run (about 15 GB of the 16 GB GPU before training).", 10.5)
 
 # trailing empty paragraphs after each inserted block were removed; keep supervisor page as in the template
+fix_core_rel(doc)
 set_core(doc.core_properties, "Semester Progress Report, Fall 2026")
 doc.save(OUT)
 print("written", OUT)

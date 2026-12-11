@@ -223,7 +223,20 @@ textbox(s, 6.9, 1.75, 5.8, 5.0, [
 # ------------------------------------------------------------------ 4-5. related work
 RW_HEAD = ["Reference", "Year", "Proposed Methodology", "Model / Technique", "Dataset", "Key Findings", "Limitations"]
 RW_COLS = [1.45, 0.55, 2.2, 1.6, 1.7, 2.35, 2.25]
-RW_ITEMS = [("Foundational work", FOUNDATIONAL)]
+s = new_slide("Related Work: Base Paper", f"Wang et al., survey of small language models, ACM TIST 2025 {R.cite('wang_slm')}")
+textbox(s, 0.7, 1.75, 5.9, 5.2, [
+    "~**What the survey establishes**",
+    "Large models are costly to run: Llama 3.1 405B needs ~202.5 GB even at 4-bit; Llama 2 7B takes ~84 s per 100 tokens on a phone.",
+    "An SLM is defined by **task and resources**: up to the largest model that runs within the resource limit.",
+    "Covers architectures, pruning, distillation, quantization, on-device deployment and trustworthiness (incl. hallucination).",
+], size=18, gap=10)
+textbox(s, 6.9, 1.75, 5.8, 5.2, [
+    "~**What it leaves open, taken up here**",
+    "**Multimodal SLMs** (Sec. 9.7): research is limited; integrating further modalities is an open direction.",
+    "**SLM benchmarking** (Sec. 9.4): evaluation reports mainly accuracy; on-device use also needs latency, memory and power.",
+    "**This thesis:** builds multimodal SLMs within one 16 GB T4 (about 3B parameters) and measures accuracy, hallucination and cost together.",
+], size=18, gap=10)
+RW_ITEMS = [("Foundational work", [p for p in FOUNDATIONAL if p["key"] != "wang_slm"])]
 for group in ("Small and efficient vision-language models", "Hallucination and evaluation of vision-language models",
               "Efficient adaptation and deployment"):
     RW_ITEMS.append((group, [p for p in JOURNAL if p["group"] == group]))
