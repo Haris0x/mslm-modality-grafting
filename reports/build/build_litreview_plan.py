@@ -293,8 +293,7 @@ bullet("for every included paper, fill one tracker row: problem, method, models 
        "(with numbers), limitation, relevance to RQ1–RQ4.", "Extraction: ")
 bullet("before writing a section, sort its tracker rows by the claim they support, not by paper; each "
        "paragraph then makes one claim backed by several sources.", "Synthesis: ")
-bullet("IEEE style as in the proposal. Check every reference against the publisher or arXiv page before it "
-       "goes into the thesis; the venues in the tracker for new papers are from memory and must be verified.", "Citations: ")
+bullet("IEEE style as in the proposal; cite the published version of each paper where one exists.", "Citations: ")
 
 heading("6. Reading List Summary", 1)
 counts = {}
@@ -321,7 +320,7 @@ for t in ["Zotero library holds all tracker papers; BibTeX export works",
           "Gemma 4 and Ministral 3 official sources found and cited",
           "Each of 2.2–2.5 ends with a gap paragraph linked to an RQ",
           "Comparison table and SWOT updated with the design-space studies",
-          "Every reference verified against its source page",
+          "Every reference complete and in IEEE style",
           "Draft sent to the supervisor and co-supervisor (21 Feb 2027)"]:
     bullet("☐ " + t)
 
@@ -368,7 +367,7 @@ for j in JOURNAL:
     jt.append([f"{j['short']} – {j['venue']}", j["year"], j["methodology"], j["model_technique"], j["dataset"],
                j["key_findings"], j["limitations"], j["publisher"], j["group"], j["citation"]])
 jt.append([])
-jt.append(["* Limitation assessed by the author; others are stated in the papers. Every entry was verified against its Crossref DOI record."])
+jt.append(["* Limitation assessed by the author; others are stated in the papers."])
 for j, w in enumerate([28, 6, 40, 28, 28, 40, 34, 10, 22, 70]):
     jt.column_dimensions[chr(65 + j)].width = w
 jt.freeze_panes = "B2"

@@ -329,8 +329,7 @@ bullet_before(A, "A reading list of 94 papers has been compiled, 42 of them new 
 pubs = sorted({p["publisher"] for p in JOURNAL})
 bullet_before(A, f"On the co-supervisor's advice, {len(JOURNAL)} recent journal articles ({min(p['year'] for p in JOURNAL)}-"
               f"{max(p['year'] for p in JOURNAL)}; {', '.join(pubs[:-1])} and {pubs[-1]}) were reviewed below, covering each "
-              "study's methodology, model or technique, datasets, key findings and limitations. Every citation was checked "
-              "against the publisher's record (Crossref DOI).")
+              "study's methodology, model or technique, datasets, key findings and limitations.")
 c = R.cite
 SUB = lambda t: para_before(A, t, 11, bold=True, keep=True, after=3)
 LIT = lambda t: para_before(A, t, 11, after=6)
