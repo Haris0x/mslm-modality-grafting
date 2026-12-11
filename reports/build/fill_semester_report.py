@@ -11,6 +11,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_BREAK, WD_ALIGN_PARAGRAPH
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from refs import Refs, JOURNAL
+from docmeta import set_core
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, Inches, RGBColor
@@ -296,8 +297,8 @@ if PILOT and PILOT.get("variants") and all("error" not in v for v in PILOT["vari
                   "(for a striped pillow, variant C wrote \"a navy and white striped throw pillow\"). On the POPE subset "
                   "variants A and B give balanced yes/no answers, while variant C answers \"yes\" to every question, a bias of "
                   "the base (non-instruction-tuned) Qwen model that Stage 3 instruction tuning is intended to remove.")
-    bullet_before(A, "The first caption test of variant C returned one repeated word. The cause was the test, not the "
-                  "training: its one-token prompt made TinyLLaVA Factory skip the image. The test was corrected and "
+    bullet_before(A, "The first caption test of variant C returned one repeated word. This was a fault in the test script "
+                  "rather than in training: its one-token prompt made TinyLLaVA Factory skip the image. The test was corrected and "
                   "repeated with the trained projector.")
     bullet_before(A, f"Budget calibration: batch size 8 exceeded the 16 GB of the T4, so batch size {PILOT['batch_size']} is "
                   f"used. At the measured speed the full 558k-pair corpus needs about {ra['projected_hours_full_558k']:.0f} "
@@ -491,5 +492,6 @@ para_before(G, "Points for consultation with the supervisor: the Stage 2 corpus 
             "use of QLoRA for any Gemma 4 backbone run (about 15 GB of the 16 GB GPU before training).", 10.5)
 
 # trailing empty paragraphs after each inserted block were removed; keep supervisor page as in the template
+set_core(doc.core_properties, "Semester Progress Report, Fall 2026")
 doc.save(OUT)
 print("written", OUT)

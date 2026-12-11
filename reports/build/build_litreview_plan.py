@@ -324,6 +324,8 @@ for t in ["Zotero library holds all tracker papers; BibTeX export works",
           "Draft sent to the supervisor and co-supervisor (21 Feb 2027)"]:
     bullet("☐ " + t)
 
+from docmeta import set_core, set_xlsx
+set_core(doc.core_properties, "Literature Review Plan")
 doc.save(OUT_DOCX)
 
 # ------------------------------------------------------------------ tracker spreadsheet
@@ -385,5 +387,6 @@ for sheet in (ws, sl, jt, fl):
     for row in sheet.iter_rows(min_row=2):
         for c in row:
             c.alignment = Alignment(vertical="top", wrap_text=True)
+set_xlsx(wb, "Literature Review Tracker")
 wb.save(OUT_XLSX)
 print("written", OUT_DOCX, OUT_XLSX, len(P), "papers")

@@ -14,6 +14,7 @@ from pptx.util import Inches, Pt
 from lxml import etree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from refs import Refs, JOURNAL, FOUNDATIONAL
+from docmeta import set_core
 R = Refs()
 
 SAMPLE, OUT = sys.argv[1], sys.argv[2]
@@ -478,6 +479,7 @@ for k in range(0, len(REF_LINES), PER):
     s = new_slide("References" + (f" ({k // PER + 1}/{n})" if n > 1 else ""))
     textbox(s, 0.6, 1.65, 12.1, 5.4, ["~" + line for line in REF_LINES[k:k + PER]], size=11.5, gap=3)
 
+set_core(prs.core_properties, "Semester Progress Presentation, Fall 2026")
 prs.save(OUT)
 os.remove(LOGO_FILE)
 print("written", OUT, "slides:", len(prs.slides))
