@@ -323,7 +323,7 @@ bullet_before(A, "The review of the proposal (Section 3: small language models, 
               "adaptation, hallucination evaluation) is being extended into thesis Chapter 2 following a written review "
               "protocol: search strings for eight databases, inclusion criteria for 2021-2027, and backward and forward "
               "snowballing from the closest related work.")
-bullet_before(A, "A reading list of 94 papers has been compiled, 42 of them new since the proposal (including the journal articles below). Key "
+bullet_before(A, "The reading list has been extended since the proposal, including the journal articles below. Key "
               "additions are four controlled design-space studies of vision-language models (Prismatic VLMs, Idefics2, MM1, "
               "Cambrian-1), which measure how much the vision encoder and the language backbone each contribute and are the "
               "closest related work to research questions 1 and 2, and the technical reports of the screened candidates.")
