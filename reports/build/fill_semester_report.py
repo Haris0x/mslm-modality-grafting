@@ -508,10 +508,15 @@ para_before(G, "", after=4)
 para_before(G, "If the schedule slips, scope is reduced in the order fixed in the proposal: halve the Stage 2 corpus, drop "
             "variant C, drop Stage 4, reduce the candidate pools to two models. Variants A and B and the hallucination "
             "measurement are not reduced.", 10.5)
-para_before(G, "Points for consultation with the supervisor: the Stage 2 corpus size given the measured pilot speed; "
-            "use of QLoRA for any Gemma 4 backbone run (about 15 GB of the 16 GB GPU before training).", 10.5)
 
 # trailing empty paragraphs after each inserted block were removed; keep supervisor page as in the template
+CGPA = "_________3.46___________"       # as entered by the student
+for p in doc.paragraphs:
+    if p.text.startswith("Current CGPA"):
+        runs = [r for r in p.runs if "_" in r.text]
+        runs[0].text = runs[0].text[:runs[0].text.index("_")] + CGPA
+        for r in runs[1:]:
+            r.text = ""
 fix_core_rel(doc)
 set_core(doc.core_properties, "Semester Progress Report, Fall 2026")
 doc.save(OUT)
