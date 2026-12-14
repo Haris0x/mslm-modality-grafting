@@ -1,0 +1,6 @@
+- [MSLM thesis project](mslm-thesis-project.md) — thesis context, state, candidates; details in mslm_session_handover.json
+- [MSLM proposal design](mslm-proposal-design.md) — official schedule to 28 May 2027 and A/B/C/S ablation variants
+- [Kaggle CLI setup](kaggle-cli-setup.md) — exe path, access_token auth, verified working
+- [Kaggle secrets and autonomy](kaggle-secrets-and-autonomy.md) — secrets only in editor-started runs; Chrome UI allowed; work unattended
+- [MSLM conventions](mslm-conventions.md) — notebook/report style and Kaggle run rules
+- [Commit identity](commit-identity.md) — commit as Haris <chhipaharis@gmail.com> only; no work address, no Claude attribution

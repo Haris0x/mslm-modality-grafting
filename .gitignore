@@ -16,3 +16,4 @@ notebooks/*/kaggle_latest.ipynb
 
 # Trained weights (kept on disk and in the Kaggle notebook output)
 *.pt
+!results/*/pilot/*/connector.pt
