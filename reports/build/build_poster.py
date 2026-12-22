@@ -51,7 +51,7 @@ def Pt(v):
 
 
 COLW = (W_IN - 2 * MARGIN - GAP) / 2
-BODY, SMALL, TAB = (31, 26, 25) if NOREFS else (28, 24, 24)
+BODY, SMALL, TAB = (28, 24, 24) if NOREFS else (28, 24, 24)
 
 _fonts = {}
 
@@ -268,6 +268,15 @@ L.table([["Variant", "Vision encoder", "Language model", "Isolates"],
          ["B", "Gemma 4 E2B vision", "Ministral 3 3B", "Vision encoder"],
          ["C", "SigLIP (PaliGemma 2)", "Qwen2.5-3B", "Language model"]],
         [1.1, 2.6, 1.85, 2.0], size=TAB - 4, bold_first=True, title="Ablation variants (same projector, data, settings)")
+if NOREFS:
+    L.gap(0.25)
+    L.heading("Evaluation Plan")
+    L.para([
+        "**Language:** MMLU, 5-shot, also on each graft to check text ability is kept.",
+        "**Hallucination:** POPE (random, popular, adversarial) and CHAIR captions.",
+        "**Visual QA:** VQAv2, GQA, TextVQA and ScienceQA, after Stage 3.",
+        "**Efficiency:** peak GPU memory, time to first token, tokens per second.",
+    ], bullet=True, after=5)
 
 # ------------------------------------------------------------------ right column
 Rt.heading("Progress: Cycles 0 and 1 Complete")
@@ -297,7 +306,7 @@ cd.categories = [str(100 * (i + 1)) for i in range(n)]
 names = {"A": "A: SigLIP + Ministral 3", "B": "B: Gemma 4 vision + Ministral 3", "C": "C: SigLIP + Qwen2.5-3B"}
 for k in "ABC":
     cd.add_series(names[k], [round(v, 3) for v in series[k][:n]])
-ch_h = 9.4 if NOREFS else 8.0
+ch_h = 7.6 if NOREFS else 8.0
 gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE, Inches(Rt.x), Inches(Rt.y), Inches(COLW), Inches(ch_h), cd)
 ch = gf.chart
 ch.font.size, ch.font.name = Pt(19), FONT
@@ -334,24 +343,35 @@ Rt.para(["*300-question POPE subset after Stage 2 only, before instruction tunin
 Rt.para(["Projector alignment on 20,000 caption pairs, batch 4. All three variants train stably and write captions that match the image. A live demo of variant A answered 6 of 8 "
          "yes/no questions correctly at about 2 s per image."], after=4)
 Rt.gap(0.15)
+if NOREFS:
+    Rt.heading("Key Findings So Far")
+    Rt.para([
+        "Screening ranks the parts: **Ministral 3** leads the language models (MMLU 69.63) and **SigLIP** leads the vision "
+        "donors (POPE F1 85.92, ahead of Gemma 4 vision at 84.50).",
+        f"All variants train within a 16 GB T4 ({min(d[k]['peak_vram_gb'] for k in 'ABC'):.1f}–{max(d[k]['peak_vram_gb'] for k in 'ABC'):.1f} GB peak); the Gemma 4 "
+        "encoder makes training about 40% slower than SigLIP.",
+        f"One full Stage 2 run costs {d['A']['projected_hours_full_558k']:.0f}–{d['B']['projected_hours_full_558k']:.0f} GPU-hours, "
+        "which is why corpus size is a planned trade-off.",
+    ], bullet=True, after=5)
+    Rt.gap(0.2)
 Rt.heading("Next Steps")
 Rt.para([
     f"Stage 2 on a larger caption corpus from **5 Jan 2027** (full 558k pairs ≈ {d['A']['projected_hours_full_558k']:.0f} "
     "GPU-hours per run for A; half the corpus if needed).",
     "Stage 3 LoRA instruction tuning, Feb–Mar 2027.",
-    "Evaluation: POPE, CHAIR, VQAv2, GQA, TextVQA, ScienceQA, memory and speed.",
+    *([] if NOREFS else ["Evaluation: POPE, CHAIR, VQAv2, GQA, TextVQA, ScienceQA, memory and speed."]),
     "Analysis and thesis submission by **28 May 2027**.",
 ], bullet=True, after=4)
 
 # ------------------------------------------------------------------ references (full width, two columns) or footer
 body_end = max(L.y, Rt.y)
 if NOREFS:
-    ref_top = H_IN - 1.3
+    ref_top = H_IN - 1.1
     print(f"left ends {L.y:.2f}, right ends {Rt.y:.2f}, footer starts {ref_top:.2f}, header {HEADER_H}")
     if body_end > ref_top - 0.2:
         print("WARNING: body overflows into footer by", round(body_end - (ref_top - 0.2), 2), "in")
     rect(0, ref_top, W_IN, H_IN - ref_top, NAVY)
-    text(MARGIN, ref_top + 0.38, W_IN - 2 * MARGIN,
+    text(MARGIN, ref_top + 0.28, W_IN - 2 * MARGIN,
          ["Muhammad Haris Saeed  ·  CT-056/2025  ·  MS CSIT  ·  NED University of Engineering & Technology  ·  ICONICS 2026"],
          size=26, color=WHITE, align=PP_ALIGN.CENTER, after=0)
 else:
