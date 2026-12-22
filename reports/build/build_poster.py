@@ -1,10 +1,10 @@
 """Build the MS Thesis Seminar poster (ICONICS 2026): 24 x 60 in (2 x 5 ft), portrait (pptx at 50% size, see below).
 
-Usage: python build_poster.py <out.pptx>
+Usage: python build_poster.py <out.pptx> [norefs]   (norefs: no citations, no reference list, larger text)
 Reads the pilot results (results/cycle1_pilot_abc.json) and the training logs for the loss chart.
 Layout is computed from measured text heights (Calibri metrics), so sections stack without overlap.
 """
-import json, os, sys
+import json, os, re, sys
 from PIL import ImageFont
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
@@ -22,6 +22,7 @@ from refs import Refs, ALL
 from docmeta import set_core
 
 OUT = sys.argv[1]
+NOREFS = len(sys.argv) > 2 and sys.argv[2] == "norefs"
 PILOT = json.load(open(os.path.join(ROOT, "results", "cycle1_pilot_abc.json"), encoding="utf-8"))["variants"]
 LOGS = {"A": "results/cycle1_12/pilot/A/train_log.jsonl", "B": "results/cycle1_14/pilot/B/train_log.jsonl",
         "C": "results/cycle1_12/pilot/C/train_log.jsonl"}
@@ -50,7 +51,7 @@ def Pt(v):
 
 
 COLW = (W_IN - 2 * MARGIN - GAP) / 2
-BODY, SMALL, TAB = 28, 24, 24
+BODY, SMALL, TAB = (31, 26, 25) if NOREFS else (28, 24, 24)
 
 _fonts = {}
 
@@ -107,6 +108,8 @@ def add_runs(p, text, size, color, bold=False):
 def text(x, y, w, paras, size=BODY, color=DARK, bold=False, align=PP_ALIGN.LEFT, bullet=False, after=6, anchor=MSO_ANCHOR.TOP,
          h=None):
     """paras: list of strings. Returns the height used (inches)."""
+    if NOREFS:
+        paras = [re.sub(r"\s*\[\d+(?:\],\s*\[\d+)*\]", "", t) for t in paras]
     indent = 0.38 if bullet else 0
     height = 0.0
     tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h or 1))
@@ -264,7 +267,7 @@ L.table([["Variant", "Vision encoder", "Language model", "Isolates"],
          ["A", "SigLIP (PaliGemma 2)", "Ministral 3 3B", "Top-ranked pair"],
          ["B", "Gemma 4 E2B vision", "Ministral 3 3B", "Vision encoder"],
          ["C", "SigLIP (PaliGemma 2)", "Qwen2.5-3B", "Language model"]],
-        [1.1, 2.6, 1.85, 2.0], size=20, bold_first=True, title="Ablation variants (same projector, data, settings)")
+        [1.1, 2.6, 1.85, 2.0], size=TAB - 4, bold_first=True, title="Ablation variants (same projector, data, settings)")
 
 # ------------------------------------------------------------------ right column
 Rt.heading("Progress: Cycles 0 and 1 Complete")
@@ -278,7 +281,7 @@ Rt.table([["Language model", "MMLU", "Vision model (POPE)", "F1"],
           ["Ministral 3 3B", "69.63", "Qwen2.5-VL-3B (baseline)", "86.16"],
           ["Qwen2.5-3B-Instruct", "66.37", "PaliGemma 2 mix (SigLIP)", "85.92"],
           ["Mistral 7B (4-bit)", "61.22", "Gemma 4 E2B", "84.50"],
-          ["Gemma 4 E2B", "48.42", "Ministral 3 (Pixtral)", "80.19"]], [2.0, 0.95, 2.7, 0.85], size=19, align_center=(1, 3),
+          ["Gemma 4 E2B", "48.42", "Ministral 3 (Pixtral)", "80.19"]], [2.0, 0.95, 2.7, 0.85], size=TAB - 5, align_center=(1, 3),
          title="Stage 1 screening: MMLU (5-shot) and POPE (8,910 questions)")
 Rt.gap(0.15)
 Rt.heading("Pilot: Stage 2 Alignment")
@@ -294,7 +297,7 @@ cd.categories = [str(100 * (i + 1)) for i in range(n)]
 names = {"A": "A: SigLIP + Ministral 3", "B": "B: Gemma 4 vision + Ministral 3", "C": "C: SigLIP + Qwen2.5-3B"}
 for k in "ABC":
     cd.add_series(names[k], [round(v, 3) for v in series[k][:n]])
-ch_h = 8.0
+ch_h = 9.4 if NOREFS else 8.0
 gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE, Inches(Rt.x), Inches(Rt.y), Inches(COLW), Inches(ch_h), cd)
 ch = gf.chart
 ch.font.size, ch.font.name = Pt(19), FONT
@@ -340,27 +343,35 @@ Rt.para([
     "Analysis and thesis submission by **28 May 2027**.",
 ], bullet=True, after=4)
 
-# ------------------------------------------------------------------ references (full width, two columns)
+# ------------------------------------------------------------------ references (full width, two columns) or footer
 body_end = max(L.y, Rt.y)
-refs = R.listing()
-REF_SIZE = 18
-half = (len(refs) + 1) // 2
-col_w = (W_IN - 2 * MARGIN - GAP) / 2
+if NOREFS:
+    ref_top = H_IN - 1.3
+    print(f"left ends {L.y:.2f}, right ends {Rt.y:.2f}, footer starts {ref_top:.2f}, header {HEADER_H}")
+    if body_end > ref_top - 0.2:
+        print("WARNING: body overflows into footer by", round(body_end - (ref_top - 0.2), 2), "in")
+    rect(0, ref_top, W_IN, H_IN - ref_top, NAVY)
+    text(MARGIN, ref_top + 0.38, W_IN - 2 * MARGIN,
+         ["Muhammad Haris Saeed  ·  CT-056/2025  ·  MS CSIT  ·  NED University of Engineering & Technology  ·  ICONICS 2026"],
+         size=26, color=WHITE, align=PP_ALIGN.CENTER, after=0)
+else:
+    refs = R.listing()
+    REF_SIZE = 18
+    half = (len(refs) + 1) // 2
+    col_w = (W_IN - 2 * MARGIN - GAP) / 2
 
+    def ref_h(rs):
+        return sum(n_lines(r, REF_SIZE, col_w) * REF_SIZE * LINE / 72 + 4 / 72 for r in rs)
 
-def ref_h(rs):
-    return sum(n_lines(r, REF_SIZE, col_w) * REF_SIZE * LINE / 72 + 4 / 72 for r in rs)
-
-
-refs_h = max(ref_h(refs[:half]), ref_h(refs[half:]))
-ref_top = H_IN - 0.45 - refs_h - 1.0
-print(f"left ends {L.y:.2f}, right ends {Rt.y:.2f}, refs start {ref_top:.2f}, header {HEADER_H}")
-if body_end > ref_top - 0.2:
-    print("WARNING: body overflows into references by", round(body_end - (ref_top - 0.2), 2), "in")
-rect(0, ref_top, W_IN, H_IN - ref_top, LIGHT)
-text(MARGIN, ref_top + 0.2, 6, ["References"], size=30, color=NAVY, bold=True, after=0)
-text(MARGIN, ref_top + 0.95, col_w, refs[:half], size=REF_SIZE, color=DARK, after=4)
-text(MARGIN + col_w + GAP, ref_top + 0.95, col_w, refs[half:], size=REF_SIZE, color=DARK, after=4)
+    refs_h = max(ref_h(refs[:half]), ref_h(refs[half:]))
+    ref_top = H_IN - 0.45 - refs_h - 1.0
+    print(f"left ends {L.y:.2f}, right ends {Rt.y:.2f}, refs start {ref_top:.2f}, header {HEADER_H}")
+    if body_end > ref_top - 0.2:
+        print("WARNING: body overflows into references by", round(body_end - (ref_top - 0.2), 2), "in")
+    rect(0, ref_top, W_IN, H_IN - ref_top, LIGHT)
+    text(MARGIN, ref_top + 0.2, 6, ["References"], size=30, color=NAVY, bold=True, after=0)
+    text(MARGIN, ref_top + 0.95, col_w, refs[:half], size=REF_SIZE, color=DARK, after=4)
+    text(MARGIN + col_w + GAP, ref_top + 0.95, col_w, refs[half:], size=REF_SIZE, color=DARK, after=4)
 
 set_core(prs.core_properties, "MS Thesis Seminar Poster, ICONICS 2026", subject="MS Thesis (CT-5002), NED University")
 prs.save(OUT)
